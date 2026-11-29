@@ -5,7 +5,7 @@ description: Symptom-driven diagnosis of Omni Hub access, DNS, Tailscale sidecar
 tags: [operations, troubleshooting, omni, proxmox, talos, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
   - id: openwiki-source-d71aade7cce465c43fdef991
     resource: repo://.agents/skills/omni-talos/references/debugging.md
@@ -23,11 +23,13 @@ sources:
     resource: repo://docs/TROUBLESHOOTING.md
   - id: openwiki-source-b51bf659e7783ebdceecb0ff
     resource: repo://omni/compose.yml
+  - id: openwiki-source-445e51c0b92115e6d596c551
+    resource: repo://omni/omni.env.example
   - id: openwiki-source-455c7f12dc1bc2d4498fc94c
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Substrate troubleshooting and provider operations
@@ -120,6 +122,8 @@ For `static hostname is already set in v1alpha1 config`, collect machine logs an
 
 **Do not rebuild the old patch by default.** Checked-in Compose still says `:local-fix`, explicitly marked historical and requiring reconciliation. Neither `latest` nor `local-fix` proves contents, freshness, compatibility, or deployed provenance.
 
+Distinguish that **provider application** reference from the **Tailscale sidecars**: [Hub Compose](../../omni/compose.yml) pins `tailscale/tailscale:stable` and [provider Compose](../../proxmox-provider/compose.yml) pins `tailscale/tailscale:latest` to the same `sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` digest. Those are checked-in desired image references, not evidence of what is deployed. Neither a tag nor a checked-in digest establishes the actual running artifact; inspect each affected container and image before attributing an incident to an image change. Sidecar image pins do not change the helper's discovery, timeout, restart, or health-verification behavior.
+
 Inside the provider LXC, resolve exactly one container by service label, then use the [read-only provenance procedure](../../.agents/skills/omni-talos/references/provider-setup.md#provider-image) to inspect its configured image, image ID, digests, creation time, and revision labels. Compare registry platform manifests and upstream build logs with the running artifact. If revision metadata is absent, compare executables before claiming source ancestry. Record dated evidence in the change/incident record; review Omni/provider compatibility before any image change. The historical section's September 17, 2026 provenance follow-up is a dated external record, not proof for a future deployment.
 
 ## Hub access fails, or a shared namespace disappears
@@ -136,7 +140,7 @@ sudo ss -tlnp
 
 Compare the [actual Hub Compose](../../omni/compose.yml) with the error:
 
-- Missing SQLite path: Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}`; the documented default is `/_out/etcd/omni.db`. Check configuration and storage mounts, not a new empty database.
+- Missing SQLite path: Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}` without an inline default; [the environment example](../../omni/omni.env.example) sets `/_out/etcd/omni.db`. The persistent bind mount is `${ETCD_VOLUME_PATH}:/_out/etcd` despite its legacy etcd name, and `${ETCD_ENCRYPTION_KEY}` mounts read-only at `/omni.asc`. Confirm the configured database is on the intended persistent mount and preserve its encryption key; do not point Omni at a new empty database as an identity repair.
 - Missing TUN: check `/dev/net/tun` device access and capabilities. Compose uses `devices`, not a bind mount under `volumes`.
 - Startup DNS failure: current healthcheck is `tailscale status`, **not** the stronger DNS-probing example in troubleshooting. Do not assume it proves every dependency is reachable.
 - `joining network namespace of container: No such container`: the historical repair is whole-stack `docker compose down && docker compose up -d`. This interrupts Hub access and machine/proxy connections; capture evidence and plan the outage first.

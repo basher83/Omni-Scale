@@ -5,7 +5,7 @@ description: Safely recover or upgrade the Omni Hub and its Tailscale sidecar wh
 tags: [omni, operations, upgrades, persistence, recovery, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
   - id: openwiki-source-27572a3097a4e31b499bcd91
     resource: repo://.agents/skills/omni-talos/SKILL.md
@@ -19,12 +19,12 @@ sources:
     resource: repo://omni/compose.yml
   - id: openwiki-source-445e51c0b92115e6d596c551
     resource: repo://omni/omni.env.example
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Hub upgrades, persistent state and service recovery
 
-The executable authority for this procedure is the current [omni-upgrade skill](../../.agents/skills/omni-upgrade/SKILL.md). Re-read it before execution: this page explains the safety model and verification boundaries, not a replacement automation entrypoint. [Operations](../../docs/OPERATIONS.md) delegates Hub upgrades to that skill and cluster rollouts to `omni-update-rollout`.
+The executable authority for this procedure is the current [omni-upgrade skill](../../.agents/skills/omni-upgrade/SKILL.md); [repository Compose](../../omni/compose.yml) is the authority for repository image selection. The skill's description of `stable` as floating is stale: current Compose includes digests for both images. Re-read the skill before execution: this page explains the safety model and verification boundaries, not a replacement automation entrypoint. [Operations](../../docs/OPERATIONS.md) delegates Hub upgrades to that skill and cluster rollouts to `omni-update-rollout`.
 
 A Hub upgrade is **not** authorization to upgrade Talos or Kubernetes, replace a tailnet device, or destroy and rebuild a cluster. Hub versions gate the Talos and Kubernetes versions Omni accepts; establish backend support before changing cluster templates. See [cluster changes](../workflows/cluster-changes.md) for that separate workflow.
 
@@ -39,7 +39,14 @@ A Hub upgrade is **not** authorization to upgrade Talos or Kubernetes, replace a
 
 The deployment directory is **not a Git clone**. Editing [repository Compose](../../omni/compose.yml) does not deploy it, and a blind copy can destroy intentional deployment differences. First compare rendered deployed and repository configuration in memory, emitting only relevant non-secret differences. Refresh container IDs, resolved image IDs/digests, mounts, network attachments, health and restart counts; check for concurrent work. Reconcile differences before transferring the approved delta under the deployed filename. Commit, push or merge only within the approved publication scope.
 
-The checked-in desired state currently pins `ghcr.io/siderolabs/omni:v1.9.3`, uses the floating `tailscale/tailscale:stable` reference, and pins workstation `omnictl` to `1.9.3` in [mise.toml](../../mise.toml). These are repository facts, **not proof of the deployed version**. Record resolved images before and after every change, especially for `stable`.
+The checked-in desired state uses these tag-plus-digest references:
+
+| Service | Repository image reference |
+|---|---|
+| Omni | `ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf` |
+| Tailscale sidecar | `tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` |
+
+Workstation `omnictl` remains pinned to `1.9.3` in [mise.toml](../../mise.toml). The digest constrains image selection even when the accompanying tag is `stable`; it is **not proof of deployment or compatibility**. Record resolved running image IDs/digests before and after every change, and reconcile them with the approved deployed configuration rather than inferring runtime contents from repository pins.
 
 Compose requires explicit interpolation input:
 
@@ -62,7 +69,8 @@ Inspect only the required fields of mounts, health and attachments separately; f
 
 | Operation | Boundary |
 |---|---|
-| Recovery without upgrade | Keep approved images and configuration. Before recreating with `--pull never --no-build`, confirm the local reference resolves to the recorded running image. A floating tag may have moved locally. |
+| Read-only inspection | Inspect selected configuration, image IDs, state metadata and health without pulling images or recreating services; constrain secret-bearing output. |
+| Recovery without upgrade | Keep approved images and configuration. Before recreating with `--pull never --no-build`, confirm the local reference resolves to the recorded running image. If deployed references are tag-only, a floating tag may have moved locally. |
 | Staged image pull | Download only approved references. Pulling is staging, not proof of deployment or permission to upgrade. |
 | Configuration change | Recreate the affected service to apply it. A restart neither pulls images nor applies changed environment. |
 | Version upgrade | Check release compatibility and migrate sequentially, verifying each minor step. |
@@ -80,7 +88,7 @@ Compare removed CLI flags with both deployed and checked-in `command:` blocks. F
 
 ## Protect state before changing containers
 
-The storage names retain historical `ETCD_*` terminology, but current Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}`. The [environment example](../../omni/omni.env.example) places the database at `/_out/etcd/omni.db`, inside `${ETCD_VOLUME_PATH}` mounted at `/_out/etcd`. Determine the **actual deployed backend and bind sources**, not just example defaults.
+The storage names retain historical `ETCD_*` terminology, but current Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}` and bind-mounts `${ETCD_VOLUME_PATH}` at `/_out/etcd`; the variable name does not imply an etcd backend. The [environment example](../../omni/omni.env.example) sets `ETCD_VOLUME_PATH=/etc/etcd/` and `OMNI_SQLITE_PATH=/_out/etcd/omni.db`, placing the example database at host path `/etc/etcd/omni.db`. Determine the **actual deployed backend and bind sources**, not just example defaults.
 
 | Protected material | Why it matters |
 |---|---|
@@ -138,7 +146,7 @@ flowchart TD
        --no-deps --force-recreate --pull never --no-build omni'
    ```
 
-Omni uses `network_mode: "service:omni-tailscale"`; the sidecar owns the published LAN ports. Compose also declares a healthy-sidecar dependency, but these explicit `--no-deps` operations rely on the manual gate above. When the sidecar container ID changes, restarting Omni alone leaves the old configured namespace target unchanged. Recreate Omni; do not assume a daemon restart or network attachment repair reconnects the existing process.
+Omni uses `network_mode: "service:omni-tailscale"`; the sidecar owns the published LAN ports: TCP `8090` (SideroLink Machine API), UDP `50180` (WireGuard), TCP `443` (Web UI), and TCP `8100` (Kubernetes proxy). Each host binding uses `${HOST_IP:-192.168.10.20}`; verify the deployed host address rather than treating the example as live topology. Compose also declares a healthy-sidecar dependency, but these explicit `--no-deps` operations rely on the manual gate above. When the sidecar container ID changes, restarting Omni alone leaves the old configured namespace target unchanged. Recreate Omni; do not assume a daemon restart or network attachment repair reconnects the existing process.
 
 For the network ownership model, see [substrate](../architecture/substrate.md) and [network and identity](../concepts/network-and-identity.md).
 

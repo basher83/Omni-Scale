@@ -5,10 +5,12 @@ description: How Talos boot-time LAN access, administrative tailnet access, DNS,
 tags: [networking, dns, identity, tailscale, tls, talos, omni]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
   - id: openwiki-source-a663b891b81e0bc2e598b342
     resource: repo://.agents/skills/omni-talos/references/architecture.md
+  - id: openwiki-source-89ef342717cb8e187e3d6697
+    resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-1f2994ce2c818471371d726c
     resource: repo://docs/DEPLOYMENT.md
   - id: openwiki-source-6da833316bb893278ea33792
@@ -25,7 +27,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-349061ed719953c349362394
     resource: repo://proxmox-provider/config.yaml.example
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Network, DNS and identity dependencies
@@ -133,6 +135,12 @@ Both sidecars bind-mount `./tailscale-state` to `/var/lib/tailscale` and set `TS
 Treat this directory as identity state, distinct from Omni's database and from enrollment credentials. Preserve it across ordinary container recreation. **Saved state is not a backup of tailnet registration:** do not expect it to restore a device deleted from the tailnet; plan explicit re-enrollment with an authorized key when registration is gone. Likewise, losing state can cause a new identity or hostname collision while an old registration remains. The troubleshooting guide records the `omni-1` collision case. Here the state is a bind mount, so inspect actual mounts rather than assuming `docker compose down -v` removes that host directory.
 
 Use placeholder examples in [the hub environment template](../../omni/omni.env.example) and [provider environment template](../../proxmox-provider/.env.example), not local credential files, when sharing configuration or incident reports.
+
+### Image references are not network topology
+
+The checked-in hub sidecar uses `tailscale/tailscale:stable@sha256:…`, while the worker sidecar uses `tailscale/tailscale:latest@sha256:…`; both currently pin the same digest. Omni similarly uses `ghcr.io/siderolabs/omni:v1.9.3@sha256:…`. In a tag-plus-digest reference, the digest selects the image content: moving `stable` or `latest` alone does not advance that pinned reference. A digest-only edit changes the selected artifact, not the Compose namespace, health dependency, port, capability, or mount declarations described above. Runtime behavior still needs validation after an image change.
+
+These are checked-in references, not evidence of what is running. The provider application still references `:local-fix` without a digest; sidecar pinning does not establish provider application provenance or resolve that desired-state reconciliation item. Before redeploying, follow the [provider image inspection procedure](../../.agents/skills/omni-talos/references/provider-setup.md#provider-image) to inspect the running image ID, repository digests, and build revision rather than inferring contents from a tag.
 
 ## Four independent authentication domains
 

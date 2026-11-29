@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c5e8e91f5f0a08b7d7ff67f2ae922e0391f2bdee8fcb16134b007f92d2dc1afd",
+  "pageVersion": "sha256:ebd953d5ff6863fb0cc04a0a99cc9709fd60efee8735bebf79e77c970d147bc5",
   "claims": [
     {
       "id": "claim_f2b1e539b080415dbeb437bafd708493",
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://omni/omni.env.example",
@@ -56,7 +56,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml#L1-L45",
-          "version": "repo-lines-v1:sha256:51f7576ec635518419a4250afb72157b0293f5be4b5ea25da46250eec9cedbab:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTg5M2M1MTQ1MDAzZDBjYjYwZWE3OTdjNGI3NGEyNTRjMDIyNDdkZGFjZmVmYWRjODllNDkyZDg2Njc0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4M2I4MDUwY2UwY2ZmY2VmN2ZlOGM3ZGMxZDEyNjlhN2ZmZTM5MDBjMzQ2YWYzNTI3MDA1MzE3MzI1MGYyNzIifQ"
+          "version": "repo-lines-v1:sha256:c5b0d12fd73a6bf65c66b7d3e93137bb3f815727ac6fdfca969b7b477563956e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTg5M2M1MTQ1MDAzZDBjYjYwZWE3OTdjNGI3NGEyNTRjMDIyNDdkZGFjZmVmYWRjODllNDkyZDg2Njc0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4M2I4MDUwY2UwY2ZmY2VmN2ZlOGM3ZGMxZDEyNjlhN2ZmZTM5MDBjMzQ2YWYzNTI3MDA1MzE3MzI1MGYyNzIifQ"
         }
       ]
     },
@@ -120,7 +120,7 @@
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -221,10 +221,46 @@
           "version": "repo-lines-v1:sha256:86d11575bd5dbb6bd03ee0a09f68d88b52bc112013b4f810a2ff190aecca6945:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNkOGYxMWZkOTZlNGZlMmMzZjk1NTJkOWU3OTZmMzZkMWNkZDM2MGNlYTZjM2Q0MGNhNGQ2OWZhNDU5YTc3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcyOGU4OTZmYTcxYzdlNTY1Yzg1YTZmN2U3MDliYmQ3ZThmM2M5ZDIyNzVkNTNlMDg5ZTBhODlkMDdjZjYwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFjN2ZlYjU4MjFmMGNmMGVhNTg5NzkxYTY3MTg4NzAzNjQyZTZlMmUxYzgyZTE2ZjhiYmQ4ZmI0ZjhmZTFhNyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_5b2b9ca1bfa24700a38b27181e24935b",
+      "statement": "Current Compose selects Omni v1.9.3 by explicit SHA-256 digest and pins both Tailscale sidecars to the same digest despite their stable and latest tags; these image selections do not replace credentials, sidecar-health startup gates, or live readiness verification, and the provider application's historical local-fix reference still requires provenance reconciliation.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L44-L95",
+          "version": "repo-lines-v1:sha256:aa3a2575816f9feb28f9d2d0156f8163d3fccacd3a7908039f00b49a16714571:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4YzEzZjcyNWQzYWM4ZDAyZTU3NGM2YjRlZDU4Y2QwYWYyYWEzZTk2MzYzMDc5OTM5ZjNkN2Q2YzFjYTZlYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhZjFhOGRhZmMyYTc3MzQ1M2YyYTkzNzg3ZTJjMjg5OTNkYTczMWVkMGU4NDg1NGViMDQwN2NlNDRlZDQ3ZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml",
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
+        }
+      ]
+    },
+    {
+      "id": "claim_b717f070323b4b0088f5294d8e7d714a",
+      "statement": "Cilium bootstrap and verification are a cluster networking prerequisite to platform readiness; post-CNI platform implementation is handed off to mothership-gitops rather than implemented in this substrate deployment workflow.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L5-L17",
+          "version": "repo-lines-v1:sha256:15a8e44b34d4fadc561df1173f668db4cb49f247e40c75f4bb594a73b7939b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZDcxOTRjODJhYzA3Y2NlNzVlZjlkY2NjNDYyMmIwZWVmYjQ5NmM5MmQ4YTBmODAzNDJhM2QzY2IwNzcxYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMGI2MDc2ZTIzZGVkZmIzOTM5Nzk1MDNlNGRkODVhNTgxZWRhZTBjMjY4NDQxMTUzYTVlNTg1ZjRlNzIzOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlN2FmYTUzNjljYjdkNDQ2ZjZjYWM3NDg3NjkyMmNmOWM4ZWUyZjA3OTQwZGE3OTZkZGMyZTE1NTE2YjA0OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMjhiYTMyNDVjMDkyZGNiYzk3NDI2MjhkZThiZWI3NzAwODE2MmY0M2Q0M2RlMzI3Zjk2MjZlZWViNWYwMDYifQ"
+        },
+        {
+          "resource": "repo://docs/OPERATIONS.md#L9-L34",
+          "version": "repo-lines-v1:sha256:3ebc9478468d09162f00480af43808c619bfe5ac41cdde4fa38a91f15fbee28b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZDcxOTRjODJhYzA3Y2NlNzVlZjlkY2NjNDYyMmIwZWVmYjQ5NmM5MmQ4YTBmODAzNDJhM2QzY2IwNzcxYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZjk5NmMxNjEzMTk1ZjNlNDdkZGUxYTU1YzAzMzY1ZjM3ZGU3YmMwMDAxZTY4OGMxM2JkMmYxMDMyOTA0ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwM2I4MTAzOGY5NTUyYjE5ZmFkYWE4NDc2NzIyZDRjN2M0ZTM1YTMxMTU5MGE2ZjBkYmI3YjM3ZTZjZDI4YjEifQ"
+        },
+        {
+          "resource": "repo://docs/guides/CILIUM.md#L1-L60",
+          "version": "repo-lines-v1:sha256:1326d2fa0da11a4bf1fddaff3ede87edfcd131f3616f5a9d53c91b0900aeab6f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZTBmOTJmYTJjNWQxZWQwM2JhY2YyZGJiMTRlY2E2ZGMwM2MzODg2MWU3MTAxNDkyZGM0MjUzYzJmODkxOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYzNhY2RjMmIyZGYxYTg3YjFlYjMxYmJiMTNiNDZiMmU4ZGIxNjdiMzJlODY3ZmIwZTczZjlkYzM4MDk0NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmYWI1ZWRiNWM2YzM3MTkxOWU5ODY4OWEwYjFiYTAwNDIwMjM1Mjk3MWZlNmQ0NmE1MWE5MzVjOTA4NzljZmUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T07:23:30.062Z"
+    "at": "2026-11-29T17:40:00.105Z"
   }
 }

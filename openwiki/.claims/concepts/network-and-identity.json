@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:aa7cc2810a796b5dba3d2a4eb6d7358aaf63aa3ed7a35886214680c7d2196359",
+  "pageVersion": "sha256:a414a3e0570cec31b0b896910c969f17bebbc25722dbdfd82879ab516ca10051",
   "claims": [
     {
       "id": "claim_29b94d0b6aa94403966688be7633ef2f",
@@ -38,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://omni/omni.env.example",
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://omni/omni.env.example",
@@ -80,7 +80,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         }
       ]
     },
@@ -100,11 +100,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -114,11 +114,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -138,11 +138,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -156,7 +156,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         }
       ]
     },
@@ -188,7 +188,7 @@
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         },
         {
           "resource": "repo://proxmox-provider/config.yaml.example",
@@ -202,7 +202,7 @@
       "evidence": [
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         },
         {
           "resource": "repo://proxmox-provider/config.yaml.example",
@@ -257,10 +257,38 @@
           "version": "repo-file-v1:sha256:f20fcf865517c07d4cc28aeec3e011994a6894ce92a7fd8ed2b339c11ad281ea"
         }
       ]
+    },
+    {
+      "id": "claim_01f4d45bebbd4bfb9121803f870a2779",
+      "statement": "The checked-in hub and worker Tailscale sidecars use stable and latest tag-plus-digest references respectively, currently with the same digest; Omni uses a v1.9.3 tag-plus-digest reference. The digest selects content rather than following a moving tag, and a digest-only edit does not change the Compose network namespace, health dependency, port, capability or mount declarations; runtime behavior still requires validation.",
+      "evidence": [
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml",
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a51245514ac42fa96b2174d77f3ec52",
+      "statement": "Checked-in image references do not establish running artifact provenance: the provider application still has an unpinned local-fix reference marked historical, so sidecar digest pinning does not resolve its desired-state reconciliation item; operators should inspect the running image ID, repository digests and build revision before redeploying.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L51-L77",
+          "version": "repo-lines-v1:sha256:36a26be84bb960ad9fc7e555d1699e811d61ec031ef81d1d4aae876a3c5f305d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOTI5MjQ0M2Q1YmJmOWE4MmJkNjIzNjI4NWQ2MTI0MjBiZDNjMDI1Njc1NmE2MmI4MDc0NDUwNmQ0MjNmNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YThkYmIzNjJjOGJkMDBhY2FjYzliMzlhNjRmZjA3MWI0MGJlZjkxOTRhNTFiODRhYzIyNGY1YjMyYWM5YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxZDZjNDM4MTE0ZmUwYTg4NWQxMzk2MDRkYTU4NGQzOWE1MTcxZjFiMTY1OTEwOTBhODU3YTM2NTNhNzcyZTIifQ"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L26-L32",
+          "version": "repo-lines-v1:sha256:d82d2dd41a3c060053b60914a427e2365d36c458a124ef2bf34314b46513fab9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2MmY3NTI4OGEwZWQwM2E0YWRjM2IxOTU2OWFjOWI4NGEyNDRlNTI1M2RjMDhiN2ZlNzc0OTZhNDRiYTMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RiODE4OGJiZjRiYjI5NDJlYjM1ZjVlNTk2N2IwMmJkMjdlZWJjZDJhZDY5OTZjMDk5ZTdkNTY2MmJjNzU4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y2Y2EyNjYzMDRkOWY2ZDM2NmVhMDM4Y2JiM2M4M2EzZGY4MjZmMmRiMTM0YWMxZTQ3Y2NhMjQ1NmQzOWNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZhMDMyYjk5Yzg2YmE3OGQ5N2UzY2E5OTBkYjIyMzljZGJiNjc3MmM1YjY4ZDk4OWRiMGFjMzUxMWI3YmFmMiJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T07:23:30.062Z"
+    "at": "2026-11-29T17:40:00.105Z"
   }
 }

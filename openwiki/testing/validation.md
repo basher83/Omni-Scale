@@ -5,8 +5,10 @@ description: The repository's static quality gate, its coverage limits, and safe
 tags: [testing, validation, infrastructure, ci, safety]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-22T17:03:02.055Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
+  - id: openwiki-source-89ef342717cb8e187e3d6697
+    resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-ad017f103f82227c6212df2f
     resource: repo://.agents/skills/omni-talos/scripts/provider-ctl.py
   - id: openwiki-source-164e2da859b5277df81c7d94
@@ -35,7 +37,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-22T17:03:02.055Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Local checks, CI and infrastructure verification
@@ -137,7 +139,11 @@ docker compose --env-file omni.env config --quiet
 docker compose config --quiet
 ```
 
-Do not publish expanded configuration or secrets. Confirm interpolation, bind mounts, certificates/key paths, host IP/ports, TUN devices/capabilities, advertised endpoints and sidecar dependencies. Both stacks share their Tailscale sidecar's network namespace and depend on its health. Rendering does not test DNS, mounted-file permissions, authentication, or connectivity. Reconcile the provider's checked-in `local-fix` image reference with the verified deployed digest before redeployment; the Compose comments explicitly warn about this. See [Omni Compose](../../omni/compose.yml), [provider Compose](../../proxmox-provider/compose.yml), and [substrate deployment](../workflows/deploy-substrate.md).
+Do not publish expanded configuration or secrets. Review interpolation, bind mounts, certificates/key paths, host IP/ports, TUN devices/capabilities and advertised endpoints. In both stacks, the application shares its Tailscale sidecar's network namespace through `network_mode: service:...` and waits for `service_healthy`; the sidecar healthcheck runs `tailscale status`. This startup dependency is not an application or provisioning readiness test.
+
+Review **both tag and digest** for image changes. The Omni Hub image is pinned as `ghcr.io/siderolabs/omni:v1.9.3@sha256:…`; its Tailscale sidecar uses `stable@sha256:…`, while the provider sidecar uses `latest@sha256:…`. Both sidecars currently pin the same digest despite their different tags. These pins do not resolve the provider application image: it still uses the historical, unpinned `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` reference. Reconcile that desired state with the verified deployed digest and upstream build provenance before redeployment; the Compose comments explicitly warn against blindly redeploying it. The [provider image guidance](../../.agents/skills/omni-talos/references/provider-setup.md) describes read-only container/image inspection and registry metadata queries, plus provider/Omni compatibility review.
+
+**Quiet Compose rendering and static lint do not verify registry artifact availability, the deployed digest, compatibility, DNS, credentials, mounted-file existence or permissions, connectivity, or provisioning readiness.** Rendering validates configuration, not the running stack. Registry metadata inspection and authenticated live reads are separate verification steps; image pulls and service recreation are separate approved actions, not implicit parts of this local route. See [Omni Compose](../../omni/compose.yml), [provider Compose](../../proxmox-provider/compose.yml), and [substrate deployment](../workflows/deploy-substrate.md).
 
 ### Machine classes and embedded providerdata
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:699ab31fbf035dee7c307174840c9498f59a304105a2ee0fd7963cd269a2e4bb",
+  "pageVersion": "sha256:24e79f1cf241e6b4a2b1a70e4845b97bfd20d065618bcacce76df0c8cbd8b9f7",
   "claims": [
     {
       "id": "claim_afcad48e6fb2450f899495e78800a03b",
@@ -42,11 +42,19 @@
     },
     {
       "id": "claim_d6ab34344b504b91ab95c6381564bca3",
-      "statement": "Repository desired state pins Omni v1.9.3 and omnictl 1.9.3 while Tailscale uses floating stable; resolved image IDs/digests must be recorded before and after changes rather than inferring deployed contents from tags.",
+      "statement": "Repository Compose is the image-selection authority and pins Omni v1.9.3 at sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf and Tailscale stable at sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4; omnictl remains 1.9.3. The skill's floating-stable description is stale: digest pins do not prove deployment or compatibility, so resolved running image IDs/digests and release compatibility must still be checked.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L17-L18",
-          "version": "repo-lines-v1:sha256:bc88a422d268cddcdf29c9726422ca18ceb975190ac54a12b8ec422d6da39c9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk0NTc1YWYyZDczZDlmODgyZDBmZTk1NGUwZGIzYTU5YWUyOTg0OGU3MzkyYmRlZmM5NTFjODhlYjkxNDFmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU5MzMwNzYxMTg1ZDgyYWFhYjA4Mzc3Y2EyOWU4ZjY3NDcwNGI5OTE1NDhjMWM0M2EzODlhODE0ZjRkMGVjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJlZTZhNzIwYTEyZjAxMWRhMzk0ZDE3YjM5YWM2OTM3M2Y1ZjgyZmJiY2IyNGM3NjJlZmQyZjViYThmMjNmNiJ9"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L17-L20",
+          "version": "repo-lines-v1:sha256:317b899ab949b374d18b29191740b966f3db76a040002cf99e70b9cdc106eeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjgyNjVhYzY5NGNlNGFhOTVlNzE0NTkwNmUxM2Q3ODU4NDU1ZmNiYjJlYjJhZDRkNWU3ZjI5MzJkNWYyMGQxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU5MzMwNzYxMTg1ZDgyYWFhYjA4Mzc3Y2EyOWU4ZjY3NDcwNGI5OTE1NDhjMWM0M2EzODlhODE0ZjRkMGVjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2I4MjVjMTIzMzY0NjQ1ZWFkNDM1Njg3M2Y1ZTc4ZmEyNDYwNzQ1N2I5YmE4MjZmOTA3ZmYyNWExOGU2ZTRmMSJ9"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L29-L47",
+          "version": "repo-lines-v1:sha256:07145d1f192984654da5dd49b0b4bcfb47ba08d0e084f6089d1b107a7772321c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkYzNkNmIwODA5ZWVkMTBiMGZlNTI2ZjVjNzkwMjU3OTRlY2ViYjcxYzhhNmI1M2Q2Zjc4NjFiZDE2MmVhMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNzNhZjgyYzlmYmMzZGY1MjY5YjVkNTgwYTI3MTUxZjFjYzUzYjA3OWM0OTY4MDExMDdhZWMxMTlhNWIxNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5Y2I0ZTBkMmIyNTFlZjk1OWZjMzNhNThkZDYxM2Q2N2I0NzQ5OWI0ODdkMTAzODc5NTFmN2EzZDMyOGYyMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5OWY1NGFjZDIyNTZhMDA1NWVhZjAxOWI2ODMwMDUxMGJkMDJiMmY5ZjI4ODNhMjllNWUxZWNlYzhlMTNlZDUifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L79-L83",
+          "version": "repo-lines-v1:sha256:2b6c7b532f2d811ea1a09b893e65c842f6f5896173281767b0cc0d58888a4d6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFiNDg0NTZhZTA1ZGQ1Njg4MjlkMmZmMzRiZTQxYTliMGI3NWZjODgzODdhM2MyZTVkMjExYTFmODE2ODQyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRkNDUyZWIxN2Y3MTgzMWVmNDQwMTExMTNiOWJhOTg3MWNiYTdjNGI1NDY5NDcwYTBmMmZiYzJlYjJkOTljYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFiZTAzN2E0YmUwZTgxNWUzMjQ1YzIyNTE2NjFlNDRiYTcwZjFmNmIwYzYyZDZjZDI3YTlkODc3NzA5N2I5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmZTZlYzgzMWI0NDJkZjBlNTQzNjRiYjQ2MDg1MjE4YWY3Njc5ZjQxMGJmNWNjYmQxNTkxNGExN2Y3YzRkYyJ9"
         },
         {
           "resource": "repo://mise.toml#L26-L26",
@@ -54,11 +62,11 @@
         },
         {
           "resource": "repo://omni/compose.yml#L1-L4",
-          "version": "repo-lines-v1:sha256:bccf64f9b101118ee50167dd9ab74a3e69eb98b126bf4570047932e337aa8550:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc5MDdhNGNmOGJkMmUwZWU4ZjViNmM3YzNkZjA3YjEwMmU3YjJiMDU0M2MzMjllNGI2NDRjMTMzZGY3MmZmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdkZTQ1NmMxYjQ3MWU3NTdmYTBiMzM0NDRiOGU3ZDQyYzAyNDVmNTVjNGFkZjZkOTQ4YmIwYTNlMGY4NWIxNiJ9"
+          "version": "repo-lines-v1:sha256:ab9258edc07661b6e6da731c985bdb9c96878c8862363cf8badf258bc10e3d78:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc5MDdhNGNmOGJkMmUwZWU4ZjViNmM3YzNkZjA3YjEwMmU3YjJiMDU0M2MzMjllNGI2NDRjMTMzZGY3MmZmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdkZTQ1NmMxYjQ3MWU3NTdmYTBiMzM0NDRiOGU3ZDQyYzAyNDVmNTVjNGFkZjZkOTQ4YmIwYTNlMGY4NWIxNiJ9"
         },
         {
           "resource": "repo://omni/compose.yml#L33-L35",
-          "version": "repo-lines-v1:sha256:9e5dac9b70a77601ec7b1f60b0c982ffded8d5ff64880199845ff004962981b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZlOTMxMmFiZmZlZGYzMTVjZDcyODcyMzZlZGNmZGQyOWM4MGMxNjgwMTBlOWYwOGQ2Y2ZiOWEwNGFhNDE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmOGM5MTIzYmE2NzRhNjhlNzY2YjVlN2EwMzg5ZmMzOTIxZDRkNzI0YzAwYTQ0ZmEwNThhNzA4MTNjNjcyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY5YWY5ZDY2MzY0NjUzZDNlMjI5NjUyZWIzN2I0NjQxYzI5Njk4MDQyZTRkNmFjYmFkYzBjZjczYzE4MDI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ1MmFiZTc3OWYwOTA3NjVhMTllZGUwYTdjMmY0YjA5NWU1MDYxNDU2ZDJkYjJjOTE4ZmI0ODQwYTRhMDJhZiJ9"
+          "version": "repo-lines-v1:sha256:880440b0b44df5dde67f8b8b3759edd9fcbe29a101a5ba86cb8212e6964ec5e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZlOTMxMmFiZmZlZGYzMTVjZDcyODcyMzZlZGNmZGQyOWM4MGMxNjgwMTBlOWYwOGQ2Y2ZiOWEwNGFhNDE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmOGM5MTIzYmE2NzRhNjhlNzY2YjVlN2EwMzg5ZmMzOTIxZDRkNzI0YzAwYTQ0ZmEwNThhNzA4MTNjNjcyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY5YWY5ZDY2MzY0NjUzZDNlMjI5NjUyZWIzN2I0NjQxYzI5Njk4MDQyZTRkNmFjYmFkYzBjZjczYzE4MDI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQ1MmFiZTc3OWYwOTA3NjVhMTllZGUwYTdjMmY0YjA5NWU1MDYxNDU2ZDJkYjJjOTE4ZmI0ODQwYTRhMDJhZiJ9"
         }
       ]
     },
@@ -72,7 +80,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         }
       ]
     },
@@ -122,15 +130,15 @@
     },
     {
       "id": "claim_1c8d7af87076497a990d42f4181bb43c",
-      "statement": "Current Compose selects SQLite via OMNI_SQLITE_PATH inside the ETCD_VOLUME_PATH mount and loads encryption material read-only from ETCD_ENCRYPTION_KEY at /omni.asc; the example database is /_out/etcd/omni.db.",
+      "statement": "Current Compose selects SQLite through OMNI_SQLITE_PATH and bind-mounts ETCD_VOLUME_PATH at /_out/etcd despite the historical ETCD naming; the example's /etc/etcd/ bind source and /_out/etcd/omni.db database path imply host file /etc/etcd/omni.db. Encryption material is mounted read-only from ETCD_ENCRYPTION_KEY at /omni.asc and selected by private-key-source.",
       "evidence": [
         {
           "resource": "repo://omni/compose.yml#L46-L59",
           "version": "repo-lines-v1:sha256:a3e3b0a29c3a27e8d0ed5e763ed4c1e111631ad5fc0e85d5dacb47011abf6dee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxM2Y0ZDk2NjFlOWQyYzNlMWEyODllNTgzMjI5OWJlYTE0Y2RiNjRiZjg4NjYxZGY3MTdiMTJmYTAyZDAxMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNWY4MDM5ZmYyMTNlZGRiZjI1NjNiMDg4NDAzZjdjYjE0MDcwMGFkN2I2OWZkNmNkMjg0MDY5YzJkYmM0ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljMzg3NmU0Y2M0MzE5YTc3ZDBhNTE0Nzc2YTI5ZjIxNjIwZThlOGE3ZWUzNDJjMDcxN2ExMGQ3ZjE4NzBiNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMzczMThjOTdiZTBjODRiNGM0ZGM0NmJmMzlmYzcxNWU0N2UwYzhjZTVhZWRjNmY0MTZmNWI3ZGU0ZWJmMjcifQ"
         },
         {
-          "resource": "repo://omni/omni.env.example#L22-L31",
-          "version": "repo-lines-v1:sha256:6dbfd8f78327c901ad7ac44ea23006a79dc9b62bd370ade52ff48e18be1bd145:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZGViNzcyZDFhNjJmODk0YmU3YjE4ZGIyNGNhZjAwMmZjMjZkZTVhZmQ4MmEwZWMyYzEwNTM0OWZiYWRkODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYmYwY2ZhMjA5ZTBjY2Q3YWQ1ZGZkZWMzYjg2ZGI1OGFjNzM4NjZjM2Y1Nzk5NzRiMjhiNjE4YTZiODgyZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjMTU2NGVlNGIwNzUyYWU5NTY4Mzc3MmUwZjFlYTliOTkzYmIzOTRmNzQ0MzM3ODdjZjVjOWZmODFiOTEwZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYzg3MWE3MDYyYTY0ZTQ5ZjY2N2NjYjhkNDc4MGY2YWEzZGE2MDNiY2Q1OWM4ZDQ5NzQxZTRlYjAxNDI2ZmMifQ"
+          "resource": "repo://omni/omni.env.example#L26-L31",
+          "version": "repo-lines-v1:sha256:b4a3ffcfe1a120686614090d28cda5f1cc3301ddfa444b117c2899aa4b11bba8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmUwOTIwZmJiYmM0MTU5MTAzMGU4ZDZlNTA0YmM0ZWQ3MGMxMWQyNDRkZTM4YTA0ODE0MjRkZjdmNjlhNWJhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBiZjBjZmEyMDllMGNjZDdhZDVkZmRlYzNiODZkYjU4YWM3Mzg2NmMzZjU3OTk3NGIyOGI2MThhNmI4ODJmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2E1YTNhOTliN2JlNWZiYjJhZWY0ZGRjZGMxOWY0OTY0NDBiNDNlZTZmNWIyZWVjYWFiNzdkZjBkMjA2YzFkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJjODcxYTcwNjJhNjRlNDlmNjY3Y2NiOGQ0NzgwZjZhYTNkYTYwM2JjZDU5YzhkNDk3NDFlNGViMDE0MjZmYyJ9"
         }
       ]
     },
@@ -190,15 +198,15 @@
     },
     {
       "id": "claim_7b7cdfd6e0e44a59bb1d1d7ee5e74cc0",
-      "statement": "Omni shares the sidecar network namespace and the sidecar owns published ports; changing sidecar container identity requires recreating Omni because restart alone retains the old configured namespace target.",
+      "statement": "Omni shares the omni-tailscale network namespace with a service_healthy dependency; the sidecar publishes TCP 8090, 443 and 8100 plus UDP 50180 on HOST_IP defaulting to 192.168.10.20. Explicit --no-deps recreation relies on a manual sidecar health gate, and changing sidecar container identity requires recreating Omni because restart alone retains its old configured namespace target.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L97-L100",
-          "version": "repo-lines-v1:sha256:b93a8bd37632d7a5a418d12baa8bd5a025e9012447bcd05068bdce8aaabcbc3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ2YzU5MzdkZjNjMzI0YWQ2ZjMzZmI2YTdiNGUxYjg1OWU4OWE0YmUyNTYxYmEyZThlMWJjMmIwNTI3ZWI1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2QxMzJmNjg2MWUxZTBiYmU5ZjRmNDE0NDk4OGYxZDM5ODhhZjk1NDdlMDM0NGUxMDhjN2ZlNDA3YjJjZmI2OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODU0ODljYjc4ZjJkZDcyNzE1ODU5N2JkNjRhMTExMzc3OTBiOWU2MzBhODFiY2E4ZjNjYWJmZDU4YTFkZmFkNCJ9"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L85-L100",
+          "version": "repo-lines-v1:sha256:8f3b9713fc3226a193ca4848368333a0e9283b93b7ea6445a31bb61bed56c36b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMjlkYzNhZGFlOWNmYTM4NzZmNjU1YWNiODlkZTk4MmMzMjdjYzE0YzNiNDU1OGUwYzMzYWVjZWEwMTcyZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMTY0MzYzY2U0ZmNlZjkwODllNWM5NTI0NTU0Y2MyZGYxNWYwMjg5OWQ1NDQxNmUyYTRkNTczNmU4M2U2MTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NDg5Y2I3OGYyZGQ3MjcxNTg1OTdiZDY0YTExMTM3NzkwYjllNjMwYTgxYmNhOGYzY2FiZmQ1OGExZGZhZDQifQ"
         },
         {
-          "resource": "repo://omni/compose.yml#L25-L41",
-          "version": "repo-lines-v1:sha256:c9b5bf8383a19ad69c42b0dac519ab2626f3527f7ae7335f8ac1e08fd166c02a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOGM1MzUxZTk0ZGY0MzczZmUyNzQ2NjdmYjBlNmY2NDMwYzhkOTZmMzc1NDE4ZGZhMGExMDJhNGFhNWFlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YTRkNTM2NTEyYzVlOGZlZDQ3NjA1YjRkYWI3MzVlNjVjYmE1NmMwMjQ2MGQ4MjUwZmIyMzg3MDhkZTlmMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZWI3NWE1NmE0ZWIyMDg0YTYwYWNmMTA2MTZjMmIwZGYyYTY4ODExM2I1NzM5OTRlOGM5ZWQ4ODkzY2JmMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MDQ2Yzg2Y2ZlMTliY2U3YjNlMTQ1MjIxYTg3MjU3ZTFjOWM5NjQzN2VjMWIwNWZjZGI5YzY5NTNlNDkxOGIifQ"
+          "resource": "repo://omni/compose.yml#L25-L40",
+          "version": "repo-lines-v1:sha256:dadc248a117baec8da3a9c41dbca7f925db463d5a5b74c8891bb1fdbb25f51e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOGM1MzUxZTk0ZGY0MzczZmUyNzQ2NjdmYjBlNmY2NDMwYzhkOTZmMzc1NDE4ZGZhMGExMDJhNGFhNWFlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTYxNmRkNDBkZGIyNjg1NjM5OGY2Yzk1NThiODIyNjJkMjhjMzk0YzkwNTQwMGU2OWQ5OTMxODYzOGVlZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZWI3NWE1NmE0ZWIyMDg0YTYwYWNmMTA2MTZjMmIwZGYyYTY4ODExM2I1NzM5OTRlOGM5ZWQ4ODkzY2JmMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODY1ZTVkMWQ4NDliODY2N2FlNDhhOWY0ZGJhY2FjMWFmMGU1Y2Y3Mjk3NDE2NDlhNWVjOWM3ZTI1MWQ4NDIifQ"
         }
       ]
     },
@@ -273,6 +281,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T07:23:30.062Z"
+    "at": "2026-11-29T17:40:00.105Z"
   }
 }
