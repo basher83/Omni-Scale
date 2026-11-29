@@ -5,7 +5,7 @@ description: Ordered first-deployment gates for Omni Hub identity, split-horizon
 tags: [omni, deployment, proxmox, provisioning, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -15,6 +15,8 @@ sources:
     resource: repo://.agents/skills/omni-talos/scripts/provider-ctl.py
   - id: openwiki-source-1f2994ce2c818471371d726c
     resource: repo://docs/DEPLOYMENT.md
+  - id: openwiki-source-6da833316bb893278ea33792
+    resource: repo://docs/guides/CILIUM.md
   - id: openwiki-source-b7b85158fefb9a43f4887ead
     resource: repo://docs/OPERATIONS.md
   - id: openwiki-source-8eb804b8a4951597b858aa45
@@ -29,7 +31,9 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-349061ed719953c349362394
     resource: repo://proxmox-provider/config.yaml.example
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Deploy the Hub and Proxmox provider
@@ -80,6 +84,8 @@ flowchart TD
 | `ETCD_VOLUME_PATH`, `OMNI_SQLITE_PATH` | Persistent host directory mounted at `/_out/etcd`, with the database path inside it. |
 | `ETCD_ENCRYPTION_KEY`, `TLS_CERT`, `TLS_KEY` | Existing host files mounted read-only into Omni. |
 | `OMNI_ACCOUNT_UUID`, `INITIAL_USER_EMAILS`, `AUTH` | Installation identity, bootstrap administrator identities, and Auth0 configuration. |
+
+**Image review:** current Hub Compose selects Omni `v1.9.3` with an explicit `@sha256:` digest and Tailscale `stable` with an explicit digest. The worker's Tailscale image uses `latest` with the **same Tailscale digest**. Review the full image references in both Compose files, not just their tag names: the digest fixes the selected artifact even when the tag is mutable. These pins do not supply credentials, change the sidecar-health startup dependencies, or establish live Hub/provider health. The provider application itself is still the separate, unresolved `:local-fix` reference; stage 4's provenance/reconciliation gate remains mandatory.
 
 **Always supply `--env-file omni.env` for Hub Compose interpolation.** The service-level `env_file: omni.env` populates container environment variables; it does not itself supply parse-time `${...}` values for mounts, commands, or port mappings.
 
@@ -169,6 +175,6 @@ Machine classes pass `autoprovision.providerid` and provider-specific VM setting
 
 **Expected result and checks:** watch `omnictl get machines -w`; verify Proxmox VM creation, stable boot, green SideroLink, node registration/join, and healthy cluster control-plane components. The provider handles VM creation; manual ISO/template provisioning is not required for this route.
 
-The substrate boundary ends at a reachable cluster and bootstrap handoff. Continue with [GitOps handoff](../integrations/gitops-handoff.md): platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to `../mothership-gitops`, not this deployment workflow.
+The substrate boundary ends at a reachable cluster and bootstrap handoff. Complete the applicable [Cilium CNI bootstrap and verification](../../docs/guides/CILIUM.md) before treating the cluster as platform-ready. Continue with [GitOps handoff](../integrations/gitops-handoff.md): post-CNI platform implementation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this deployment workflow.
 
 **Do not use historical “nuclear options” as first-install troubleshooting.** Wiping Hub storage can leave physical VMs orphaned relative to management state. Preserve data and keys, diagnose the failed gate, and use lifecycle/recovery procedures before any destructive reset.

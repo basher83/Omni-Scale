@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:393f1fc493d9bc227ec55376b13815fac9af59d68ceeb8e3be632342cef611a9",
+  "pageVersion": "sha256:540b11a9821e1736bd59b6b4b13b66ad03e9fc58f185891b60ff71fb27e5415b",
   "claims": [
     {
       "id": "claim_c71be7a73ca546f68ffbe1132734fafb",
@@ -18,19 +18,23 @@
     },
     {
       "id": "claim_732eb6043125445bb41fc50472add48f",
-      "statement": "Current machine classes are default-namespace MachineClasses resources with autoprovision providerid matrix-cluster and providerdata embedded as a YAML string; the provider Compose default ID is matrix-cluster.",
+      "statement": "Current machine classes are default-namespace MachineClasses resources with autoprovision providerid matrix-cluster and providerdata embedded as a YAML string; Compose uses --id=${PROVIDER_ID:-matrix-cluster}, so overriding PROVIDER_ID requires maintaining alignment with the classes' providerid.",
       "evidence": [
         {
-          "resource": "repo://machine-classes/matrix-control-plane.yaml",
-          "version": "repo-file-v1:sha256:2e78436781323e1a2cce7e539b63d6bb2b4c1121fa22a677098970c50f97e576"
+          "resource": "repo://machine-classes/matrix-control-plane.yaml#L5-L15",
+          "version": "repo-lines-v1:sha256:8ce4b033eb7143e181acc1ca9a259515be8a774c8e058b4f7ed980f5d5eaa84b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNmY0ZGRhM2VhZWMwMzBmNTUyODI4MWFlYjI1OGRmYzRiOTAyMDhlYjllNWRiZDkxZGJlY2EzMWRiZDFhNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NjJhODZhODgyNmFlN2M4MzZjOWM4MjIzODNiNjFiNTY0YTRlNGE3YzE4ZGFmOWNhY2Q5OWIzMzExM2I4ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZjgxOGQ4MTBkOGRmZWU3ZDQzZmY0NjczZjAwOWM3ZjMzYzQxZThkZjFkYjdlNmEyMzNhZTBkNDYxZDIwYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxM2E4NGM2MDJhZmYxNTE5MjM3ZmQyZDBkYmM2MTc3NTBmMjFhNzU0MjhiYjNlZWM5OWJmMTFiNDMxMTViMjgifQ"
         },
         {
-          "resource": "repo://machine-classes/matrix-worker-golf.yaml",
-          "version": "repo-file-v1:sha256:d55be33f6668d1ae495af33eefab32810665cc1e3a62e715b9f37dec790455ae"
+          "resource": "repo://machine-classes/matrix-worker-golf.yaml#L5-L15",
+          "version": "repo-lines-v1:sha256:cb863e52cdad15cc73ee0037bc1ebb77c3fed9aa2bacde43c0aa556bd5db4948:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNmY0ZGRhM2VhZWMwMzBmNTUyODI4MWFlYjI1OGRmYzRiOTAyMDhlYjllNWRiZDkxZGJlY2EzMWRiZDFhNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NjJhODZhODgyNmFlN2M4MzZjOWM4MjIzODNiNjFiNTY0YTRlNGE3YzE4ZGFmOWNhY2Q5OWIzMzExM2I4ZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YTk5MGFhYTRjYzVjNGI2ZGIyN2ZmMjMwODVlOWI0ZDhkYjk5NTgwNjUwNWJmMzY1MWU4Mjk5ZjNhNmY0ZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMjVlNGNiMmQzYmQ4MTM5NDQxNWEyYWZlMDVkZTU1MGFlYmQwZDc1NDg2ODhhNGJhZjIzMmNjMTBmMjJjNWYifQ"
         },
         {
-          "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "resource": "repo://proxmox-provider/.env.example#L12-L13",
+          "version": "repo-lines-v1:sha256:1830db442b6983df8bcbb28b64544e305c61555c473f07b17e0a664b68a315aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkZmJjMWVkOTliMmZhODgzMGQxNTg5M2UxYzk0Yzk0MTVhN2Y4ZGJjYTdlNjNlYzg1YWI1ZDJjNzBhZTUwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhlNWNkNDQ5YWExODIwMDdjZGJkYmQxMjU1YTY2YTUyYmY4MWM0NjIxMjgzNWJjNTE3ZDJlZDEyOGFjY2U4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U3NTI1MTY5NjhiMzQ5MWFlODQ5NjEyZmEwNTViNWIwMDZlYTU1OTlhYmExNGQ2M2JjOTJiMTY4OGZlNGQ0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2U5OGQ5MTJhZWI2OTEwYjk5ZGNlN2JiYzM3ZmY5NmIyODRmNTQzMGU0MmI2NTQzNDg0Y2M4YmNmMzRjNzMyNiJ9"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L40-L45",
+          "version": "repo-lines-v1:sha256:05854f8cd9bc88ebb6faa4ddc3eb3c2efe7f55982a41256737036cfa671495d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQ0MWVkNjQyMmViMTkyOTNlMTIxNDdhZTM5YTU0Y2I2MjUwNmFhYzVjOGQyMmRlZmFiYjI2Zjg2MWM1OTk2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM4Y2M0YTAwZWY2MjYzZTdmNWJmOGJkNDVhYmYwOWRjNzY2YTQ1ZTEwNDc0Y2FmOGQ5ZmRlZmFlNTAzYmU5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRkNTRkZjQ1MDY2NGFmYWRlMWYyZjhmMGVhM2NhMDRmOWNlYjhhZWEzOTMxMzVjNzlhMzEzNzhhZjA5ODA5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -262,7 +266,7 @@
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -305,10 +309,48 @@
           "version": "repo-file-v1:sha256:27a410159e22d938a69ecbe89d159d0ff4f85dbd75e58161fa2172d0ac526278"
         }
       ]
+    },
+    {
+      "id": "claim_e31c451ed59542fd955f5583f1b47612",
+      "statement": "Compose digest-pins the Tailscale sidecar but still references the provider application through the historical local-fix tag; sidecar pinning does not establish provider application provenance or resolve the documented desired-state reconciliation item.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L48-L78",
+          "version": "repo-lines-v1:sha256:76af2783f400a77bfad71129d3232d837466c66e173dbf3b8eeea706bc7c8344:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNjM0NjZkMGFkZDRkMTQ3NGRkMDM5NGYwMTljYWEzMzIzMGRkZWE3MGM3Mzg4OGFhMDBlOGQ0MTdmOTdlZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2N2EwODQ3MjUyZTNkMWNiYTkxYzU4MzIwNGQxYzk5MWQwZDYyYzM3OGIxMDYyOGQzNTRkYWEzMmY5OWYxMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMTE5NDIyNjY2YzAwYTc2NjVkYmE3YWU0YWUzZTQwNjIxMTJhYzZlNDVlMGRhNTU1OWQ3OTAxMWMyMDU3YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYjI2ODM3MTE5N2IxZGFhZWI0N2EzYzFhOWZiOTNkN2NkNjkyYWFkNzhmNDNkYThhMTMyYWQxY2VkZDAwZjgifQ"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L1-L4",
+          "version": "repo-lines-v1:sha256:2edb510f59887e0aaa561e9ca6b65ff8881773eb77a87717ebc07a22d7510e62:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTExYTI1Yzc4YWVhY2M1MjU2YWM1Y2ZlY2JmZjc1NDRhMjViNmU4YmE3NWEwNTk4NjY4MDMxY2IzZWM1ZWQ4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIyMzdhNGU1OGNlYzIxZTg4ZThlZDViZTQyZGUxMzg3ZDNiODc4MDA0ODQwY2Y4OWQzMDZlOWJlYTY4Y2ZkYiJ9"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L26-L31",
+          "version": "repo-lines-v1:sha256:c2efd75bf9ef30e54620f670ef1655671a5a2ff3d9e17547fbd786aa2d66ad21:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2MmY3NTI4OGEwZWQwM2E0YWRjM2IxOTU2OWFjOWI4NGEyNDRlNTI1M2RjMDhiN2ZlNzc0OTZhNDRiYTMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjMmM1NTM2ZWIwM2Q1YmViMjU3NmVkNTQ0MzFmMTczNjBlNjhlMzFkNjYyNDlkZmRkOWM5NTk3MzlmODQ3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y2Y2EyNjYzMDRkOWY2ZDM2NmVhMDM4Y2JiM2M4M2EzZGY4MjZmMmRiMTM0YWMxZTQ3Y2NhMjQ1NmQzOWNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU4OWY2MzU5NDUyMmFmNGUxYzUyNTU1YTI1NTQ2NDU0YTQ4ZTc4ZGQ5YmY0MjAyY2FjNGIxYmJiMDIxY2ZiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbfddb80820f40aa933e0d8c7dc825a5",
+      "statement": "The provider setup procedure requires identifying the running provider container by Compose service label, inspecting its image digest and build metadata, and mapping the artifact to upstream source before selecting an image; it warns against blindly redeploying the checked-in local-fix reference and requires provider/Omni API compatibility review.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L48-L78",
+          "version": "repo-lines-v1:sha256:76af2783f400a77bfad71129d3232d837466c66e173dbf3b8eeea706bc7c8344:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNjM0NjZkMGFkZDRkMTQ3NGRkMDM5NGYwMTljYWEzMzIzMGRkZWE3MGM3Mzg4OGFhMDBlOGQ0MTdmOTdlZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2N2EwODQ3MjUyZTNkMWNiYTkxYzU4MzIwNGQxYzk5MWQwZDYyYzM3OGIxMDYyOGQzNTRkYWEzMmY5OWYxMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMTE5NDIyNjY2YzAwYTc2NjVkYmE3YWU0YWUzZTQwNjIxMTJhYzZlNDVlMGRhNTU1OWQ3OTAxMWMyMDU3YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYjI2ODM3MTE5N2IxZGFhZWI0N2EzYzFhOWZiOTNkN2NkNjkyYWFkNzhmNDNkYThhMTMyYWQxY2VkZDAwZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6bc5c0946d54ef08f1b08caab50b00f",
+      "statement": "The provider setup reference records upstream commit 559954c759bd5b2cf319bcc0ac8c974bdb6621bb as removing configureHostname and moving hostname delivery to NoCloud metadata, superseding the historical local-fix workaround; neither latest nor local-fix establishes image contents or compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L48-L56",
+          "version": "repo-lines-v1:sha256:b94d4fa2f42926521230cd4dcb10abeb19820e439d27d83c1dc501312c69492c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2MzQ2NmQwYWRkNGQxNDc0ZGQwMzk0ZjAxOWNhYTMzMjMwZGRlYTcwYzczODg4YWEwMGU4ZDQxN2Y5N2VlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxMTk0MjI2NjZjMDBhNzY2NWRiYTdhZTRhZTNlNDA2MjExMmFjNmU0NWUwZGE1NTU5ZDc5MDExYzIwNTdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTI1MTQ2N2MzZTk5OWI2MmJmNjM2ZjVmMmE4M2E2ZGNiM2YwOGQ0MjNmOTEzMmI2MGEwMjY5YWJiNjJkMzI5MyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T07:23:30.062Z"
+    "at": "2026-11-29T17:40:00.105Z"
   }
 }

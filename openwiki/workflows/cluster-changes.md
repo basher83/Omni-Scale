@@ -5,8 +5,10 @@ description: How Omni cluster templates reference Proxmox machine classes, and h
 tags: [omni, provisioning, proxmox, talos, cluster-changes]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
+  - id: openwiki-source-89ef342717cb8e187e3d6697
+    resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-9de29a925e4d5e9aef366b1b
     resource: repo://.agents/skills/omni-update-rollout/SKILL.md
   - id: openwiki-source-6fc75f636d0ac5ae33f22043
@@ -35,11 +37,13 @@ sources:
     resource: repo://machine-classes/README.md
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
+  - id: openwiki-source-e4891b8801e2039c02ebbee3
+    resource: repo://proxmox-provider/.env.example
   - id: openwiki-source-455c7f12dc1bc2d4498fc94c
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Machine classes, templates and safe cluster changes
@@ -57,7 +61,7 @@ See [Substrate architecture](../architecture/substrate.md) for the wider system 
 - Multiple `kind: Workers` documents can describe independently named worker sets. Names must be unique; the default is `workers`.
 - Each set can reference `machineClass.name` and `machineClass.size`, or list explicit machine UUIDs under `machines`; these alternatives are mutually exclusive. The template reference also documents `unlimited` worker size and optional rolling update/delete strategies. Those are capabilities, not settings enabled in the checked-in production template.
 
-A machine-class reference resolves to the resource's `metadata.id`. The current classes are `MachineClasses.omni.sidero.dev` resources in namespace `default`, with empty `matchlabels` and an `autoprovision` specification. Their `providerid: matrix-cluster` matches the provider's default `--id`; `providerdata: |` embeds a second YAML document **as a string**, containing the provider-specific VM parameters.
+A machine-class reference resolves to the resource's `metadata.id`. The current classes are `MachineClasses.omni.sidero.dev` resources in namespace `default`, with empty `matchlabels` and an `autoprovision` specification. Their `providerid: matrix-cluster` matches the Compose default `--id=${PROVIDER_ID:-matrix-cluster}`. The effective provider ID must remain aligned with the classes: overriding `PROVIDER_ID` changes the provider's registration ID, not the classes' `providerid`. `providerdata: |` embeds a second YAML document **as a string**, containing the provider-specific VM parameters.
 
 ```mermaid
 flowchart TD
@@ -144,7 +148,7 @@ extraMounts:
       - rw
 ```
 
-That worker-only `/var/local/longhorn` → `/var/lib/longhorn` mount is the substrate's Longhorn contract. Longhorn Helm configuration, StorageClasses, backup targets, RecurringJobs and restore procedures belong to `../mothership-gitops`, not to these templates.
+That worker-only `/var/local/longhorn` → `/var/lib/longhorn` mount is the substrate's Longhorn contract. Longhorn Helm configuration, StorageClasses, backup targets, RecurringJobs and restore procedures belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not to these templates. Keep only the node prerequisites here; follow the platform repository for implementation and operations.
 
 The GPU examples in the cluster README and [GPU patch](../../clusters/patches/examples/gpu-worker.yaml) are **examples, not active production configuration**. Neither checked-in template references the patch. It includes example network addresses and a GPU role label; review both networking and NodeRestriction before adapting it.
 
@@ -168,7 +172,7 @@ For broader quality checks, see [Validation](../testing/validation.md). Offline 
 
 The [recorded rollout procedure](../../.agents/skills/omni-update-rollout/SKILL.md) explicitly makes the live backend authoritative: **Omni Hub gates Talos; Talos gates Kubernetes**. A version edit or Renovate PR title is not sufficient evidence of compatibility.
 
-1. **Triage dependencies.** Keep the `omnictl` pin matched to the Hub. Record deployed provider digest, upstream revision and proposed provider/Omni API requirements. The checked-in `local-fix` provider image is a historical reference requiring provenance reconciliation, not an evergreen workaround.
+1. **Triage dependencies.** Keep the `omnictl` pin matched to the Hub. Record deployed provider digest, upstream revision and proposed provider/Omni API requirements. The checked-in `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` application image remains an unresolved desired-state/provenance item, not an evergreen workaround or a verified deployed image. Compose now digest-pins the Tailscale sidecar, but that pin identifies only the sidecar artifact: it does **not** resolve the provider application's provenance debt. Follow [provider image inspection](../../.agents/skills/omni-talos/references/provider-setup.md) to resolve the running container by Compose service label, inspect its image digest and build metadata, and map it to upstream source before selecting an image or redeploying. Upstream commit `559954c759bd5b2cf319bcc0ac8c974bdb6621bb` superseded the hostname workaround by moving hostname delivery to NoCloud metadata; neither `latest` nor `local-fix` establishes contents or compatibility. Do not blindly replace the running stack with the checked-in reference.
 2. **Query the live compatibility gate:**
 
    ```bash

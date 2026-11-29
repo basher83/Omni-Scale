@@ -5,7 +5,7 @@ description: Safe local setup and task-based routes for the Omni-managed Talos s
 tags: [quickstart, substrate, mise, validation, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-22T17:03:02.055Z
+    at: 2026-11-29T17:40:00.105Z
 sources:
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
@@ -31,7 +31,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-22T17:03:02.055Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T17:40:00.105Z" }
 ---
 
 # Quickstart and engineering task map
@@ -99,6 +99,8 @@ These inspect local contexts or remote state rather than apply changes. Confirm 
 ## Stop before mutations
 
 Deployment and disaster recovery are **not quickstart defaults**. `omnictl apply`, template `sync`/`delete`, Compose lifecycle changes, and recovery scripts belong to the linked workflows, with credentials, target context, and persistent state reviewed first.
+
+The checked-in [Hub stack](../omni/compose.yml) pins Omni `v1.9.3` and Tailscale `stable` by digest; the [provider stack](../proxmox-provider/compose.yml) also pins its Tailscale `latest` reference by digest. These repository references are **not deployed inventory**, and the provider application image remains unresolved as described below.
 
 Two especially important review gates:
 
