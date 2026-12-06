@@ -5,12 +5,14 @@ description: Safely recover or upgrade the Omni Hub and its Tailscale sidecar wh
 tags: [omni, operations, upgrades, persistence, recovery, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
   - id: openwiki-source-27572a3097a4e31b499bcd91
     resource: repo://.agents/skills/omni-talos/SKILL.md
   - id: openwiki-source-3b90aa37c56bc3969c1e53ef
     resource: repo://.agents/skills/omni-upgrade/SKILL.md
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-b7b85158fefb9a43f4887ead
     resource: repo://docs/OPERATIONS.md
   - id: openwiki-source-72b5d686f860ea86c8592080
@@ -19,7 +21,7 @@ sources:
     resource: repo://omni/compose.yml
   - id: openwiki-source-445e51c0b92115e6d596c551
     resource: repo://omni/omni.env.example
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Hub upgrades, persistent state and service recovery
@@ -33,13 +35,20 @@ A Hub upgrade is **not** authorization to upgrade Talos or Kubernetes, replace a
 | Context | Responsibility |
 |---|---|
 | Workstation | Review release notes, reconcile repository and deployed configuration, transfer approved changes, and run the mise-managed `omnictl` for authenticated checks. |
-| `omni-host` VM | Run Docker operations through `ssh root@omni-host`, in `/home/ansible/docker/omni`. The deployed file is `compose.yaml`. |
+| `omni-host` VM | The upgrade skill specifies `ssh root@omni-host`, `/home/ansible/docker/omni` and deployed `compose.yaml`. `AGENTS.md` instead specifies `ssh ansible@omni-host` over Tailscale and `~/docker/omni`; verify the target, account, permissions and absolute deployment path before execution. |
 | Holly | Underlying Proxmox host, **not** the VM on which to execute this Compose procedure. |
 | Provider LXC | Separate provider lifecycle; investigate it if provider connectivity does not return after Hub recovery. |
 
-The deployment directory is **not a Git clone**. Editing [repository Compose](../../omni/compose.yml) does not deploy it, and a blind copy can destroy intentional deployment differences. First compare rendered deployed and repository configuration in memory, emitting only relevant non-secret differences. Refresh container IDs, resolved image IDs/digests, mounts, network attachments, health and restart counts; check for concurrent work. Reconcile differences before transferring the approved delta under the deployed filename. Commit, push or merge only within the approved publication scope.
+The command examples below follow the [upgrade skill](../../.agents/skills/omni-upgrade/SKILL.md)'s root-access context, not a reconciled live-access assertion. [AGENTS.md](../../AGENTS.md) gives the alternative account guidance above. Resolve that discrepancy on the intended VM before running commands, especially mutations; do not assume either account or path is currently usable.
 
-The checked-in desired state currently pins `ghcr.io/siderolabs/omni:v1.9.3`, uses the floating `tailscale/tailscale:stable` reference, and pins workstation `omnictl` to `1.9.3` in [mise.toml](../../mise.toml). These are repository facts, **not proof of the deployed version**. Record resolved images before and after every change, especially for `stable`.
+The deployment directory is **not a Git clone** according to the upgrade skill. Editing [repository Compose](../../omni/compose.yml) does not deploy it, and a blind copy can destroy intentional deployment differences. First compare rendered deployed and repository configuration in memory, emitting only relevant non-secret differences. Refresh container IDs, resolved image IDs/digests, mounts, network attachments, health and restart counts; check for concurrent work. Reconcile differences before transferring the approved delta under the deployed filename. Commit, push or merge only within the approved publication scope.
+
+The checked-in [Compose desired state](../../omni/compose.yml) uses digest-qualified image references:
+
+- Omni: `ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf`
+- Tailscale: `tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`
+
+Workstation `omnictl` remains pinned to `1.9.3` in [mise.toml](../../mise.toml). The upgrade skill still describes Tailscale's `stable` as floating; current Compose controls the checked-in image facts. Here `stable` is qualified by a digest, not a floating desired image. These are repository facts, **not proof of the deployed version**: record running image IDs and resolved digests before and after every operation, and compare them with the approved references.
 
 Compose requires explicit interpolation input:
 

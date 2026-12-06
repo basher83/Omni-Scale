@@ -5,7 +5,7 @@ description: Ordered first-deployment gates for Omni Hub identity, split-horizon
 tags: [omni, deployment, proxmox, provisioning, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -29,7 +29,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-349061ed719953c349362394
     resource: repo://proxmox-provider/config.yaml.example
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Deploy the Hub and Proxmox provider
@@ -81,11 +81,20 @@ flowchart TD
 | `ETCD_ENCRYPTION_KEY`, `TLS_CERT`, `TLS_KEY` | Existing host files mounted read-only into Omni. |
 | `OMNI_ACCOUNT_UUID`, `INITIAL_USER_EMAILS`, `AUTH` | Installation identity, bootstrap administrator identities, and Auth0 configuration. |
 
+**Image gate:** current Hub Compose selects `ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf`. Its sidecar selects `tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`. These are digest-qualified desired-state references, not evidence that a running installation has been upgraded. Review the checked-in references before first deployment; use the lifecycle procedure for an existing Hub rather than treating this workflow as an upgrade command sequence.
+
 **Always supply `--env-file omni.env` for Hub Compose interpolation.** The service-level `env_file: omni.env` populates container environment variables; it does not itself supply parse-time `${...}` values for mounts, commands, or port mappings.
+
+Validate configuration without starting or replacing services:
 
 ```bash
 # On the Hub VM, from omni/
 docker compose --env-file omni.env config --quiet
+```
+
+Only after the prerequisites, image choice, and quiet validation pass, deploy and observe:
+
+```bash
 docker compose --env-file omni.env up -d
 docker compose --env-file omni.env ps
 docker compose --env-file omni.env logs --tail=50 omni
@@ -117,14 +126,23 @@ Use a dedicated Proxmox user/API token rather than root. Review the permission r
 
 **Prerequisites:** nesting and TUN access for the unprivileged LXC, populated local credentials, and a verified image choice. The worker sidecar uses `TS_USERSPACE=false`, `/dev/net/tun`, and network capabilities; the provider shares its namespace and waits for sidecar health. A working `tailscale ping` alone does not prove kernel networking is usable by the application.
 
+The worker sidecar is also digest-qualified: `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`. Although its tag is `latest` and the Hub sidecar's tag is `stable`, both checked-in sidecars select the same digest. Pinning these dependencies does **not** select or establish provenance for a safe provider application artifact; the application reference below remains unresolved.
+
+Quiet configuration validation is safe to perform before resolving the application-image gate. From the worker's `proxmox-provider/` directory:
+
+```bash
+docker compose config --quiet
+```
+
+This checks configuration rendering, not image provenance, API compatibility, or live readiness. Do not interpret success as permission to deploy.
+
 > **Image-change gate:** `:local-fix` in checked-in provider Compose is historical desired-state debt. It is neither a mandatory patched build nor a safe redeployment choice. Upstream moved hostname delivery to NoCloud metadata. Neither `latest` nor `local-fix` proves contents, freshness or compatibility.
 
 Before using `up`, reconcile the desired image with a verified artifact. For an existing provider, follow [Provider Image](../../.agents/skills/omni-talos/references/provider-setup.md#provider-image): discover the running container by Compose service label, require exactly one match, inspect its image ID/digest and revision metadata, and compare with upstream manifests/build provenance. For a new install, establish equivalent provenance for the selected registry artifact. Reconcile provider/Omni API compatibility before any image change; record dated evidence in the change record rather than treating tags as inventory.
 
-Only after resolving that gate, from the worker's `proxmox-provider/` directory:
+Only after resolving that gate and revalidating any resulting configuration edits, deploy and observe from the worker's `proxmox-provider/` directory:
 
 ```bash
-docker compose config --quiet
 docker compose up -d
 docker compose ps
 docker compose logs --tail=50 proxmox-provider
@@ -169,6 +187,6 @@ Machine classes pass `autoprovision.providerid` and provider-specific VM setting
 
 **Expected result and checks:** watch `omnictl get machines -w`; verify Proxmox VM creation, stable boot, green SideroLink, node registration/join, and healthy cluster control-plane components. The provider handles VM creation; manual ISO/template provisioning is not required for this route.
 
-The substrate boundary ends at a reachable cluster and bootstrap handoff. Continue with [GitOps handoff](../integrations/gitops-handoff.md): platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to `../mothership-gitops`, not this deployment workflow.
+The substrate boundary ends at a reachable cluster and bootstrap handoff. Continue with [GitOps handoff](../integrations/gitops-handoff.md): platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this deployment workflow.
 
 **Do not use historical “nuclear options” as first-install troubleshooting.** Wiping Hub storage can leave physical VMs orphaned relative to management state. Preserve data and keys, diagnose the failed gate, and use lifecycle/recovery procedures before any destructive reset.

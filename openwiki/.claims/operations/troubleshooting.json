@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:731f563fca656cbbdd4832ea1b48e6f6e89bc20131bd689833f93e5bb724d69e",
+  "pageVersion": "sha256:6f37c0f317bb038d517e19b7c2d9d40ed0b09e0faca169d0b017fd424ce29231",
   "claims": [
     {
       "id": "claim_6978679fbed74cdfbe82280e34528baf",
@@ -98,7 +98,7 @@
       "evidence": [
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -150,7 +150,7 @@
         },
         {
           "resource": "repo://omni/compose.yml#L25-L40",
-          "version": "repo-lines-v1:sha256:ba4a5db91320e98cdafe6bc1bab6551f1aa9ebc614caf58b613ed95a6a49e7cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOGM1MzUxZTk0ZGY0MzczZmUyNzQ2NjdmYjBlNmY2NDMwYzhkOTZmMzc1NDE4ZGZhMGExMDJhNGFhNWFlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTYxNmRkNDBkZGIyNjg1NjM5OGY2Yzk1NThiODIyNjJkMjhjMzk0YzkwNTQwMGU2OWQ5OTMxODYzOGVlZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZWI3NWE1NmE0ZWIyMDg0YTYwYWNmMTA2MTZjMmIwZGYyYTY4ODExM2I1NzM5OTRlOGM5ZWQ4ODkzY2JmMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODY1ZTVkMWQ4NDliODY2N2FlNDhhOWY0ZGJhY2FjMWFmMGU1Y2Y3Mjk3NDE2NDlhNWVjOWM3ZTI1MWQ4NDIifQ"
+          "version": "repo-lines-v1:sha256:dadc248a117baec8da3a9c41dbca7f925db463d5a5b74c8891bb1fdbb25f51e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOGM1MzUxZTk0ZGY0MzczZmUyNzQ2NjdmYjBlNmY2NDMwYzhkOTZmMzc1NDE4ZGZhMGExMDJhNGFhNWFlN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTYxNmRkNDBkZGIyNjg1NjM5OGY2Yzk1NThiODIyNjJkMjhjMzk0YzkwNTQwMGU2OWQ5OTMxODYzOGVlZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0ZWI3NWE1NmE0ZWIyMDg0YTYwYWNmMTA2MTZjMmIwZGYyYTY4ODExM2I1NzM5OTRlOGM5ZWQ4ODkzY2JmMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODY1ZTVkMWQ4NDliODY2N2FlNDhhOWY0ZGJhY2FjMWFmMGU1Y2Y3Mjk3NDE2NDlhNWVjOWM3ZTI1MWQ4NDIifQ"
         }
       ]
     },
@@ -192,7 +192,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         }
       ]
     },
@@ -323,10 +323,98 @@
           "version": "repo-lines-v1:sha256:8d2aa3d1cf05edce6f45db50bdbf10d4df37dff639e96e9fbaaa22094da5f151:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZmE2MGM1MDlkNzEyOWNhOGNiYTY4OTBkOWUwMmY1NGJkZGMyZmE4MGUyMWY0Zjg5YTNhMGRkMDkxNGVkZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjRlMDIxMGExZjlkODM2MDIzNmQxOGY3ZWIyNjY1ZTkwYWVkNDdlNjU2MzVhNTlhNGI4MWMyMzg0ZTk5MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YmM3MWIyM2QyZDM2MTlhNjQ3OTRiOWI1MDU0MDQzMDdlNmEzNzFjZDdhNWYxNDE0YzE3NmMxN2ZiOTE1MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0130fb01492844928befc1cdfe571195",
+      "statement": "Hub operations target the omni-host VM at /home/ansible/docker/omni with deployed filename compose.yaml; the directory is not a Git clone, so repository and deployed configuration must be reconciled before transfer.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L18-L28",
+          "version": "repo-lines-v1:sha256:49a64f2f42acac7bcb9d6094a0f01de6a46092dd1d8b24ecdb691382abacf9b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NDU3NWFmMmQ3M2Q5Zjg4MmQwZmU5NTRlMGRiM2E1OWFlMjk4NDhlNzM5MmJkZWZjOTUxYzg4ZWI5MTQxZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjMzg0Nzc2NTkwOThiMTAwMzhkYjYzZDQ0M2RjODRhZjQzYjRjZDJmYTc1MDMyZjg5Mjc1NjZiZWJlZGY0NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZWFmMzBhYTJmNWFjMWMwN2E3NDk1NWY0Y2EwODM3ZTAxOWFjNmZiZjNiZmRjNmM3NTY3MmJlNDJjNTJlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNDFlMDNiMDkzNDA5MzFiNTg5N2Y5ODViZWIwOGY4ODI2MWRjNzQxYTM1OGNkOGZkNDZiODVlZjkxZWJmMmQifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L49-L57",
+          "version": "repo-lines-v1:sha256:3177ac1171b879592235444916862765ee0bcf5a78fcc655dcb85135a6a07a80:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVjZjBjNDM2ZjBmMmVhZWZmMDZmZmQyNTBiZjEyZjdkNTVjNDdjYzZmNDRmYWNmZmU2YjhiYTE3MjViMGExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3ZGUwZGJmMDcwNjc0NzQ2ZWRlMDAwODc1ZTZiYmJhZWRjMjhjNGJjZTFjMzE3MzI3YmVkNTU4N2Q1MjIwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ0N2YwM2I4OGYxNjgxODMyOTJkYmExYzM3MWQzZmNjZmYwZTllZjkyZmQ1OGM3NDE1NGQyZDAzMjNiODRlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQxYTBkMDFjMjk5NGE0NDQwMTc1MzY2YzZmMzViOGE2ZjQ0NTRkOGZhODYwZmM0YjY2OGRkNWMwMzNkNjM0YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c79df9679cbe41b4bc8056edfabacb6d",
+      "statement": "Hub Compose operations require explicit --env-file omni.env for interpolation; service-level env_file does not replace parse-time input for substituted credentials and volume paths.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L78-L87",
+          "version": "repo-lines-v1:sha256:7a7b8afff031dd0b461a59429184fda52d2628c2a52136358a7e0e17bb6e2eb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNDI4Nzk5MGVlMGFkYWIxOTY3ODJhYTJmMmY3NmMxMjY5MDljYTg5OGE4OTRiYTFlMTRjMTljNTlkY2Y1NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmODVmNjA4NzYyZGZiNmUxMmFmY2U2Mzg5NGY3MGQ5NzYzZjE0NGU3YmE3MTZhM2JhNDNiMjEzZmJlNDBhZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MTM1MjBhZWZjYmRjMzlkZTU2MGExYzFmOGQ1MTBlNTcwYjI5ZmJmNDMyY2FmODExNTkyZGU4YTA3YTQxZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiODIzZmU0YmI4MzAyNWFiYWZhMjU4N2RiMGM0ZWU3N2RiODQzYzdhMDIyNTJhZWE3OTdhNjBjNDE0NmY5ODgifQ"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f3a4aba86044cd1a627f17163ca0163",
+      "statement": "Focused Hub recovery preserves storage, encryption material and Tailscale state, verifies intended local images, and restores the sidecar with stable health and expected identity before recreating Omni; a changed sidecar container ID is not repaired by restarting Omni alone.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L49-L57",
+          "version": "repo-lines-v1:sha256:3177ac1171b879592235444916862765ee0bcf5a78fcc655dcb85135a6a07a80:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVjZjBjNDM2ZjBmMmVhZWZmMDZmZmQyNTBiZjEyZjdkNTVjNDdjYzZmNDRmYWNmZmU2YjhiYTE3MjViMGExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc3ZGUwZGJmMDcwNjc0NzQ2ZWRlMDAwODc1ZTZiYmJhZWRjMjhjNGJjZTFjMzE3MzI3YmVkNTU4N2Q1MjIwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ0N2YwM2I4OGYxNjgxODMyOTJkYmExYzM3MWQzZmNjZmYwZTllZjkyZmQ1OGM3NDE1NGQyZDAzMjNiODRlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQxYTBkMDFjMjk5NGE0NDQwMTc1MzY2YzZmMzViOGE2ZjQ0NTRkOGZhODYwZmM0YjY2OGRkNWMwMzNkNjM0YSJ9"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L78-L108",
+          "version": "repo-lines-v1:sha256:9aa856b294ede4b1a218e66c89c8ce6fa337fdea50d5c195cd5e90a888ed430c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNDI4Nzk5MGVlMGFkYWIxOTY3ODJhYTJmMmY3NmMxMjY5MDljYTg5OGE4OTRiYTFlMTRjMTljNTlkY2Y1NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NzgyMzA3YTIyYzU3MTUyNDIxN2MzMjQ5ZDAxNDY2ZjYwZDAyNTViYjcyODM4N2U3ODlmYjEyNjQwM2UyZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MTM1MjBhZWZjYmRjMzlkZTU2MGExYzFmOGQ1MTBlNTcwYjI5ZmJmNDMyY2FmODExNTkyZGU4YTA3YTQxZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlYjhlM2UxYmUxMWJhZjA5YWZlNzVjMjBiNGE2YmZlYmI1NjE0ZjU4YWMzMGNmMjg1NmYxNTIzMjMyMjRkN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92cf6ef463de4e40a65512cf737d4fe5",
+      "statement": "Hub recovery verification compares actual process network namespace identities, checks LAN and tailnet HTTPS with valid TLS, and requires authenticated provider, machine and cluster reads; configured network mode, container health or HTTP 200 alone does not prove recovery.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L110-L128",
+          "version": "repo-lines-v1:sha256:c870a5e40c6fcef683549389b4c5478a943601b83652e6f9029efa84478d6508:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTNkNDEwN2Q2OGUyZDVmMDY2MTczMWQxZTMwNDFmOWY0ZDkwN2I0N2FhMDA1M2ZiYTkzNmJlZTc5OTAzYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNTY3MThjZjNlNjc3MDk0NjUyYTlkOGZjMThhMzAxNGYxOTgzY2Q1MzExYjE4NjYyZmQxMzA4MWViMWI1ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZTc2OGM3Y2I4ODlmNzk1NDhkMDU1YWNjMGI5ZWQxODkzNDc0YjgzNGIyOTBhNmQ2NzgzOWViMjlmNGUzOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhYmFmOWJkMWZiOGNiZTdiNjZjZDczNzhlN2ZmYzIzNGFmYTZmNGFlYWI3N2UwNDIzMjc4MjJhOTYyOGRkNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68995218ba7d4e30ae87824180ac5c7c",
+      "statement": "Current Hub and provider Compose select the same Tailscale digest with stable and latest tag qualifiers respectively; these sidecar pins do not establish deployed artifacts, incident recovery, changed network behavior or provider source ancestry, and provider :local-fix remains separate desired-state reconciliation debt.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L49-L74",
+          "version": "repo-lines-v1:sha256:51f3805db39a520ce19c0bbc655325a74cfbf900f81c5e124fca04e0ca09b268:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZmZhYWEyMzgzOTA0NmNhMmE0NzA2NDg0MTk5ZTk3NzMwODEwYzM2ZDNlN2UxZGJmNjc1NTY3MzVlMWJkOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNWM4NWJjMDcwMDQxZTY3ZGQxOWU4NDBjYzVlYjgwYWRkMTE1ZWE3ZWQ1NTA2ZmQ1YzA4ZTQ0ZDEzYmM2ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkOWJkMzgyYTNkYzg0MDVkOWZjMGVkZjBhNzUzNmUyODNkMjY5MTkzNDE2YTBhYTI5ZjQ5NjhiMzkzYmE5YzQifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L110-L128",
+          "version": "repo-lines-v1:sha256:c870a5e40c6fcef683549389b4c5478a943601b83652e6f9029efa84478d6508:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTNkNDEwN2Q2OGUyZDVmMDY2MTczMWQxZTMwNDFmOWY0ZDkwN2I0N2FhMDA1M2ZiYTkzNmJlZTc5OTAzYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNTY3MThjZjNlNjc3MDk0NjUyYTlkOGZjMThhMzAxNGYxOTgzY2Q1MzExYjE4NjYyZmQxMzA4MWViMWI1ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZTc2OGM3Y2I4ODlmNzk1NDhkMDU1YWNjMGI5ZWQxODkzNDc0YjgzNGIyOTBhNmQ2NzgzOWViMjlmNGUzOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhYmFmOWJkMWZiOGNiZTdiNjZjZDczNzhlN2ZmYzIzNGFmYTZmNGFlYWI3N2UwNDIzMjc4MjJhOTYyOGRkNWMifQ"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml",
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
+        }
+      ]
+    },
+    {
+      "id": "claim_32128818855a470997110fea6b8829ad",
+      "statement": "Hub diagnostic output must be filtered before sharing; environment files, unrestricted inspection output, authentication URLs and keys must not be emitted into the operations transcript.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L133-L145",
+          "version": "repo-lines-v1:sha256:16bf46afbfd2c3d9905b444d29f664779e658c5a1e3c74174f828dc16f34f507:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NzViMTI0MzY3NTIyY2RjMmMwYzAxNDM3YjE5OTlkZDM2Y2YxMzczMTUwMDE3YmUxY2NjNWE5M2YzMTFmZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1YzI0Nzk3OGU3MjJhM2FkN2VhMjJlM2E3NGRjMmE2MmVhYzQxYzdlMzJmYzU2MmZhYjk2Y2Y1YjU5MzZlOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L25-L28",
+          "version": "repo-lines-v1:sha256:646dc275bf5b2eb9424440c6edf8f26fe34bc2ad59229bf3440109ce59075591:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI2YzVjMDBiZDk1NmZiMTY5ZjZmZmVhZmQ2YWJiZDZhZWU5NmUwMjEwMDkxYjQxN2I5NWY5M2MzOGJlNzRiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMzODQ3NzY1OTA5OGIxMDAzOGRiNjNkNDQzZGM4NGFmNDNiNGNkMmZhNzUwMzJmODkyNzU2NmJlYmVkZjQ3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE1MjhkOTNjYTUxODQzNDRmZDBhZGM1MGVkZTQ5MTQwMmE3NWI5Y2Q4NTBmYzhkYTYwZmU1YmU1MWZmNTFlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI0MWUwM2IwOTM0MDkzMWI1ODk3Zjk4NWJlYjA4Zjg4MjYxZGM3NDFhMzU4Y2Q4ZmQ0NmI4NWVmOTFlYmYyZCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T07:23:30.062Z"
+    "at": "2026-12-06T17:46:58.318Z"
   }
 }
