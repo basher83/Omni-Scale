@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "e5341abc3199",
+  "strategy": "manual-commit",
+  "branch": "claude/project-thread-ur1n7h",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "omni/compose.yml",
+    "omni/omni.env.example",
+    "renovate.json"
+  ],
+  "sessions": [
+    {
+      "metadata": "/e5/341abc3199/0/metadata.json",
+      "transcript": "/e5/341abc3199/0/full.jsonl",
+      "compact_transcript": "/e5/341abc3199/0/transcript.jsonl",
+      "content_hash": "/e5/341abc3199/0/content_hash.txt",
+      "prompt": "/e5/341abc3199/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 82,
+    "cache_creation_tokens": 48641,
+    "cache_read_tokens": 7788334,
+    "output_tokens": 26269,
+    "api_call_count": 41
+  },
+  "redaction": {
+    "replacements": 137,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 6,
+      "credentialed_uri": 0,
+      "entropy": 125,
+      "key_context": 6,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
