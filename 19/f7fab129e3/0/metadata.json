@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "19f7fab129e3",
+  "session_id": "a93841dd-0cb1-42bd-91f0-0d353819af5f",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-07T05:59:43.123517Z",
+  "branch": "claude/talos-v1147-1796623179",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "clusters/talos-prod-01.yaml"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "0185cf6a1314",
+  "checkpoint_transcript_start": 982,
+  "transcript_lines_at_start": 982,
+  "compact_transcript_start": 128,
+  "token_usage": {
+    "input_tokens": 90,
+    "cache_creation_tokens": 54552,
+    "cache_read_tokens": 12464066,
+    "output_tokens": 29555,
+    "api_call_count": 45
+  },
+  "session_token_usage": {
+    "input_tokens": 300,
+    "cache_creation_tokens": 301681,
+    "cache_read_tokens": 31877422,
+    "output_tokens": 96365,
+    "api_call_count": 150
+  },
+  "redaction": {
+    "replacements": 187,
+    "layers": {
+      "betterleaks": 6,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 8,
+      "credentialed_uri": 0,
+      "entropy": 166,
+      "key_context": 7,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 6
+  }
+}

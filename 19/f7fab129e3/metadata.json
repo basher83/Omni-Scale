@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "19f7fab129e3",
+  "strategy": "manual-commit",
+  "branch": "claude/talos-v1147-1796623179",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "clusters/talos-prod-01.yaml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/19/f7fab129e3/0/metadata.json",
+      "transcript": "/19/f7fab129e3/0/full.jsonl",
+      "compact_transcript": "/19/f7fab129e3/0/transcript.jsonl",
+      "content_hash": "/19/f7fab129e3/0/content_hash.txt",
+      "prompt": "/19/f7fab129e3/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 90,
+    "cache_creation_tokens": 54552,
+    "cache_read_tokens": 12464066,
+    "output_tokens": 29555,
+    "api_call_count": 45
+  },
+  "redaction": {
+    "replacements": 187,
+    "layers": {
+      "betterleaks": 6,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 8,
+      "credentialed_uri": 0,
+      "entropy": 166,
+      "key_context": 7,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
