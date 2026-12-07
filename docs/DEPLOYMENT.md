@@ -378,7 +378,7 @@ services:
       - "192.168.10.20:8100:8100"
 
   omni:
-    image: ghcr.io/siderolabs/omni:v1.9.3  # renovate-managed, see omni/compose.yml
+    image: ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}  # tag@digest in omni.env, renovate-managed via omni/omni.env.example
     container_name: omni
     network_mode: "service:omni-tailscale"
     depends_on:
