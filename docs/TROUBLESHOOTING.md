@@ -33,7 +33,7 @@ Parts of the failure chain that are not mapped from primary evidence:
 
 - Cilium's documented auto-detection (PR [cilium/cilium#4687](https://github.com/cilium/cilium/pull/4687)) reads the MTU of the default-route device. Issue [cilium/cilium#14339](https://github.com/cilium/cilium/issues/14339) shows a 9000-MTU interface winning over a 1500-MTU one. The exact path that resolves to siderolink's 1280 on Talos is not documented in upstream sources.
 - Pre-fix pod MTU across namespaces was asserted in the 2026-04-06 fix session AAR but not sampled in any record. Post-fix sampling confirms 1450 on both Tailscale proxies and Longhorn manager.
-- Tailscale Ingress proxy pods use gVisor userspace netstack ([Tailscale docs](https://tailscale.com/docs/concepts/userspace-networking); local research at `workshop/ensue-snapshot/2026-04-14/research/otel-protocol-tailscale/technical/tailscale-h2c-proxy-mechanism.md`). Tailscale documents a kernel-vs-netstack performance gap ([kb/1177](https://tailscale.com/kb/1177/kernel-vs-userspace-routers/)) but does not document MTU-fragmentation behavior under netstack specifically. Tailscale Ingress was the loudest symptom; the mechanism for that is not proven.
+- Tailscale Ingress was the loudest symptom. Why it degraded more than other traffic is not established: no primary source ties the Tailscale proxy's networking mode to MTU-fragmentation behavior. Tailscale documents a general kernel-vs-userspace performance gap ([kb/1177](https://tailscale.com/kb/1177/kernel-vs-userspace-routers/)), which is context, not a mechanism.
 
 Fix session AAR: `lab-polish/aar/2026-04-06-cilium-mtu-siderolink-fix.md`.
 
@@ -194,9 +194,9 @@ controlPlane:
 kind: Cluster
 name: my-cluster
 kubernetes:
-  version: v1.34.2
+  version: v1.36.2
 talos:
-  version: v1.12.0
+  version: v1.13.6
 ---
 kind: ControlPlane
 machineClass:

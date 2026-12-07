@@ -2,7 +2,7 @@
 
 **Project Name:** Omni-Scale
 **Architecture:** Hub-and-Spoke (Path 1) with Split-Horizon DNS
-**Version Target:** Omni v1.4.6+
+**Version Target:** the Omni image pinned in `omni/compose.yml`
 
 ---
 

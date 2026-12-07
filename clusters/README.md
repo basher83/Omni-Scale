@@ -12,9 +12,9 @@ name: my-cluster
 labels:
   environment: production
 kubernetes:
-  version: v1.34.2
+  version: v1.36.2
 talos:
-  version: v1.12.0
+  version: v1.13.6
 patches:
   - name: disable-default-cni
     inline:
@@ -57,8 +57,8 @@ Defines the cluster name, versions, and cluster-wide patches.
 |-------|-------------|
 | `name` | Cluster identifier |
 | `labels` | Cluster-level labels (key-value pairs) |
-| `kubernetes.version` | Kubernetes version (e.g., v1.34.2) |
-| `talos.version` | Talos Linux version (e.g., v1.11.5) |
+| `kubernetes.version` | Kubernetes version (e.g., v1.36.2) |
+| `talos.version` | Talos Linux version (e.g., v1.13.6) |
 | `patches` | Cluster-wide Talos machine config patches |
 
 ### ControlPlane
@@ -159,9 +159,9 @@ name: talos-prod-cluster
 labels:
   cluster-id: "1"
 kubernetes:
-  version: v1.34.2
+  version: v1.36.2
 talos:
-  version: v1.12.0
+  version: v1.13.6
 patches:
   - name: disable-default-cni
     inline:
@@ -226,7 +226,7 @@ patches:
       machine:
         nodeLabels:
           node-role.kubernetes.io/worker: ""
-  - file: patches/gpu-worker.yaml
+  - file: patches/examples/gpu-worker.yaml
   - name: longhorn-storage
     inline:
       machine:
