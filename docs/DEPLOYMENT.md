@@ -312,7 +312,7 @@ DNS was the primary source of friction. The final architecture relies on Split-H
 
 > Note: Uses v1.4+ flag syntax.
 >
-> Compose does not read `omni.env` on its own (it only auto-loads `.env`). Pass it on every command: `docker compose --env-file omni.env -f compose.yaml <cmd>`. Without it, `${OMNI_IMG_TAG}` and the other values resolve empty.
+> Compose does not read `omni.env` on its own (it only auto-loads `.env`). Pass it on every command: `docker compose --env-file omni.env <cmd>`, run from the directory that holds the compose file. Without it, `${OMNI_IMG_TAG}` and the other values resolve empty.
 
 ```bash
 # Omni image tag@digest (compose reads it as ${OMNI_IMG_TAG}). Bump one minor per upgrade hop.
