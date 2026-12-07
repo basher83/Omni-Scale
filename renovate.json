@@ -29,6 +29,18 @@
             ],
             "depNameTemplate": "kubernetes/kubernetes",
             "datasourceTemplate": "github-releases"
+        },
+        {
+            "customType": "regex",
+            "description": "Update the Omni image tag@digest in the omni.env template (compose.yml reads OMNI_IMG_TAG, per upstream deploy/compose)",
+            "managerFilePatterns": [
+                "/^omni/omni\\.env\\.example$/"
+            ],
+            "matchStrings": [
+                "OMNI_IMG_TAG=(?<currentValue>v[\\d.]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+            ],
+            "depNameTemplate": "ghcr.io/siderolabs/omni",
+            "datasourceTemplate": "docker"
         }
     ],
     "packageRules": [
