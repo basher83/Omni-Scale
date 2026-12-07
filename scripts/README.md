@@ -4,8 +4,9 @@ Automation scripts for Omni-Scale infrastructure management.
 
 ## disaster-recovery.sh
 
-Automated cluster destruction and recreation from declarative specs. Executes
-the full DR drill without human intervention after initial confirmation.
+Automated cluster destruction and recreation from declarative specs. After the
+initial confirmation, the DR drill runs unattended unless the Infisical
+bootstrap secret is missing (see *Secret creation* below).
 
 ### Usage
 

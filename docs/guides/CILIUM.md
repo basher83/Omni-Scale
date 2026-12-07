@@ -73,7 +73,7 @@ kubectl -n kube-system get ds cilium -o jsonpath='{.metadata.managedFields[*].ma
 # → helm kubectl-rollout kube-controller-manager
 ```
 
-No ArgoCD Application manages Cilium. GitOps management of Cilium is tracked in `docs/ROADMAP.md`.
+No ArgoCD Application manages Cilium. GitOps management of Cilium is tracked in [#24](https://github.com/basher83/Omni-Scale/issues/24).
 
 ## Disable kube-proxy (REQUIRED)
 
