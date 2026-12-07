@@ -30,8 +30,12 @@ upgrade request.
   Rendered against the deployed `omni.env`, `main`'s compose matched the deployed
   one except for the empty `--eula-accept-*` flags (verified 2026-12-07).
 - EULA: accepted in Omni state on 2026-07-20. Omni >= 1.13 will not start without
-  an accepted EULA, so a restore from older state needs `EULA_ACCEPT_NAME` and
-  `EULA_ACCEPT_EMAIL` set in `omni.env`.
+  an accepted EULA. Omni reads acceptance only from the `--eula-accept-name` and
+  `--eula-accept-email` flags, so a restore from older state needs both: a
+  `compose.yaml` that passes those flags (as `omni/compose.yml` does) and
+  non-empty `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL` in `omni.env`. The deployed
+  `compose.yaml` does not pass the flags today, so setting only the env vars
+  does nothing there.
 - `omni.env` and `omni.asc` are mode `600` on omni-host. Keep them that way.
 - Access: `ssh ansible@omni-host` (verified 2026-12-07). `omnictl` runs from the
   workstation; use the client that matches the backend API version.

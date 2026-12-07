@@ -313,6 +313,8 @@ DNS was the primary source of friction. The final architecture relies on Split-H
 > Note: Uses v1.4+ flag syntax.
 
 ```bash
+# Omni image tag@digest (compose reads it as ${OMNI_IMG_TAG}). Bump one minor per upgrade hop.
+OMNI_IMG_TAG=v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf
 OMNI_ACCOUNT_UUID=[UUID]
 NAME=omni
 EVENT_SINK_PORT=8091
@@ -338,6 +340,10 @@ SIDEROLINK_WIREGUARD_ADVERTISED_ADDR="192.168.10.20:50180"
 # Public Access
 ADVERTISED_API_URL="https://omni.spaceships.work"
 ADVERTISED_K8S_PROXY_URL="https://omni.spaceships.work:8100/"
+
+# EULA (insurance for fresh install or restore; Omni >= 1.13 will not start without an accepted EULA)
+EULA_ACCEPT_NAME="[Your Name]"
+EULA_ACCEPT_EMAIL=[you@example.com]
 
 # Auth0 Config (Legacy flag style to prevent double https:// issue)
 AUTH='--auth-auth0-enabled=true --auth-auth0-domain=dev-so2wa1cutbtcbdi8.us.auth0.com --auth-auth0-client-id=[CLIENT_ID]'
@@ -413,6 +419,8 @@ services:
       --machine-api-advertised-url=${SIDEROLINK_ADVERTISED_API_URL}
       --siderolink-wireguard-advertised-addr=${SIDEROLINK_WIREGUARD_ADVERTISED_ADDR}
       --initial-users=${INITIAL_USER_EMAILS}
+      --eula-accept-name="${EULA_ACCEPT_NAME}"
+      --eula-accept-email=${EULA_ACCEPT_EMAIL}
       ${AUTH}
 ```
 
