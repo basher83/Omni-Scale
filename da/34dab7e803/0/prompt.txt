@@ -1,0 +1,7 @@
+<task-notification>
+<task-id>bi5y0uhpr</task-id>
+<tool-use-id>toolu_014xhHS7SMmCTJ47f6SQoWvL</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-basher8383-3I-lab-Omni-Scale/a93841dd-0cb1-42bd-91f0-0d353819af5f/tasks/bi5y0uhpr.output</output-file>
+<status>completed</status>
+<summary>Background command "Check stale references, commit skill update" completed (exit code 0)</summary>
+</task-notification>
