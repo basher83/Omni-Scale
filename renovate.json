@@ -30,5 +30,17 @@
             "depNameTemplate": "kubernetes/kubernetes",
             "datasourceTemplate": "github-releases"
         }
+    ],
+    "packageRules": [
+        {
+            "description": "Omni sidecar tracks floating tailscale/tailscale:stable per Tailscale docs; do not pin a digest (operator decision 2026-12-07, #38)",
+            "matchFileNames": [
+                "omni/compose.yml"
+            ],
+            "matchPackageNames": [
+                "tailscale/tailscale"
+            ],
+            "pinDigests": false
+        }
     ]
 }

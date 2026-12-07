@@ -22,7 +22,15 @@ upgrade request.
 - Deployed state: `omni-host` (a VM — not Holly, which is the Proxmox host
   underneath), directory `/home/ansible/docker/omni`, deployed filename
   `compose.yaml`. It is **not** a git clone — the file must be synced to it.
-- Access: `ssh root@omni-host`. `omnictl` runs from the workstation (mise pin).
+- Known drift (verified 2026-12-07, #38): the deployed `compose.yaml` predates
+  `main`. It reads the Omni image from `OMNI_IMG_TAG` in `omni.env` (no digest)
+  and has no `env_file: omni.env` lines. The operator chose `main`'s shape:
+  digest-pinned Omni image literal, `env_file` kept, Tailscale on floating
+  `:stable`. The first redeploy from `main` replaces the deployed file; after
+  that, `OMNI_IMG_TAG` is unused and image bumps edit the literal.
+- `omni.env` and `omni.asc` are mode `600` on omni-host. Keep them that way.
+- Access: `ssh ansible@omni-host` (verified 2026-12-07). `omnictl` runs from the
+  workstation; use the client that matches the backend API version.
 - Authentication: deployed Omni uses Auth0; its Tailscale sidecar provides
   network access, not Omni user authentication. Refresh this fact from filtered
   deployed configuration if authentication is in scope; never print environment
