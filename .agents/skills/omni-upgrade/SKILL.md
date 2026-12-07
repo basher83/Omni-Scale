@@ -17,12 +17,30 @@ upgrade request.
 
 ## Facts
 
-- Desired state: Omni's version pin and Tailscale's floating `stable` tag in
-  `omni/compose.yml`. Record resolved image IDs/digests before and after changes.
+- Desired state: `omni/compose.yml` (same shape as upstream `deploy/compose`),
+  with the Omni image as `${OMNI_IMG_TAG}` and its tag@digest pinned in
+  `omni/omni.env.example` (Renovate-managed). Tailscale floats on `:stable`.
+  Record resolved image IDs/digests before and after changes.
 - Deployed state: `omni-host` (a VM — not Holly, which is the Proxmox host
   underneath), directory `/home/ansible/docker/omni`, deployed filename
   `compose.yaml`. It is **not** a git clone — the file must be synced to it.
-- Access: `ssh root@omni-host`. `omnictl` runs from the workstation (mise pin).
+- Upgrade mechanism (operator decision 2026-12-07, #38): change only
+  `OMNI_IMG_TAG=<tag>@<digest>` in the deployed `omni.env`, one minor per hop,
+  keeping a per-hop copy of `omni.env`. Leave the deployed `compose.yaml` alone.
+  Rendered against the deployed `omni.env`, `main`'s compose matched the deployed
+  one except for the empty `--eula-accept-*` flags (verified 2026-12-07).
+- EULA: accepted in Omni state on 2026-07-20. Omni >= 1.13 will not start without
+  an accepted EULA. This deployment supplies acceptance through the
+  `--eula-accept-name` and `--eula-accept-email` flags (Omni 1.13+ also accepts
+  an `eulaAccept` config-file field, per the v1.13.0 notes; not used here), so a
+  restore from older state needs both: a
+  `compose.yaml` that passes those flags (as `omni/compose.yml` does) and
+  non-empty `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL` in `omni.env`. The deployed
+  `compose.yaml` does not pass the flags today, so setting only the env vars
+  does nothing there.
+- `omni.env` and `omni.asc` are mode `600` on omni-host. Keep them that way.
+- Access: `ssh ansible@omni-host` (verified 2026-12-07). `omnictl` runs from the
+  workstation; use the client that matches the backend API version.
 - Authentication: deployed Omni uses Auth0; its Tailscale sidecar provides
   network access, not Omni user authentication. Refresh this fact from filtered
   deployed configuration if authentication is in scope; never print environment

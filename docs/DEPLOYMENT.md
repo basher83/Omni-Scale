@@ -311,8 +311,12 @@ DNS was the primary source of friction. The final architecture relies on Split-H
 #### Configuration (omni.env)
 
 > Note: Uses v1.4+ flag syntax.
+>
+> Compose does not read `omni.env` on its own (it only auto-loads `.env`). Pass it on every command: `docker compose --env-file omni.env <cmd>`, run from the directory that holds the compose file. Without it, `${OMNI_IMG_TAG}` and the other values resolve empty.
 
 ```bash
+# Omni image tag@digest (compose reads it as ${OMNI_IMG_TAG}). Bump one minor per upgrade hop.
+OMNI_IMG_TAG=v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf
 OMNI_ACCOUNT_UUID=[UUID]
 NAME=omni
 EVENT_SINK_PORT=8091
@@ -338,6 +342,10 @@ SIDEROLINK_WIREGUARD_ADVERTISED_ADDR="192.168.10.20:50180"
 # Public Access
 ADVERTISED_API_URL="https://omni.spaceships.work"
 ADVERTISED_K8S_PROXY_URL="https://omni.spaceships.work:8100/"
+
+# EULA (insurance for fresh install or restore; Omni >= 1.13 will not start without an accepted EULA)
+EULA_ACCEPT_NAME="[Your Name]"
+EULA_ACCEPT_EMAIL=[you@example.com]
 
 # Auth0 Config (Legacy flag style to prevent double https:// issue)
 AUTH='--auth-auth0-enabled=true --auth-auth0-domain=dev-so2wa1cutbtcbdi8.us.auth0.com --auth-auth0-client-id=[CLIENT_ID]'
@@ -378,7 +386,7 @@ services:
       - "192.168.10.20:8100:8100"
 
   omni:
-    image: ghcr.io/siderolabs/omni:v1.9.3  # renovate-managed, see omni/compose.yml
+    image: ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}  # tag@digest in omni.env, renovate-managed via omni/omni.env.example
     container_name: omni
     network_mode: "service:omni-tailscale"
     depends_on:
@@ -413,6 +421,8 @@ services:
       --machine-api-advertised-url=${SIDEROLINK_ADVERTISED_API_URL}
       --siderolink-wireguard-advertised-addr=${SIDEROLINK_WIREGUARD_ADVERTISED_ADDR}
       --initial-users=${INITIAL_USER_EMAILS}
+      --eula-accept-name="${EULA_ACCEPT_NAME}"
+      --eula-accept-email=${EULA_ACCEPT_EMAIL}
       ${AUTH}
 ```
 
@@ -585,7 +595,7 @@ Diagnose startup crashes, authentication errors, and port binding issues.
 |---------|---------|-------------------|
 | `docker logs -f omni` | Startup | Reveals config errors ("missing required config value: SQLite"), auth errors ("invalid jwt"), or success ("reconcile succeeded") |
 | `docker logs omni --tail=50` | Auth Debugging | Shows `x509: certificate is valid for...` errors confirming TLS mismatch |
-| `docker compose ps` | Connection Refused | Verifies which ports are exposed to LAN |
+| `docker compose --env-file omni.env ps` | Connection Refused | Verifies which ports are exposed to LAN |
 | `ls -F /etc/etcd/` | Data Persistence | Check for existing database files (`omni.db`) that may need wiping |
 
 ### LXC Worker Networking (The Bridge)
@@ -628,7 +638,7 @@ Force a clean slate when configuration drifts.
 |---------|---------|
 | `docker volume rm <volume_name>` | Delete persistent data to force cert/identity regeneration |
 | `sudo rm -rf ./etcd-data/*` | Manual deletion of bind-mounted data |
-| `docker compose up -d --force-recreate` | Discard containers, rebuild from fresh config |
+| `docker compose --env-file omni.env up -d --force-recreate` | Discard containers, rebuild from fresh config |
 
 ---
 

@@ -1,9 +1,8 @@
 services:
   omni-tailscale:
-    image: tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
+    image: tailscale/tailscale:stable  # floats on purpose (Tailscale docs); renovate.json disables digest pinning
     container_name: omni-tailscale
     hostname: omni
-    env_file: omni.env
     healthcheck:
       test: ["CMD", "tailscale", "status"]
       interval: 10s
@@ -31,9 +30,8 @@ services:
       - "${HOST_IP:-192.168.10.20}:8100:8100"       # Kubernetes Proxy
 
   omni:
-    image: ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf
+    image: ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}  # tag@digest set in omni.env (upstream deploy/compose pattern)
     container_name: omni
-    env_file: omni.env
     network_mode: "service:omni-tailscale"
     depends_on:
       omni-tailscale:
@@ -66,4 +64,6 @@ services:
       --machine-api-advertised-url=${SIDEROLINK_ADVERTISED_API_URL}
       --siderolink-wireguard-advertised-addr=${SIDEROLINK_WIREGUARD_ADVERTISED_ADDR}
       --initial-users=${INITIAL_USER_EMAILS}
+      --eula-accept-name="${EULA_ACCEPT_NAME}"
+      --eula-accept-email=${EULA_ACCEPT_EMAIL}
       ${AUTH}
