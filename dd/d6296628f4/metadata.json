@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "ddd6296628f4",
+  "strategy": "manual-commit",
+  "branch": "claude/project-thread-ur1n7h",
+  "checkpoints_count": 3,
+  "files_touched": [
+    ".agents/skills/omni-upgrade/SKILL.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/dd/d6296628f4/0/metadata.json",
+      "transcript": "/dd/d6296628f4/0/full.jsonl",
+      "compact_transcript": "/dd/d6296628f4/0/transcript.jsonl",
+      "content_hash": "/dd/d6296628f4/0/content_hash.txt",
+      "prompt": "/dd/d6296628f4/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 76,
+    "cache_creation_tokens": 167737,
+    "cache_read_tokens": 5523072,
+    "output_tokens": 23323,
+    "api_call_count": 38
+  },
+  "redaction": {
+    "replacements": 76,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 0,
+      "entropy": 68,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
