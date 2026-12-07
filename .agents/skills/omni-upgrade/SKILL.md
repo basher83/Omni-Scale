@@ -17,17 +17,21 @@ upgrade request.
 
 ## Facts
 
-- Desired state: Omni's version pin and Tailscale's floating `stable` tag in
-  `omni/compose.yml`. Record resolved image IDs/digests before and after changes.
+- Desired state: `omni/compose.yml` (same shape as upstream `deploy/compose`),
+  with the Omni image as `${OMNI_IMG_TAG}` and its tag@digest pinned in
+  `omni/omni.env.example` (Renovate-managed). Tailscale floats on `:stable`.
+  Record resolved image IDs/digests before and after changes.
 - Deployed state: `omni-host` (a VM — not Holly, which is the Proxmox host
   underneath), directory `/home/ansible/docker/omni`, deployed filename
   `compose.yaml`. It is **not** a git clone — the file must be synced to it.
-- Known drift (verified 2026-12-07, #38): the deployed `compose.yaml` predates
-  `main`. It reads the Omni image from `OMNI_IMG_TAG` in `omni.env` (no digest)
-  and has no `env_file: omni.env` lines. The operator chose `main`'s shape:
-  digest-pinned Omni image literal, `env_file` kept, Tailscale on floating
-  `:stable`. The first redeploy from `main` replaces the deployed file; after
-  that, `OMNI_IMG_TAG` is unused and image bumps edit the literal.
+- Upgrade mechanism (operator decision 2026-12-07, #38): change only
+  `OMNI_IMG_TAG=<tag>@<digest>` in the deployed `omni.env`, one minor per hop,
+  keeping a per-hop copy of `omni.env`. Leave the deployed `compose.yaml` alone.
+  Rendered against the deployed `omni.env`, `main`'s compose matched the deployed
+  one except for the empty `--eula-accept-*` flags (verified 2026-12-07).
+- EULA: accepted in Omni state on 2026-07-20. Omni >= 1.13 will not start without
+  an accepted EULA, so a restore from older state needs `EULA_ACCEPT_NAME` and
+  `EULA_ACCEPT_EMAIL` set in `omni.env`.
 - `omni.env` and `omni.asc` are mode `600` on omni-host. Keep them that way.
 - Access: `ssh ansible@omni-host` (verified 2026-12-07). `omnictl` runs from the
   workstation; use the client that matches the backend API version.
