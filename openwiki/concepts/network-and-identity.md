@@ -5,7 +5,7 @@ description: How Talos boot-time LAN access, administrative tailnet access, DNS,
 tags: [networking, dns, identity, tailscale, tls, talos, omni]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
   - id: openwiki-source-a663b891b81e0bc2e598b342
     resource: repo://.agents/skills/omni-talos/references/architecture.md
@@ -25,7 +25,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-349061ed719953c349362394
     resource: repo://proxmox-provider/config.yaml.example
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Network, DNS and identity dependencies
@@ -170,7 +170,7 @@ Existing pod veth MTUs do not change in place. The documented repair restarts Ci
 
 Validate each boundary separately rather than testing only dashboard availability:
 
-- **DNS and LAN:** resolve `omni.spaceships.work` from the Proxmox/VM boot context and confirm the LAN answer. Check cross-subnet routing and the four hub port publications with `docker compose ps`.
+- **DNS and LAN:** resolve `omni.spaceships.work` from the Proxmox/VM boot context and confirm the LAN answer. Check cross-subnet routing and the four hub port publications with `docker compose ps`, distinguishing TCP `443`, `8090`, and `8100` from UDP `50180`. Compare the advertised machine API URL and WireGuard address with the destinations the VM can actually reach; a working UI is not a substitute for this check.
 - **Sidecar and application path:** inspect sidecar logs and `tailscale status`, then test HTTPS from the worker network namespace. If Tailscale probes work but application traffic fails, check TUN access, kernel mode, and `tailscale0`.
 - **TLS and human login:** confirm the shared HTTPS hostname works and Auth0 login succeeds without a certificate-name or double-scheme error.
 - **Provider authorization:** check the provider is connected and healthy, then test actual VM creation/registration. Network reachability alone does not validate either API credential.

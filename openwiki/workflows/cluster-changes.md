@@ -5,8 +5,10 @@ description: How Omni cluster templates reference Proxmox machine classes, and h
 tags: [omni, provisioning, proxmox, talos, cluster-changes]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
+  - id: openwiki-source-89ef342717cb8e187e3d6697
+    resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-9de29a925e4d5e9aef366b1b
     resource: repo://.agents/skills/omni-update-rollout/SKILL.md
   - id: openwiki-source-6fc75f636d0ac5ae33f22043
@@ -39,7 +41,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Machine classes, templates and safe cluster changes
@@ -74,7 +76,9 @@ flowchart TD
 ```
 *Provisioning flows from a template's class reference through provider selection and VM parameters to Talos registration.*
 
-The provider is a separately deployed service, not code implemented in these YAML files. Registration also depends on boot-time network reachability: this deployment documents same-L2 provider/VM placement and LAN-resolvable Omni DNS for VMs that are not yet on Tailscale. A successful template validation does not prove that boot path works. See [Troubleshooting](../operations/troubleshooting.md).
+The provider is a separately deployed service, not code implemented in these YAML files. In [provider Compose](../../proxmox-provider/compose.yml), the application shares the `worker-tailscale` network namespace and waits for that sidecar's health check. The Tailscale image is digest-pinned, but the provider application still references `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix`. That sidecar pin neither pins the provider application nor establishes its live Omni API compatibility.
+
+Registration also depends on boot-time network reachability: this deployment documents same-L2 provider/VM placement and LAN-resolvable Omni DNS for VMs that are not yet on Tailscale. A successful template validation does not prove that boot path works. See [Troubleshooting](../operations/troubleshooting.md).
 
 ## Checked-in production versus minimal test fixture
 
@@ -144,7 +148,7 @@ extraMounts:
       - rw
 ```
 
-That worker-only `/var/local/longhorn` → `/var/lib/longhorn` mount is the substrate's Longhorn contract. Longhorn Helm configuration, StorageClasses, backup targets, RecurringJobs and restore procedures belong to `../mothership-gitops`, not to these templates.
+That worker-only `/var/local/longhorn` → `/var/lib/longhorn` mount is the substrate's Longhorn contract. Longhorn Helm configuration, StorageClasses, backup targets, RecurringJobs and restore procedures belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not to these templates.
 
 The GPU examples in the cluster README and [GPU patch](../../clusters/patches/examples/gpu-worker.yaml) are **examples, not active production configuration**. Neither checked-in template references the patch. It includes example network addresses and a GPU role label; review both networking and NodeRestriction before adapting it.
 
@@ -168,7 +172,7 @@ For broader quality checks, see [Validation](../testing/validation.md). Offline 
 
 The [recorded rollout procedure](../../.agents/skills/omni-update-rollout/SKILL.md) explicitly makes the live backend authoritative: **Omni Hub gates Talos; Talos gates Kubernetes**. A version edit or Renovate PR title is not sufficient evidence of compatibility.
 
-1. **Triage dependencies.** Keep the `omnictl` pin matched to the Hub. Record deployed provider digest, upstream revision and proposed provider/Omni API requirements. The checked-in `local-fix` provider image is a historical reference requiring provenance reconciliation, not an evergreen workaround.
+1. **Triage dependencies.** Keep the `omnictl` pin matched to the Hub. Record the deployed **provider application** digest, upstream revision and proposed provider/Omni API requirements using the read-only inspection in [Provider setup](../../.agents/skills/omni-talos/references/provider-setup.md). Do not substitute the Tailscale sidecar digest for provider provenance. The checked-in `local-fix` application reference is historical desired state requiring reconciliation with the verified deployed image before redeployment, not an evergreen workaround or proof of compatibility. Do not blindly redeploy it over the running stack.
 2. **Query the live compatibility gate:**
 
    ```bash
@@ -178,7 +182,7 @@ The [recorded rollout procedure](../../.agents/skills/omni-update-rollout/SKILL.
    ```
 
    If versions are absent, upgrade the Hub using [Hub lifecycle](../operations/hub-lifecycle.md), then repeat the gate. Do not repeatedly retry a rejected sync.
-3. **Preflight.** Read target Talos release notes for config, CNI and extension changes. Check each template extension with `omnictl get talosextensions <ver> -o yaml`. Inspect `omnictl get etcdbackupstatus`; if empty, the procedure requires operator acknowledgment before a control-plane change. Start only from `omnictl cluster status <cluster>` reporting `RUNNING Ready` with healthy machines.
+3. **Preflight.** Read target Talos release notes for config, CNI and extension changes. Check each template extension with `omnictl get talosextensions <ver> -o yaml`. Inspect `omnictl get etcdbackupstatus`; if empty, the procedure requires operator acknowledgment before a control-plane change. Start only from `omnictl cluster status <cluster>` reporting `RUNNING Ready` with healthy machines. Check live provider health with `omnictl get infraprovidercombinedstatus matrix-cluster` and `omnictl get infraproviderhealthstatus matrix-cluster`; provider registration or a healthy Tailscale sidecar alone is insufficient.
 4. **Talos half.** Edit only `talos.version`, validate, commit and push desired state to main **before** sync. Poll cluster status, but verify every machine's Talos version using `omnictl get machinestatus -o json`; the aggregate Ready line can race the next phase.
 5. **Health gate.** Require all nodes Ready, Cilium MTU `1450`, the Cilium DaemonSet fully ready, and zero degraded Longhorn volumes. Rebuilds after reboots may take time; wait and inspect rebuild progress rather than proceeding while degraded.
 6. **Kubernetes half.** Change only `kubernetes.version` in its own commit and sync. The procedure describes staged control-plane components followed by kubelets, without node reboots. Confirm every node reports the target Kubernetes version and repeat the health checks.

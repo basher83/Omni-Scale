@@ -5,7 +5,7 @@ description: Symptom-driven diagnosis of Omni Hub access, DNS, Tailscale sidecar
 tags: [operations, troubleshooting, omni, proxmox, talos, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
   - id: openwiki-source-d71aade7cce465c43fdef991
     resource: repo://.agents/skills/omni-talos/references/debugging.md
@@ -15,6 +15,8 @@ sources:
     resource: repo://.agents/skills/omni-talos/references/recovery-procedures.md
   - id: openwiki-source-ad017f103f82227c6212df2f
     resource: repo://.agents/skills/omni-talos/scripts/provider-ctl.py
+  - id: openwiki-source-3b90aa37c56bc3969c1e53ef
+    resource: repo://.agents/skills/omni-upgrade/SKILL.md
   - id: openwiki-source-8dd5f3fcc6300e003c21f2dc
     resource: repo://docs/audits/AUDIT_REPORT_2026-04-28.md
   - id: openwiki-source-b7b85158fefb9a43f4887ead
@@ -27,7 +29,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Substrate troubleshooting and provider operations
@@ -124,22 +126,28 @@ Inside the provider LXC, resolve exactly one container by service label, then us
 
 ## Hub access fails, or a shared namespace disappears
 
-Read-only checks on the Hub host:
+Read-only checks on the Hub VM (`omni-host`, not its underlying Proxmox host). The deployed stack uses `/home/ansible/docker/omni/compose.yaml`; reconcile it with repository Compose rather than assuming the host directory is a Git clone. Pass `--env-file omni.env` for Compose interpolation: service-level `env_file` alone does not supply `${...}` values while parsing Compose.
 
 ```bash
-cd omni
-docker compose ps
-docker compose logs --tail 100 omni omni-tailscale
+cd /home/ansible/docker/omni
+docker compose --env-file omni.env -f compose.yaml ps
+docker compose --env-file omni.env -f compose.yaml logs --tail 100 omni omni-tailscale
 docker exec omni-tailscale tailscale status
 sudo ss -tlnp
 ```
+
+Inspect UDP listeners separately for the WireGuard endpoint; `ss -tlnp` covers TCP only. Filter logs before sharing them; never dump environment files or unrestricted container inspection output into an incident transcript.
 
 Compare the [actual Hub Compose](../../omni/compose.yml) with the error:
 
 - Missing SQLite path: Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}`; the documented default is `/_out/etcd/omni.db`. Check configuration and storage mounts, not a new empty database.
 - Missing TUN: check `/dev/net/tun` device access and capabilities. Compose uses `devices`, not a bind mount under `volumes`.
 - Startup DNS failure: current healthcheck is `tailscale status`, **not** the stronger DNS-probing example in troubleshooting. Do not assume it proves every dependency is reachable.
-- `joining network namespace of container: No such container`: the historical repair is whole-stack `docker compose down && docker compose up -d`. This interrupts Hub access and machine/proxy connections; capture evidence and plan the outage first.
+- `joining network namespace of container: No such container`: inspect sidecar container IDs, attachments, routes, restart counts, and both processes' actual `/proc/<pid>/ns/net` identities. A configured `network_mode` reference is not proof of a shared live namespace.
+
+**Prefer the focused [Hub lifecycle](hub-lifecycle.md) procedure.** After read-only collection, reconcile the deployed configuration, protect storage/encryption material and Tailscale state, and confirm approved image references resolve to the intended local images. If the sidecar needs restoration or recreation, do that first; require it to be running, online, healthy, and stable with the expected identity before recreating Omni against it. When the sidecar container ID changes, restarting Omni alone does not update its old configured namespace target. Preserve existing mounts and use the lifecycle procedure's explicit gates, not an unreviewed image pull or identity reset.
+
+The historical whole-stack `docker compose down && docker compose up -d` repair interrupts Hub access and machine/proxy connections; it is not the default response. After scoped recovery, compare actual namespaces, check LAN and tailnet HTTPS with valid TLS, and run authenticated Omni reads for provider health, machine connectivity, and cluster availability. A green sidecar healthcheck or HTTP 200 alone is not recovery proof.
 
 Never add `-v` as routine cleanup: losing Tailscale state can leave stale devices and cause hostname suffixes. Do not follow historical tsidp fixes as current authentication guidance; that section explicitly records migration to Auth0. For `invalid signature`, verify context and retry the OIDC flow per [authentication operations](../../docs/OPERATIONS.md#3-authentication). Clearing Omni storage is destructive recovery, not a first-line identity fix. Use [Hub lifecycle](hub-lifecycle.md) and [disaster recovery](../workflows/disaster-recovery.md) for disruptive changes.
 
@@ -187,5 +195,9 @@ The script intends to rewrite selected SCSI options (`ssd`, discard, iothread, c
 Inspect the actual preview and resulting `qm config`; a completion banner is not proof that every requested setting changed. Some optional-setting failures only warn. These source-inspected behaviors are **not an end-to-end validation** on Proxmox. After an approved apply, verify boot, network/storage access, Omni machine health, and Kubernetes readiness; retain the pre-change configuration for rollback.
 
 ## Evidence freshness
+
+For review against baseline `144aed511a656254f2db9b6a1a3e5e10494e3b3b`, distinguish image selection from runtime evidence. Current [Hub Compose](../../omni/compose.yml) selects Tailscale with `stable@sha256:…`; [provider Compose](../../proxmox-provider/compose.yml) uses `latest@sha256:…`, with both sidecars selecting the same digest. These digest-qualified references do **not** establish deployed image identity, repaired DNS, changed LAN listeners, or successful incident recovery. The declared ports, namespace dependencies, healthchecks, and provider configuration described above still need deployment-time verification.
+
+**Sidecar pinning does not establish provider source ancestry.** The provider image remains `:local-fix` in checked-in desired state, an unresolved reconciliation item. Keep the provider provenance checks above even when both Tailscale images are digest-pinned; reconcile the provider artifact separately before redeploying.
 
 The [April 28, 2026 audit](../../docs/audits/AUDIT_REPORT_2026-04-28.md) is a dated documentation-drift report, not live infrastructure truth. Its warnings about stale service names, environment keys, and paths explain why this page favors checked-in Compose and helper behavior over copied incident commands. Recheck running artifacts and live status at incident time; keep dated findings separate from permanent operating requirements.

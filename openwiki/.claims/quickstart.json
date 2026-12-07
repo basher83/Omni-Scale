@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:36ba03023699d8d43e83ce4027d3086b1c499f414aba3c6c5a4c307444840dcc",
+  "pageVersion": "sha256:942471ff84904b518ce4b4ec76af52ee95834c65da1d7e24189ef534beaad500",
   "claims": [
     {
       "id": "claim_8be55e2c9549409c9f48a694e173966d",
@@ -114,11 +114,11 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -173,10 +173,32 @@
           "version": "repo-lines-v1:sha256:3d78ec2dcf58ec1bac90ea8734efaa78d8e5fc1d9df2b41310e9c3e85314cdbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGU5ZjJjNWU3MTJmYzEwMDZjMmMxNDM0NmZkYmQzYzA2Nzg4YjIxNmMxZmNjOWIyNGEzYzgyYWNkNjU4NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmY4MDhlYmQ5YTBhZGYxN2Y3M2IxMzM1ODk4MzZiOTE1Y2FlM2I5ZWM4OTIwMTNhYzI3Mzc0NDlmMzA3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YTljYmUzYTkzMmExY2FhMDlhOTlhYzZiZDk1NGMwZmQ0NGZjOGVkNzk2MzU2MzU0NDY3NjVmZDhlYTMyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwODlkZjkzZjhiYTU3YTRkZGJmZDhmMDEzOTYyYzM5NzhjZTRkYjY4MTk5YzRkYTY2NjY0OWIwOTk2Y2VkYTkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9010b334d75a4039acf2798fde0e8bd4",
+      "statement": "Both Tailscale sidecars and the Omni Hub application use digest-qualified Compose image references, but the provider application remains on historical :local-fix; this pinning does not resolve the provider's desired-versus-deployed image drift or remove its pre-redeployment reconciliation gate.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L49-L75",
+          "version": "repo-lines-v1:sha256:b9bbc184cdc9fee00aa4e0eec2c64cade36407584d470df8a609eec48da64eb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYTNhYjE1M2VlMmY4ZGQyNmExZGU3MTVmNmJiNTFkOThhZmI5YzAzM2RiYWI2N2FjNDc1ZjczYzJiOGI2MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNWM4NWJjMDcwMDQxZTY3ZGQxOWU4NDBjYzVlYjgwYWRkMTE1ZWE3ZWQ1NTA2ZmQ1YzA4ZTQ0ZDEzYmM2ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyODk4YmYwNzc4YjMzOWM0OTJmYzNmMWY5MGFhMTE1NmZiMjc3NGU4NWNlOGI1MDlkMDRhYzJiM2VlNmI4MjAifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L47-L51",
+          "version": "repo-lines-v1:sha256:5ee27a4e56b54b6aa503bf5cfd7f0ad50aee8033994d8b1549b009be4f3039c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U4NjA0YmJkZWQ3NWIyY2ViZjY0NzI4NzIyZTY5ZTAzNjg5ZWJiMGY4NzliZjZkYTI0Nzk1OWNjYTZiZTIxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmZlZjI3MDkxMmEzYjUxMzczMzk2ZGI1ZTI4MjcwNTdhMjY0NDBlZDM1YjFlMjI3OTIxOWY5ODMyM2E4Yzc3MyJ9"
+        },
+        {
+          "resource": "repo://omni/compose.yml#L1-L34",
+          "version": "repo-lines-v1:sha256:a53bade5f19ecc08654f9f68c0e1507b941d6d1533f08dc57e234719e0a231ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4OWIwM2MwZjEzMGExNWVkNjQxN2Q1YmFlZjAwMmEzNjM2ZjkwYWI5Zjk2NWMzODQxN2M3MmIwM2RmZWRjN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwOGNmMjRiYTE4NmJhOGY1NDVhNDA0MTMwNjM3MjhiZjdhNTliMzRkNGNjMTg5Y2Y2MDI1MDRiZWM5MTBlNmYifQ"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L1-L31",
+          "version": "repo-lines-v1:sha256:2136cf854eec2da9acbe83c566a2c7acc5b16c469d763dc40f9f2ef8f97c9db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYzJjNTUzNmViMDNkNWJlYjI1NzZlZDU0NDMxZjE3MzYwZTY4ZTMxZDY2MjQ5ZGZkZDljOTU5NzM5Zjg0N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODlmNjM1OTQ1MjJhZjRlMWM1MjU1NWEyNTU0NjQ1NGE0OGU3OGRkOWJmNDIwMmNhYzRiMWJiYjAyMWNmYjkifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-22T17:03:02.055Z"
+    "at": "2026-12-06T17:46:58.318Z"
   }
 }

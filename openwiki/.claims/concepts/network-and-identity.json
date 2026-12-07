@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:aa7cc2810a796b5dba3d2a4eb6d7358aaf63aa3ed7a35886214680c7d2196359",
+  "pageVersion": "sha256:1f4a5744d6dc5373596d519ce4c24cadf9202bcbaa789a88ab57ed0c4e7ad747",
   "claims": [
     {
       "id": "claim_29b94d0b6aa94403966688be7633ef2f",
@@ -38,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://omni/omni.env.example",
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://omni/omni.env.example",
@@ -80,7 +80,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         }
       ]
     },
@@ -100,11 +100,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -114,11 +114,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -138,11 +138,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -156,7 +156,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a101701c9dbe00b19e2bf8a16a67372a8b09dbb9a67d44bc3f666780627832e3"
+          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
         }
       ]
     },
@@ -188,7 +188,7 @@
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         },
         {
           "resource": "repo://proxmox-provider/config.yaml.example",
@@ -202,7 +202,7 @@
       "evidence": [
         {
           "resource": "repo://proxmox-provider/compose.yml",
-          "version": "repo-file-v1:sha256:f883a8fabc465c5fad825e174bc5c1589713fc493d572dbe1bc4267bdf2e20a7"
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         },
         {
           "resource": "repo://proxmox-provider/config.yaml.example",
@@ -261,6 +261,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-12T07:23:30.062Z"
+    "at": "2026-12-06T17:46:58.318Z"
   }
 }

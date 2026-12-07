@@ -5,12 +5,14 @@ description: How the self-hosted Omni Hub, Proxmox provider, and Talos cluster d
 tags: [architecture, omni, talos, proxmox, persistence, ownership]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-12T07:23:30.062Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-3b90aa37c56bc3969c1e53ef
     resource: repo://.agents/skills/omni-upgrade/SKILL.md
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-c1041c318b986e07adf80e3b
     resource: repo://clusters/talos-prod-01.yaml
   - id: openwiki-source-1f2994ce2c818471371d726c
@@ -35,12 +37,12 @@ sources:
     resource: repo://proxmox-provider/config.yaml.example
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-12T07:23:30.062Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Substrate architecture and ownership
 
-Omni-Scale owns the **creation and operation of the Talos substrate**, not the applications installed on Kubernetes. Its management plane is a self-hosted Omni Hub on a Docker VM; its provisioning plane is a Proxmox infrastructure provider running with a Tailscale sidecar inside an LXC on Matrix. The provider creates Talos VMs through the Proxmox API. Talos nodes then register with Omni through SideroLink. Post-bootstrap platform reconciliation belongs to the separate `mothership-gitops` repository.
+Omni-Scale owns the **creation and operation of the Talos substrate**, not the applications installed on Kubernetes. Its management plane is a self-hosted Omni Hub on a Docker VM; its provisioning plane is a Proxmox infrastructure provider running with a Tailscale sidecar inside an LXC on Matrix. The provider creates Talos VMs through the Proxmox API. Talos nodes then register with Omni through SideroLink. Post-bootstrap platform reconciliation belongs to the separate [mothership-gitops](https://github.com/basher83/mothership-gitops) repository.
 
 The important distinction is between **repository intent**, **deployed configuration**, and **observed runtime state**. A committed template or image reference is not evidence that a deployment has adopted it.
 
@@ -111,7 +113,19 @@ Sources: [Hub Compose](../../omni/compose.yml), [provider Compose](../../proxmox
 | Cluster | Machine classes plus `clusters/talos-prod-01.yaml` describe desired VM policy and cluster topology. | `omnictl apply` installs classes; `omnictl cluster template sync` submits cluster intent. Read live machine and cluster status afterward. |
 | Platform | This repo documents substrate prerequisites and the handoff. | `mothership-gitops` owns bootstrap, ArgoCD app waves, Longhorn configuration/backups, External Secrets, Tailscale Operator manifests, ingress, monitoring, and workloads. |
 
-The checked-in Hub image is `ghcr.io/siderolabs/omni:v1.9.3`, and its sidecar uses floating `tailscale/tailscale:stable`. Neither establishes the running version. The provider's `:local-fix` reference is an explicit **desired-state reconciliation gap**: current provider guidance says the hostname workaround was superseded upstream by NoCloud metadata delivery. Older README/runbook advice that a patched build is mandatory is historical, not a safe redeployment instruction. Neither `latest` nor `local-fix` proves image contents or compatibility. Compare the actual running digest with source/build metadata and review provider/Omni compatibility before replacing it.
+The checked-in Compose references constrain three images by digest:
+
+| Service | Tag label | Digest constraint (`sha256`) |
+|---|---|---|
+| Omni Hub | `ghcr.io/siderolabs/omni:v1.9.3` | `d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf` |
+| Hub sidecar | `tailscale/tailscale:stable` | `72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` |
+| Provider sidecar | `tailscale/tailscale:latest` | `72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` |
+
+These are `tag@sha256:…` references: `stable` and `latest` remain channel labels, but the checked-in references are **not floating**. Both sidecars currently select the same digest despite their different labels. This improves image reproducibility; it does not establish the deployed image or imply changes to network namespaces, health dependencies, published ports, or state mounts.
+
+The provider process itself still uses `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` **without a digest constraint**. This is an explicit **desired-state reconciliation gap**: current provider guidance says the hostname workaround was superseded upstream by NoCloud metadata delivery. [AGENTS.md](../../AGENTS.md) records a deployment observation of upstream `:latest` under Compose project `omni-provider`, rather than the checked-in `:local-fix`; that is a recorded observation, not a current runtime check. Neither unqualified `latest` nor `local-fix` proves image contents or compatibility. Compare the actual running digest with source/build metadata and review provider/Omni compatibility before replacing it. Do not overwrite the deployed stack blindly from the repository.
+
+Some descriptions lag executable configuration: the Hub lifecycle skill still calls the Hub sidecar's `stable` reference floating, and AGENTS' overview calls Tailscale authentication even though the Auth0 configuration and lifecycle guidance distinguish user authentication from network access. Older README/runbook advice that a patched provider build is mandatory is historical, not a safe redeployment instruction. Use Compose for checked-in service intent, credential/configuration inputs for their respective identities, and fresh read-only inspection for runtime facts.
 
 The documented historical hostname workaround is useful context, not evidence of current image contents or a successful rollout. Current guidance is in the [Hub lifecycle skill](../../.agents/skills/omni-upgrade/SKILL.md) and [provider image guidance](../../.agents/skills/omni-talos/references/provider-setup.md).
 

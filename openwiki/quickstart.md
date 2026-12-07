@@ -5,8 +5,10 @@ description: Safe local setup and task-based routes for the Omni-managed Talos s
 tags: [quickstart, substrate, mise, validation, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-22T17:03:02.055Z
+    at: 2026-12-06T17:46:58.318Z
 sources:
+  - id: openwiki-source-89ef342717cb8e187e3d6697
+    resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-4d1645cb6317345817452838
@@ -31,7 +33,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-22T17:03:02.055Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 ---
 
 # Quickstart and engineering task map
@@ -102,5 +104,5 @@ Deployment and disaster recovery are **not quickstart defaults**. `omnictl apply
 
 Two especially important review gates:
 
-- **Provider image:** the checked-in Compose file still references `:local-fix`, but its comments identify that as historical and require reconciliation with the verified deployed digest before redeployment. Do not copy the README's old hostname workaround as current deployment advice.
+- **Provider image:** both Tailscale sidecars and the Hub application now have digest-qualified image references in Compose, but the provider application still references historical `:local-fix`. Those pins do **not** resolve provider deployment drift: the provider Compose comments require reconciliation with the verified deployed digest before redeployment. Follow the [provider deployment gates](workflows/deploy-substrate.md) rather than copying the README's old hostname workaround as current deployment advice.
 - **Recovery task:** `mise run disaster-recovery` invokes the script that destroys and recreates the target cluster; it is not a health check. It defaults to `talos-prod-01` and requires confirmation. Read the [recovery workflow](workflows/disaster-recovery.md) before considering it.
