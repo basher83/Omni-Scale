@@ -196,7 +196,7 @@ name: my-cluster
 kubernetes:
   version: v1.36.2
 talos:
-  version: v1.13.6
+  version: v1.14.7
 ---
 kind: ControlPlane
 machineClass:

@@ -316,7 +316,7 @@ DNS was the primary source of friction. The final architecture relies on Split-H
 
 ```bash
 # Omni image tag@digest (compose reads it as ${OMNI_IMG_TAG}). Bump one minor per upgrade hop.
-OMNI_IMG_TAG=v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf
+OMNI_IMG_TAG=v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad
 OMNI_ACCOUNT_UUID=[UUID]
 NAME=omni
 EVENT_SINK_PORT=8091
