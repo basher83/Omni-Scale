@@ -13,17 +13,17 @@ show_env = false
 truncate = true
 
 [tools]
-fd = "10.4.2"
+fd = "10.5.2"
 rg = "15.2.0"
-git-cliff = "2.13.1"
+git-cliff = "2.14.2"
 shellcheck = "0.11.0"
 "pipx:rumdl" = "0.2.37"
 uv = "0.11.29"
 python = "3.14.6"
-pre-commit = "4.6.0"
-shfmt = "3.13.1"
+pre-commit = "4.7.0"
+shfmt = "3.15.0"
 actionlint = "1.7.12"
-omnictl = "1.9.3"
+omnictl = "1.14.2"
 
 [env]
 _.python.venv = { path = ".venv", create = true }
