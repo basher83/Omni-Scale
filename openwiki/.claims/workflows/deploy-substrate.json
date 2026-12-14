@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:213248be32d25a5088664b6d07c5438b7cacfec4d1a03eb925c3ec1a0ff684ba",
+  "pageVersion": "sha256:415253d44df37fcdbbe5a5e1875f6f1dfaf3a3feebdca9f0294e9c1c43a41178",
   "claims": [
     {
       "id": "claim_f2b1e539b080415dbeb437bafd708493",
@@ -21,8 +21,8 @@
       "statement": "The deployment uses split-horizon DNS so fresh Talos VMs reach the Hub over LAN while administrators and the worker can reach it through Tailscale; Proxmox node resolver configuration is part of that boot path.",
       "evidence": [
         {
-          "resource": "repo://docs/DEPLOYMENT.md#L292-L340",
-          "version": "repo-lines-v1:sha256:e52b075ff3e4c44993741ab599f206ee1c02a3d569298f0f0003c7e7e322f821:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMDcyZDM5NDQ5MjM3ZmNlMGY1NjBkMWQ5ZGQ5ZWYwYjIyYWEyNWFkMjVmMGZiYjViMTE2OWMzMGE3MTdhYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZTVmYjgwMzU5YjlkMWJmMjZjNzQ3YTQzN2JiODhjZjU3NWU3ZGZhZWYxYWE0NzYzZTFkYTBjNDAxY2MyMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNzIxMmM1Y2FiOGZlMDg0NTc0MjQ1NjE4ZDk3MzhiYzI4MThlYzA5ODE4MmJjYjUwNzIxOWEyNTQyZDg2NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NDBkODBmODE0NDUwMTNjMjlhOGNkY2NjOGQ3NTVjMWU1MDNiMGE5ZWM5YzA1N2RlYTRmMzU0NzZiYjY2YzEifQ"
+          "resource": "repo://docs/DEPLOYMENT.md#L292-L348",
+          "version": "repo-lines-v1:sha256:2ef8d4d43695f637523dbad8cfea637a462f5019651f179835ac6cf8221d4723:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMDcyZDM5NDQ5MjM3ZmNlMGY1NjBkMWQ5ZGQ5ZWYwYjIyYWEyNWFkMjVmMGZiYjViMTE2OWMzMGE3MTdhYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZWU3ZDdiYmRiYTA0NzY1ZjhiNTNhYjJkOWEwNDQ2OTZhM2RhMzVjYmJhMmY0NzE4NzE2ZjNmZGE3MWI2NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlNzIxMmM1Y2FiOGZlMDg0NTc0MjQ1NjE4ZDk3MzhiYzI4MThlYzA5ODE4MmJjYjUwNzIxOWEyNTQyZDg2NTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NDBkODBmODE0NDUwMTNjMjlhOGNkY2NjOGQ3NTVjMWU1MDNiMGE5ZWM5YzA1N2RlYTRmMzU0NzZiYjY2YzEifQ"
         }
       ]
     },
@@ -38,15 +38,19 @@
     },
     {
       "id": "claim_20e8f1f6c0c1488b92b5c2ad078aa9ad",
-      "statement": "Hub Compose requires parse-time interpolation of environment values for mounts, ports and command flags; invocations must explicitly use --env-file omni.env rather than relying on service env_file to supply those values.",
+      "statement": "Hub Compose requires explicit --env-file omni.env for parse-time interpolation of image selection, mounts, ports and command flags; Compose auto-loads .env rather than omni.env, and current Hub Compose has no service-level env_file to supply container environment or substitute for interpolation.",
       "evidence": [
         {
-          "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md",
+          "version": "repo-file-v1:sha256:2b8163faa2abae755cd0410c4bc87cc6f9521d392da6b2a143855d251e8e9090"
         },
         {
-          "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:ac53955aae6c05b9ed1579f8a5c6c89d5d9fab8d4ca32baf5076224193b2154a"
+          "resource": "repo://docs/DEPLOYMENT.md",
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         }
       ]
     },
@@ -55,8 +59,8 @@
       "statement": "The Hub shares its Tailscale sidecar network namespace and starts after sidecar health, publishing LAN TCP 443/8090/8100 and UDP 50180 through that sidecar with TUN access and network capabilities.",
       "evidence": [
         {
-          "resource": "repo://omni/compose.yml#L1-L45",
-          "version": "repo-lines-v1:sha256:c5b0d12fd73a6bf65c66b7d3e93137bb3f815727ac6fdfca969b7b477563956e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTg5M2M1MTQ1MDAzZDBjYjYwZWE3OTdjNGI3NGEyNTRjMDIyNDdkZGFjZmVmYWRjODllNDkyZDg2Njc0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4M2I4MDUwY2UwY2ZmY2VmN2ZlOGM3ZGMxZDEyNjlhN2ZmZTM5MDBjMzQ2YWYzNTI3MDA1MzE3MzI1MGYyNzIifQ"
+          "resource": "repo://omni/compose.yml#L1-L43",
+          "version": "repo-lines-v1:sha256:3a35a60a39e16ff491cc4f1fca18c98ca10e81c1f30a5f3ccdbae3643a372cf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTg5M2M1MTQ1MDAzZDBjYjYwZWE3OTdjNGI3NGEyNTRjMDIyNDdkZGFjZmVmYWRjODllNDkyZDg2Njc0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4M2I4MDUwY2UwY2ZmY2VmN2ZlOGM3ZGMxZDEyNjlhN2ZmZTM5MDBjMzQ2YWYzNTI3MDA1MzE3MzI1MGYyNzIifQ"
         }
       ]
     },
@@ -65,12 +69,12 @@
       "statement": "Hub Compose persists SQLite under the configured storage mount and mounts the encryption key and TLS files read-only, supplying explicit certificates to both main and machine APIs.",
       "evidence": [
         {
-          "resource": "repo://omni/compose.yml#L46-L69",
-          "version": "repo-lines-v1:sha256:e1dec18b10c37951168ecc2cbaf4d8e07f55ab26842e367c8ec7674ead2b2c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxM2Y0ZDk2NjFlOWQyYzNlMWEyODllNTgzMjI5OWJlYTE0Y2RiNjRiZjg4NjYxZGY3MTdiMTJmYTAyZDAxMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZWI1NWJjMWQ0NzFhZTExMGQ3MDE2NWM0MjE3MTc2ZGI0YTljNTU2YmY2OTQwZTFiNzM2YjE3OGVkYzg1MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljMzg3NmU0Y2M0MzE5YTc3ZDBhNTE0Nzc2YTI5ZjIxNjIwZThlOGE3ZWUzNDJjMDcxN2ExMGQ3ZjE4NzBiNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
-          "resource": "repo://omni/omni.env.example#L20-L31",
-          "version": "repo-lines-v1:sha256:eaf4eb03babc9ab373f0c4ef99814d288a7c20f0e2ac4420d75c11bd85cffc46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNGE2MjI3ZTBiMTg1ZmMyZTU1YTJkMTkwMzEwOGViM2I5MGI3ODRjMzE3NGExMDA1NTlmMmZhZTIxNGNjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYmYwY2ZhMjA5ZTBjY2Q3YWQ1ZGZkZWMzYjg2ZGI1OGFjNzM4NjZjM2Y1Nzk5NzRiMjhiNjE4YTZiODgyZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhYzA3YTM4NDNmMDNkOTJjNDhlZDk2OTY5YTNkODY2YzFmZGI0YWRjM2ZlMzE0YmZhNWZjMGY5ODdmMTEzOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyYzg3MWE3MDYyYTY0ZTQ5ZjY2N2NjYjhkNDc4MGY2YWEzZGE2MDNiY2Q1OWM4ZDQ5NzQxZTRlYjAxNDI2ZmMifQ"
+          "resource": "repo://omni/omni.env.example",
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
         }
       ]
     },
@@ -115,7 +119,7 @@
       "statement": "The worker's unprivileged LXC requires nesting and TUN access; its sidecar uses kernel networking with TS_USERSPACE=false and the provider shares that network namespace after sidecar health.",
       "evidence": [
         {
-          "resource": "repo://docs/DEPLOYMENT.md#L458-L479",
+          "resource": "repo://docs/DEPLOYMENT.md#L468-L489",
           "version": "repo-lines-v1:sha256:5b8051222cbeff603ed3f485905635fce22d277524f6830c360e6bc44fed538d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDZmY2JkNjY4OTRmMDFmOTY4NTUyNDliMDU1NDZkYjBiMjExNzFiNjRhNjkzMzU1OTMyZWIwY2E5OTE1ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOWJmNmI1NDk5NjcwNDFlZDI4NGZkMDMzY2YxNDQ0ZGUyMGIwYTc2Y2ExNjg4YjE1MTA4Zjc1ZTE3MGNiODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYjUzZDQ0YmRkMDNmMDUwZDI0YjFkOTYzYTUwMTEwODZlNDgzNDgwNGYyMDE4MjViMDM4Nzk1MTYyODc3MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzYwMmI4ZDk4ZmYwMGUzMTEwOTZkOWViZDM1ZTJmZGEzZWIwMWY1MDgzZmIwZjdmZDZmNDE0NTg2YzMyMjgifQ"
         },
         {
@@ -189,7 +193,7 @@
           "version": "repo-lines-v1:sha256:a483803ed1a301793741d9282662a76dea98c05eb197340cc3bdb7116463a9ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTI2Y2VjODgzZThmYTJkNmZhOGIzMmM5MGY0MWVhYzY4NDFmYjc1ZWVjZWZiNDZiYmI0MzJmZGI5MjEzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYzUzNTY5MDBiMjlkNmNhZTQ4Zjc3MjJmZTlhYzZlMGFiYmFlMTg0YWViNTgyYzhjZjg2ZjBiMjczZDRkOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1ZjhiZTFiNzYxMDIxNTNiMjg2NDIxYWM2YWI3MzRkODMxNjk2ZGZjODU0MTk5NTM2NTIwZTdlNzg5MGY3YTcifQ"
         },
         {
-          "resource": "repo://docs/DEPLOYMENT.md#L552-L565",
+          "resource": "repo://docs/DEPLOYMENT.md#L562-L575",
           "version": "repo-lines-v1:sha256:7a1c267f30ee424b41f915a49c8ddcbc82601c5261d2e6bcc7cfc27d24234d29:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWI4YWM3MDBiNjM3ZjRmNjEyZjg0MDFjMWVkNmEwNDZiYzcyZWJiYzdmODQ3MjQ0YmY4N2MwN2UzYWE4NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZjJjZWQ3M2FiYmY2NDA2M2NjMDY3ZWIxOWFiZTU5OGJhODYwNzM0MjdkZTU2ODk5ZTg2OTQ2MDBmMTkxN2YifQ"
         },
         {
@@ -217,46 +221,132 @@
       "statement": "Wiping Omni management storage while provisioned VMs remain can leave the provider reporting resources that the new Hub state does not recognize.",
       "evidence": [
         {
-          "resource": "repo://docs/DEPLOYMENT.md#L514-L521",
+          "resource": "repo://docs/DEPLOYMENT.md#L524-L531",
           "version": "repo-lines-v1:sha256:86d11575bd5dbb6bd03ee0a09f68d88b52bc112013b4f810a2ff190aecca6945:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNkOGYxMWZkOTZlNGZlMmMzZjk1NTJkOWU3OTZmMzZkMWNkZDM2MGNlYTZjM2Q0MGNhNGQ2OWZhNDU5YTc3ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcyOGU4OTZmYTcxYzdlNTY1Yzg1YTZmN2U3MDliYmQ3ZThmM2M5ZDIyNzVkNTNlMDg5ZTBhODlkMDdjZjYwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFjN2ZlYjU4MjFmMGNmMGVhNTg5NzkxYTY3MTg4NzAzNjQyZTZlMmUxYzgyZTE2ZjhiYmQ4ZmI0ZjhmZTFhNyJ9"
         }
       ]
     },
     {
       "id": "claim_3ec0536f59aa489d9d681fca20a64724",
-      "statement": "The checked-in Hub Compose selects ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf as its digest-qualified desired-state image; this configuration alone does not establish a deployed upgrade.",
+      "statement": "Hub Compose selects ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}; omni/omni.env.example supplies v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad as a Renovate-managed example pin, while the deployed local omni.env determines the selected image and repository configuration does not establish a running upgrade.",
       "evidence": [
         {
-          "resource": "repo://omni/compose.yml#L33-L40",
-          "version": "repo-lines-v1:sha256:df8775570410fa220cf64766497e0bb1a556a9b6067cc62a491a47f5bc8fdac9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZlOTMxMmFiZmZlZGYzMTVjZDcyODcyMzZlZGNmZGQyOWM4MGMxNjgwMTBlOWYwOGQ2Y2ZiOWEwNGFhNDE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJlNjE2ZGQ0MGRkYjI2ODU2Mzk4ZjZjOTU1OGI4MjI2MmQyOGMzOTRjOTA1NDAwZTY5ZDk5MzE4NjM4ZWVlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY5YWY5ZDY2MzY0NjUzZDNlMjI5NjUyZWIzN2I0NjQxYzI5Njk4MDQyZTRkNmFjYmFkYzBjZjczYzE4MDI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E4NjVlNWQxZDg0OWI4NjY3YWU0OGE5ZjRkYmFjYWMxYWYwZTVjZjcyOTc0MTY0OWE1ZWM5YzdlMjUxZDg0MiJ9"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md",
+          "version": "repo-file-v1:sha256:2b8163faa2abae755cd0410c4bc87cc6f9521d392da6b2a143855d251e8e9090"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
+        },
+        {
+          "resource": "repo://omni/omni.env.example",
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+        },
+        {
+          "resource": "repo://renovate.json",
+          "version": "repo-file-v1:sha256:754e32cf4c1151b9aa32a0f4e844007ede47dce1e8c5cb69cfd045c146cf7aa0"
         }
       ]
     },
     {
       "id": "claim_8fe5548b91974b92b8b032c9f420b764",
-      "statement": "The Hub Tailscale sidecar uses the stable tag and the worker Tailscale sidecar uses latest, but both checked-in references are qualified by sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4; these dependency pins do not resolve the provider application's historical local-fix artifact provenance or remove its pre-deployment reconciliation gate.",
+      "statement": "The Hub Tailscale sidecar intentionally floats on tailscale/tailscale:stable with Renovate digest pinning disabled, whereas the worker sidecar remains latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4; that worker dependency pin does not resolve provider application provenance or remove its pre-deployment reconciliation gate.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L47-L76",
-          "version": "repo-lines-v1:sha256:a731a7f325aeadd78795a54266ae2c7a0b5d0829eb761c8256fe56059323a648:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZTE5Nzk3ZGNhMmJiNzcyODczNjVmMjBhZGZhZDdhYzM2ZGZmMmU5ZWJiZGY3ZGZkZDVmODg4YmZkNmUwNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MzA2NTBlMjNiZTVlMjZkOGI5MWVlZjA4YzJmOWFhODcyMjQ3ZDA0NDkzYzY3MzVkZTk5ZTIwNjVjZTYwZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMTgwN2NmOTZkNzJhYzcyYzJjNWM1MGRjOGJiMTk1OGQwMmVlZjFlMDYxYjQzODIyZTVlMTIyMTViODY3OGIifQ"
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md",
+          "version": "repo-file-v1:sha256:975042d3c67d02bb170b21cabd34b6900249ed96e90b7444febf222fdcfc4de5"
         },
         {
-          "resource": "repo://omni/compose.yml#L1-L5",
-          "version": "repo-lines-v1:sha256:12e15642031af086dd03fbdea9028eba27580633125a8c917888aa9f4cd1d145:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE3NmYwYzY0MThjMDA4NWU4MDZiYTA2ZmU1MTJkYTUzODRmZTQwODczMjk0YmU3NzZiZDJhNDQyMGRlNWQzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZjOGQ3NmU5N2U2MTU4OTA5M2NmMGIyNzg2MzA0NTVhNGQ5ZWI5NjgzMmE0ZGJiNTYzM2MxNzdiNTlkNzY0ZiJ9"
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
-          "resource": "repo://proxmox-provider/compose.yml#L1-L4",
-          "version": "repo-lines-v1:sha256:2edb510f59887e0aaa561e9ca6b65ff8881773eb77a87717ebc07a22d7510e62:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTExYTI1Yzc4YWVhY2M1MjU2YWM1Y2ZlY2JmZjc1NDRhMjViNmU4YmE3NWEwNTk4NjY4MDMxY2IzZWM1ZWQ4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIyMzdhNGU1OGNlYzIxZTg4ZThlZDViZTQyZGUxMzg3ZDNiODc4MDA0ODQwY2Y4OWQzMDZlOWJlYTY4Y2ZkYiJ9"
+          "resource": "repo://proxmox-provider/compose.yml",
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         },
         {
-          "resource": "repo://proxmox-provider/compose.yml#L26-L31",
-          "version": "repo-lines-v1:sha256:c2efd75bf9ef30e54620f670ef1655671a5a2ff3d9e17547fbd786aa2d66ad21:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2MmY3NTI4OGEwZWQwM2E0YWRjM2IxOTU2OWFjOWI4NGEyNDRlNTI1M2RjMDhiN2ZlNzc0OTZhNDRiYTMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjMmM1NTM2ZWIwM2Q1YmViMjU3NmVkNTQ0MzFmMTczNjBlNjhlMzFkNjYyNDlkZmRkOWM5NTk3MzlmODQ3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y2Y2EyNjYzMDRkOWY2ZDM2NmVhMDM4Y2JiM2M4M2EzZGY4MjZmMmRiMTM0YWMxZTQ3Y2NhMjQ1NmQzOWNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU4OWY2MzU5NDUyMmFmNGUxYzUyNTU1YTI1NTQ2NDU0YTQ4ZTc4ZGQ5YmY0MjAyY2FjNGIxYmJiMDIxY2ZiOSJ9"
+          "resource": "repo://renovate.json",
+          "version": "repo-file-v1:sha256:754e32cf4c1151b9aa32a0f4e844007ede47dce1e8c5cb69cfd045c146cf7aa0"
+        }
+      ]
+    },
+    {
+      "id": "claim_61299ee337d24371ad104dfb53d17bb6",
+      "statement": "Omni >= 1.13 requires accepted EULA state to start; acceptance persists in Omni state, while empty acceptance values are a no-op on 1.9.3 and already-accepted 1.14.x state and do not establish acceptance for a fresh install or older-state restore.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md",
+          "version": "repo-file-v1:sha256:2b8163faa2abae755cd0410c4bc87cc6f9521d392da6b2a143855d251e8e9090"
+        },
+        {
+          "resource": "repo://omni/omni.env.example",
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f347cb8542514da7804327a67e5b1163",
+      "statement": "For fresh installs or restores without persisted EULA acceptance, this deployment requires nonempty EULA_ACCEPT_NAME and EULA_ACCEPT_EMAIL and a deployed command passing --eula-accept-name and --eula-accept-email; checked-in Compose passes the flags, but the upgrade skill records an older deployed command omitting them, where setting environment values alone does nothing.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md",
+          "version": "repo-file-v1:sha256:2b8163faa2abae755cd0410c4bc87cc6f9521d392da6b2a143855d251e8e9090"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
+        },
+        {
+          "resource": "repo://omni/omni.env.example",
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b336bee90524fb3a637edcd1611579a",
+      "statement": "The production cluster template disables the default CNI and kube-proxy, requiring explicit Cilium installation after API access and before all-node readiness and ArgoCD bootstrap; otherwise missing networking can leave nodes NotReady and prevent ArgoCD scheduling.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/gitops-bootstrap-issues.md",
+          "version": "repo-file-v1:sha256:ee3a573edf9ffd77e9311854029d2a031840e4b6193e8920fed9c0ef5a796a0c"
+        },
+        {
+          "resource": "repo://clusters/talos-prod-01.yaml",
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
+        },
+        {
+          "resource": "repo://docs/guides/CILIUM.md",
+          "version": "repo-file-v1:sha256:018ee3ce2c42aa5500f439ebd98b6d2eb82aeff8226de3b852c714bc547c63c1"
+        }
+      ]
+    },
+    {
+      "id": "claim_02edfc8c5485490ba1a6fab451e7b069",
+      "statement": "Cilium is currently installed imperatively rather than managed by an ArgoCD Application, and the Cilium guide requires MTU=1450 in install and upgrade configuration rather than a transient ConfigMap-only fix.",
+      "evidence": [
+        {
+          "resource": "repo://docs/guides/CILIUM.md",
+          "version": "repo-file-v1:sha256:018ee3ce2c42aa5500f439ebd98b6d2eb82aeff8226de3b852c714bc547c63c1"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac46c5f9ba7741299423933a786c770a",
+      "statement": "The CNI handoff verification checks Cilium status, Ready nodes, effective cilium-config MTU 1450 and network connectivity testing before platform bootstrap.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/gitops-bootstrap-issues.md",
+          "version": "repo-file-v1:sha256:ee3a573edf9ffd77e9311854029d2a031840e4b6193e8920fed9c0ef5a796a0c"
+        },
+        {
+          "resource": "repo://docs/guides/CILIUM.md",
+          "version": "repo-file-v1:sha256:018ee3ce2c42aa5500f439ebd98b6d2eb82aeff8226de3b852c714bc547c63c1"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T17:46:58.318Z"
+    "at": "2026-12-14T00:44:34.673Z"
   }
 }

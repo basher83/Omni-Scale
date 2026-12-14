@@ -5,7 +5,7 @@ description: The repository's static quality gate, its coverage limits, and safe
 tags: [testing, validation, infrastructure, ci, safety]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -41,7 +41,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Local checks, CI and infrastructure verification
@@ -50,7 +50,7 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
 
 The inspected quality gate is **static validation, not an end-to-end infrastructure or disaster-recovery test suite**. `mise run check` runs `pre-commit run --all-files`; CI invokes the same task. It does not deploy Compose services, provision VMs, exercise cluster bootstrap, or run recovery. Offline template success cannot establish DNS resolution, credentials or permissions, provider/version compatibility, resource availability, or bootstrap readiness. Those require separate, explicitly authorized operational verification.
 
-CI runs on pull requests and pushes to `main`, with read-only repository contents permission, an Ubuntu runner, a ten-minute job timeout, and cancellation of earlier runs in the same workflow/ref group. It checks out the repository, installs quality-gate tools through mise, then runs the gate. There is no deployment or recovery step in this workflow. See [CI](../../.github/workflows/ci.yml), [tasks](../../mise.toml), and [hooks](../../.pre-commit-config.yaml).
+CI runs on pull requests and pushes to `main`, with read-only repository contents permission, an Ubuntu runner, a ten-minute job timeout, and cancellation of earlier runs in the same workflow/ref group. It checks out the repository using SHA-pinned `actions/checkout` v6, installs quality-gate tools through mise, then runs the gate. This CI setup is separate from the OpenWiki automation described below. There is no deployment or recovery step in this workflow. See [CI](../../.github/workflows/ci.yml), [tasks](../../mise.toml), and [hooks](../../.pre-commit-config.yaml).
 
 ### Clean-runner tool setup
 
@@ -141,17 +141,18 @@ Render the affected stack with the intended environment, without starting it; fo
 docker compose --env-file omni.env config --quiet
 docker compose --env-file omni.env config --images
 # Run in proxmox-provider/ with the intended .env available:
-docker compose config --quiet
-docker compose config --images
+docker compose --env-file .env config --quiet
+docker compose --env-file .env config --images
 ```
 
-`--quiet` validates without printing the rendered configuration; `--images` lists the resolved image references for focused review. Omni needs `omni.env` both as its service `env_file` and, through the explicit `--env-file` option, as the source of Compose interpolation values. The provider example uses `.env` for interpolation. Use the actual intended environment, not the example placeholders. Do not publish expanded configuration or secrets.
+`--quiet` validates without printing the rendered configuration; `--images` lists the resolved image references for focused review. Both commands explicitly select the interpolation environment through `--env-file`. The Hub stack has **no service `env_file`**: `omni.env` supplies Compose interpolation for the image, command arguments, mounts and sidecar environment, rather than being loaded wholesale into the Omni container. Use the actual intended environment, not the example placeholders, and check for overriding shell variables. Do not print or publish full expanded configuration or secrets. See the [Hub lifecycle](../operations/hub-lifecycle.md) for upgrade operations.
 
 Review the **complete tag-and-digest reference**, not just the tag:
 
-- Omni is pinned as `ghcr.io/siderolabs/omni:v1.9.3@sha256:…`.
-- The Omni Tailscale sidecar uses `tailscale/tailscale:stable@sha256:…`; the provider sidecar uses `tailscale/tailscale:latest@sha256:…`. Both currently pin the same digest, `sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`. Despite their different tag labels, neither reference simply follows a moving tag while its digest remains pinned.
-- The provider application remains `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix`, **without a digest pin**. Reconcile this historical reference with the verified deployed digest before redeployment; the Compose comments explicitly warn about this. Follow the [provider image provenance checks](../../.agents/skills/omni-talos/references/provider-setup.md#provider-image), including source revision and provider/Omni API compatibility, rather than treating the new sidecar pins as resolution of the application-image warning.
+- Omni uses `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`. The checked-in [`omni.env.example`](../../omni/omni.env.example) supplies `v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad`; the deployed reference depends on the actual `omni.env` and interpolation environment, not on the example alone.
+- The Hub Tailscale sidecar deliberately floats on `tailscale/tailscale:stable`, with no digest. Renovate's `pinDigests: false` exception matches only `tailscale/tailscale` in `omni/compose.yml`.
+- The provider Tailscale sidecar remains separately pinned as `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`. The Hub-only exception does not unpin it; despite its `latest` label, its digest still selects the artifact.
+- The provider application remains `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix`, **without a digest pin**. Reconcile this historical reference with the verified deployed digest before redeployment; the Compose comments explicitly warn about this. Follow the [provider image provenance checks](../../.agents/skills/omni-talos/references/provider-setup.md#provider-image), including source revision and provider/Omni API compatibility, rather than treating the provider sidecar's pin as resolution of the application-image warning.
 
 For a digest change, review the repository, tag, digest and target-platform artifact together; a retained tag label alone does not establish the selected image's contents or compatibility. Confirm interpolation, bind mounts, certificates/key paths, host IP/ports, TUN devices/capabilities, advertised endpoints and sidecar dependencies. Both application services share their respective Tailscale sidecar's network namespace via `network_mode: service:…` and depend on `condition: service_healthy`. Both sidecar healthchecks run `tailscale status`; that startup dependency is not an application-readiness or provider-provisioning test.
 
@@ -165,6 +166,8 @@ Check outer YAML **and review/parse the embedded providerdata separately**. Comp
 
 Run `mise run validate:omni` explicitly after version edits, including both production and test templates. Review Talos/Kubernetes compatibility separately; the test template itself notes that Kubernetes `v1.35.0` requires Talos `1.12.0+`. Renovate's custom managers search cluster YAML for nested `talos.version` and `kubernetes.version` values and use GitHub releases. Strict Renovate validation checks configuration, not successful extraction on a changed layout or runtime upgrade compatibility. When adding templates, extend the explicit validation task too. [Renovate configuration](../../renovate.json)
 
+A separate Docker-datasource regex manager extracts `currentValue` and `currentDigest` from `OMNI_IMG_TAG=v…@sha256:…` in `omni/omni.env.example`, tracking `ghcr.io/siderolabs/omni`. If you change that assignment's layout, verify extraction as well as strict configuration validity. Updating the example does not update a host's private `omni.env` or deploy the Hub. Keep the Hub sidecar's file-scoped digest exception distinct from Omni's tag-and-digest tracking and from the provider stack.
+
 ### Shell/Python scripts and workflow edits
 
 For scripts, run the applicable AST, ShellCheck and shfmt checks, then separately review target selection, quoting, failure/timeout behavior and mutation boundaries. Do not execute an operational script simply to check syntax. For workflows, run actionlint and the full gate; changes to hooks or mise should be reviewed together with CI's tool-install list.
@@ -177,7 +180,7 @@ For scripts, run the applicable AST, ShellCheck and shfmt checks, then separatel
 
 Edit authoritative source code/docs first, then refresh the generated evidence index through the documented maintenance process. [AGENTS.md](../../AGENTS.md) says not to hand-edit generated pages unless explicitly asked, to check configuration and completed runs before trusting automatic updates, and to preserve complete failure output. Do not manually normalize the harness-owned OpenWiki workflow's formatting to satisfy whitespace hooks; those two fixers deliberately exclude it, while YAML/workflow validation remains active.
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs manually via `workflow_dispatch` or on Sundays at 09:00 UTC (`0 9 * * 0`), not on every source push. It checks out full history so the updater can diff against its last documented commit, connects to the tailnet, sets up Node.js 22, installs OpenWiki `0.9.0` with Mermaid/jsdom, and runs `openwiki code --update --print`.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs manually via `workflow_dispatch` or on Sundays at 09:00 UTC (`0 9 * * 0`), not on every source push. It checks out full history so the updater can diff against its last documented commit, connects to the tailnet, sets up Node.js 26, installs OpenWiki `0.9.0` with Mermaid `11.16.0` and jsdom `29.1.1`, and runs `openwiki code --update --print`. Unlike CI's checkout v6, this workflow uses SHA-pinned `actions/checkout` v7 and `actions/setup-node` v7; its PR action is SHA-pinned `peter-evans/create-pull-request` v8.
 
 ```mermaid
 flowchart TD
@@ -189,7 +192,7 @@ flowchart TD
 ```
 The updater can preserve completed pages in a PR without hiding a failed generation run.
 
-On non-cancelled runs, follow-up steps remove `openwiki/.run.json` and attempt a PR on `openwiki/update`, staging `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present. The PR records the OpenWiki outcome; on failure it intentionally retains only completed pages so merging that partial progress establishes the next run's baseline. `continue-on-error: true` allows this preservation attempt; the final failure-propagation step still exits 1 when OpenWiki failed. A partial-progress PR is not evidence that the whole refresh succeeded.
+On non-cancelled runs, follow-up steps remove `openwiki/.run.json` and attempt a PR on `openwiki/update`, staging `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present. The PR records the OpenWiki outcome; on failure it intentionally preserves pages completed before the failure. Merging that partial progress carries those completed pages and their per-page baselines into the next run; it does not mark unfinished pages as refreshed. Transient `openwiki/.run.json` is removed rather than committed as a substitute for completed-page state. `continue-on-error: true` allows this preservation attempt; the final failure-propagation step still exits 1 when OpenWiki failed. A partial-progress PR is not evidence that the whole refresh succeeded.
 
 ## Before merging or operating
 

@@ -5,7 +5,7 @@ description: Symptom-driven diagnosis of Omni Hub access, DNS, Tailscale sidecar
 tags: [operations, troubleshooting, omni, proxmox, talos, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-d71aade7cce465c43fdef991
     resource: repo://.agents/skills/omni-talos/references/debugging.md
@@ -25,11 +25,13 @@ sources:
     resource: repo://docs/TROUBLESHOOTING.md
   - id: openwiki-source-b51bf659e7783ebdceecb0ff
     resource: repo://omni/compose.yml
+  - id: openwiki-source-445e51c0b92115e6d596c551
+    resource: repo://omni/omni.env.example
   - id: openwiki-source-455c7f12dc1bc2d4498fc94c
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Substrate troubleshooting and provider operations
@@ -126,9 +128,12 @@ Inside the provider LXC, resolve exactly one container by service label, then us
 
 ## Hub access fails, or a shared namespace disappears
 
-Read-only checks on the Hub VM (`omni-host`, not its underlying Proxmox host). The deployed stack uses `/home/ansible/docker/omni/compose.yaml`; reconcile it with repository Compose rather than assuming the host directory is a Git clone. Pass `--env-file omni.env` for Compose interpolation: service-level `env_file` alone does not supply `${...}` values while parsing Compose.
+Run read-only checks on the Hub VM (`omni-host`, not Holly, its underlying Proxmox host), using `ssh ansible@omni-host`. Run `omnictl` on the workstation with a client matching the backend API version. The deployed stack uses `/home/ansible/docker/omni/compose.yaml`; the directory is not a Git clone. Compare rendered deployed configuration with the repository without exposing secrets before transferring any reviewed delta; do not blindly replace the deployed file.
+
+Pass `--env-file omni.env` for Compose interpolation: service-level `env_file` alone does not supply `${...}` values while parsing Compose.
 
 ```bash
+ssh ansible@omni-host
 cd /home/ansible/docker/omni
 docker compose --env-file omni.env -f compose.yaml ps
 docker compose --env-file omni.env -f compose.yaml logs --tail 100 omni omni-tailscale
@@ -138,8 +143,10 @@ sudo ss -tlnp
 
 Inspect UDP listeners separately for the WireGuard endpoint; `ss -tlnp` covers TCP only. Filter logs before sharing them; never dump environment files or unrestricted container inspection output into an incident transcript.
 
-Compare the [actual Hub Compose](../../omni/compose.yml) with the error:
+Compare the [checked-in Hub Compose](../../omni/compose.yml), deployed command, and sanitized startup logs with the error. Use the current [Hub upgrade/recovery skill](../../.agents/skills/omni-upgrade/SKILL.md) for image selection, EULA startup/restore failures, and namespace recovery:
 
+- Wrong image/version or a version-gated operation: checked-in Compose selects `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`; the tag@digest lives in `omni.env` (with a Renovate-managed example in the repository). Do not assume Compose embeds a fixed Omni version. The current upgrade mechanism changes only deployed `OMNI_IMG_TAG`, keeps a per-hop environment backup, and leaves deployed `compose.yaml` alone. Upgrade one minor at a time with release-note and health gates; an unknown-flag startup error requires reviewing the command against that release, not repeated restarts.
+- EULA startup failure, especially after restoring older state: Omni >= 1.13 requires accepted EULA state. This deployment's recovery path needs both non-empty `EULA_ACCEPT_NAME` / `EULA_ACCEPT_EMAIL` and a command that actually passes `--eula-accept-name` / `--eula-accept-email`. Checked-in Compose passes them; the skill records that deployed Compose did not at its December 7, 2026 check. Setting only environment values there is insufficient. Existing acceptance persists in Omni state; reconcile the restore's actual state and command rather than treating this dated deployment observation as permanent inventory.
 - Missing SQLite path: Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}`; the documented default is `/_out/etcd/omni.db`. Check configuration and storage mounts, not a new empty database.
 - Missing TUN: check `/dev/net/tun` device access and capabilities. Compose uses `devices`, not a bind mount under `volumes`.
 - Startup DNS failure: current healthcheck is `tailscale status`, **not** the stronger DNS-probing example in troubleshooting. Do not assume it proves every dependency is reachable.
@@ -153,7 +160,7 @@ Never add `-v` as routine cleanup: losing Tailscale state can leave stale device
 
 ## Provisioning or scaling stalls before usable nodes appear
 
-Read provider logs, `omnictl get machineclasses`, cluster status, and the failing MachineClass before changing VM state. On Proxmox, `pvesh get /storage` checks actual pool names. A selector that names nonexistent storage can stall scaling; use an exact `name` match rather than the historical failing `type == "rbd"` expression. Validate template structure as separate YAML documents; Omni expects one `ControlPlane` section, not several per-node control-plane sections. See [MachineClass operations](../../docs/OPERATIONS.md#4-machine-classes) and [cluster changes](../workflows/cluster-changes.md).
+Read provider logs, `omnictl get machineclasses`, cluster status, and the failing MachineClass before changing VM state. On Proxmox, `pvesh get /storage` checks actual pool names. A selector that names nonexistent storage can stall scaling; use an exact `name` match rather than the historical failing `type == "rbd"` expression. This is the documented storage-selector workaround, not proof of the current provider's CEL implementation or of a general reserved-keyword cause. Validate template structure as separate YAML documents; Omni expects one `ControlPlane` section, not several per-node control-plane sections. See [MachineClass operations](../../docs/OPERATIONS.md#4-machine-classes) and [cluster changes](../workflows/cluster-changes.md).
 
 For a reboot loop with `is not allowed to modify labels: node-role.kubernetes.io/worker`, inspect `machine.nodeLabels`: NodeRestriction blocks kubelet assignment of that protected label. Remove the protected key or use a custom namespace such as `omni.sidero.dev/role`; do not repeatedly reboot unchanged configuration. See [recovery procedure](../../.agents/skills/omni-talos/references/recovery-procedures.md#node-stuck-in-reboot-loop).
 
@@ -190,14 +197,14 @@ Manual `qm destroy`, cluster-template deletion, and delete/recreate recovery des
 qm config 100
 ```
 
-The script intends to rewrite selected SCSI options (`ssd`, discard, iothread, cache, aio), optionally alter CPU/chipset/NUMA/hugepages with `--gpu`, or add `net1` with `--add-10g-nic`. Review exact VM IDs, slots, existing config, storage/bridge support, and downtime before `--apply`. GPU mode also changes ballooning and QEMU arguments; NIC creation skips an existing `net1`. Broad name matching and `--include-running` expand the blast radius.
+The script intends to rewrite selected SCSI options (`ssd`, discard, iothread, cache, aio), optionally alter CPU/chipset/NUMA/hugepages with `--gpu`, or add `net1` with `--add-10g-nic`. Review exact VM IDs, slots, existing config, storage/bridge support, and downtime before `--apply`. Protect control-plane quorum and workload/data availability; retain backups and a restore plan because direct disk, CPU, or NIC changes can prevent boot or access to data. Do not batch disruptive changes across quorum members. GPU mode also changes ballooning and QEMU arguments; NIC creation skips an existing `net1`. Broad name matching and `--include-running` expand the blast radius.
 
 Inspect the actual preview and resulting `qm config`; a completion banner is not proof that every requested setting changed. Some optional-setting failures only warn. These source-inspected behaviors are **not an end-to-end validation** on Proxmox. After an approved apply, verify boot, network/storage access, Omni machine health, and Kubernetes readiness; retain the pre-change configuration for rollback.
 
 ## Evidence freshness
 
-For review against baseline `144aed511a656254f2db9b6a1a3e5e10494e3b3b`, distinguish image selection from runtime evidence. Current [Hub Compose](../../omni/compose.yml) selects Tailscale with `stable@sha256:…`; [provider Compose](../../proxmox-provider/compose.yml) uses `latest@sha256:…`, with both sidecars selecting the same digest. These digest-qualified references do **not** establish deployed image identity, repaired DNS, changed LAN listeners, or successful incident recovery. The declared ports, namespace dependencies, healthchecks, and provider configuration described above still need deployment-time verification.
+Distinguish desired image selection from runtime evidence. Current [Hub Compose](../../omni/compose.yml) intentionally floats Tailscale on `:stable`; [provider Compose](../../proxmox-provider/compose.yml) still selects `latest@sha256:…`. They no longer declare the same digest-pinned sidecar reference. Record resolved running image IDs/digests before and after changes: a floating tag or a checked-in digest does **not** establish deployed image identity, repaired DNS, changed LAN listeners, or successful incident recovery. The declared ports, namespace dependencies, healthchecks, and provider configuration described above still need deployment-time verification.
 
-**Sidecar pinning does not establish provider source ancestry.** The provider image remains `:local-fix` in checked-in desired state, an unresolved reconciliation item. Keep the provider provenance checks above even when both Tailscale images are digest-pinned; reconcile the provider artifact separately before redeploying.
+**Sidecar image selection does not establish provider source ancestry.** The provider image remains `:local-fix` in checked-in desired state, an unresolved reconciliation item. Keep the provider provenance checks above and reconcile the provider artifact separately before redeploying.
 
 The [April 28, 2026 audit](../../docs/audits/AUDIT_REPORT_2026-04-28.md) is a dated documentation-drift report, not live infrastructure truth. Its warnings about stale service names, environment keys, and paths explain why this page favors checked-in Compose and helper behavior over copied incident commands. Recheck running artifacts and live status at incident time; keep dated findings separate from permanent operating requirements.

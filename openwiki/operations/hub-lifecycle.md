@@ -5,7 +5,7 @@ description: Safely recover or upgrade the Omni Hub and its Tailscale sidecar wh
 tags: [omni, operations, upgrades, persistence, recovery, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-27572a3097a4e31b499bcd91
     resource: repo://.agents/skills/omni-talos/SKILL.md
@@ -21,7 +21,9 @@ sources:
     resource: repo://omni/compose.yml
   - id: openwiki-source-445e51c0b92115e6d596c551
     resource: repo://omni/omni.env.example
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+  - id: openwiki-source-cc2828785988d51226a4241e
+    resource: repo://renovate.json
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Hub upgrades, persistent state and service recovery
@@ -35,20 +37,22 @@ A Hub upgrade is **not** authorization to upgrade Talos or Kubernetes, replace a
 | Context | Responsibility |
 |---|---|
 | Workstation | Review release notes, reconcile repository and deployed configuration, transfer approved changes, and run the mise-managed `omnictl` for authenticated checks. |
-| `omni-host` VM | The upgrade skill specifies `ssh root@omni-host`, `/home/ansible/docker/omni` and deployed `compose.yaml`. `AGENTS.md` instead specifies `ssh ansible@omni-host` over Tailscale and `~/docker/omni`; verify the target, account, permissions and absolute deployment path before execution. |
+| `omni-host` VM | Both the upgrade skill and `AGENTS.md` specify `ssh ansible@omni-host` over Tailscale. The skill records `/home/ansible/docker/omni` and deployed `compose.yaml`; `AGENTS.md` uses `~/docker/omni`. Verify permissions and the intended deployment path before mutation. |
 | Holly | Underlying Proxmox host, **not** the VM on which to execute this Compose procedure. |
 | Provider LXC | Separate provider lifecycle; investigate it if provider connectivity does not return after Hub recovery. |
 
-The command examples below follow the [upgrade skill](../../.agents/skills/omni-upgrade/SKILL.md)'s root-access context, not a reconciled live-access assertion. [AGENTS.md](../../AGENTS.md) gives the alternative account guidance above. Resolve that discrepancy on the intended VM before running commands, especially mutations; do not assume either account or path is currently usable.
+The skill records `ansible` access as verified on 2026-12-07; that is a repository record, **not a new live-access test by this page**. Some skill commands, and the examples retained below, still use `ssh root@omni-host`. They are not evidence that root access works. Adapt execution to the documented account and verified permissions before running them, especially mutations; there is no longer a blanket account conflict between the skill's Facts section and [AGENTS.md](../../AGENTS.md).
 
-The deployment directory is **not a Git clone** according to the upgrade skill. Editing [repository Compose](../../omni/compose.yml) does not deploy it, and a blind copy can destroy intentional deployment differences. First compare rendered deployed and repository configuration in memory, emitting only relevant non-secret differences. Refresh container IDs, resolved image IDs/digests, mounts, network attachments, health and restart counts; check for concurrent work. Reconcile differences before transferring the approved delta under the deployed filename. Commit, push or merge only within the approved publication scope.
+The deployment directory is **not a Git clone** according to the upgrade skill. Editing [repository Compose](../../omni/compose.yml) does not deploy it, and a blind copy can destroy intentional deployment differences. First compare rendered deployed and repository configuration in memory, emitting only relevant non-secret differences. Refresh container IDs, resolved image IDs/digests, mounts, network attachments, health and restart counts; check for concurrent work.
 
-The checked-in [Compose desired state](../../omni/compose.yml) uses digest-qualified image references:
+**Ordinary upgrade hops change only `OMNI_IMG_TAG=<tag>@<digest>` in deployed `omni.env`.** The recorded operator decision is to keep a per-hop copy of `omni.env` and leave deployed `compose.yaml` alone. The skill records that rendering main's Compose against deployed environment values matched deployment except for empty `--eula-accept-*` flags. Do not turn routine reconciliation into permission to overwrite Compose. Exceptional command changes, including removed flags or restore-time EULA flags, require an explicitly reviewed delta reconciled against deployment before transfer under the deployed filename. Commit, push or merge only within the approved publication scope.
 
-- Omni: `ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf`
-- Tailscale: `tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`
+The checked-in image model is now:
 
-Workstation `omnictl` remains pinned to `1.9.3` in [mise.toml](../../mise.toml). The upgrade skill still describes Tailscale's `stable` as floating; current Compose controls the checked-in image facts. Here `stable` is qualified by a digest, not a floating desired image. These are repository facts, **not proof of the deployed version**: record running image IDs and resolved digests before and after every operation, and compare them with the approved references.
+- Omni: `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}` in Compose. The [environment example](../../omni/omni.env.example) currently pins `OMNI_IMG_TAG=v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad`.
+- Tailscale: `tailscale/tailscale:stable`, **intentionally floating**, with no digest. [Renovate](../../renovate.json) explicitly disables digest pinning for that sidecar and manages Omni's tag and digest in `omni/omni.env.example`.
+
+Workstation `omnictl` still pins `1.9.3` in [mise.toml](../../mise.toml): this is a **checked-in mismatch**, not synchronized client/backend state. Select a matching client for the actual backend and each target hop. The Operations guide's statement that the version is pinned directly in Compose is also outdated; Compose now reads the environment variable. Repository references are **not proof of the deployed version**: record running image IDs and resolved digests before and after every operation, especially for floating `stable`, and compare them with the approved references.
 
 Compose requires explicit interpolation input:
 
@@ -57,7 +61,7 @@ ssh root@omni-host 'cd /home/ansible/docker/omni && \
   docker compose --env-file omni.env -f compose.yaml config --images'
 ```
 
-`env_file: omni.env` supplies container environment; it does not replace `--env-file omni.env` for parsing `${TS_AUTHKEY}`, volume paths and command arguments. The file is not named `.env`. Do not print the environment file, unrestricted `docker inspect`, or the full rendered Compose model. Use narrow projections, for example:
+The checked-in services do **not** declare `env_file`. `--env-file omni.env` supplies Compose's parse-time interpolation for `${OMNI_IMG_TAG}`, `${TS_AUTHKEY}`, volume paths and command arguments; the file is not named `.env`. The sidecar receives its listed `TS_*` environment through `environment:`, while Omni's settings are rendered into `command:`. Do not print the environment file, unrestricted `docker inspect`, or the full rendered Compose model. Use narrow projections, for example:
 
 ```bash
 ssh root@omni-host 'docker inspect --format \
@@ -87,6 +91,12 @@ Compare removed CLI flags with both deployed and checked-in `command:` blocks. F
 
 **Database migrations are not guaranteed reversible. Treat rollback as unavailable and plan to roll forward.** Explicitly present this policy for approval when crossing multiple minors. A saved image and backup do not by themselves establish a supported downgrade path.
 
+### EULA acceptance survives in state, not in environment alone
+
+The skill records EULA acceptance in Omni state on 2026-07-20. Omni >= 1.13 requires accepted EULA state to start; ordinary hops with that state do not need a Compose rewrite. A restore from older state can lose the acceptance and therefore has a different gate.
+
+The checked-in Compose passes `--eula-accept-name` and `--eula-accept-email` from `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL`. **Deployed `compose.yaml` is recorded as not passing those flags.** Setting the environment variables alone does nothing in that deployment. For an older-state restore, explicitly reconcile and approve a Compose command change that passes both flags and provide non-empty acceptance values in `omni.env`. Omni 1.13+ also supports an `eulaAccept` config-file field, but that is not the configured mechanism here. Do not silently copy repository Compose as part of a routine image hop to address this exceptional case.
+
 ## Protect state before changing containers
 
 The storage names retain historical `ETCD_*` terminology, but current Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}`. The [environment example](../../omni/omni.env.example) places the database at `/_out/etcd/omni.db`, inside `${ETCD_VOLUME_PATH}` mounted at `/_out/etcd`. Determine the **actual deployed backend and bind sources**, not just example defaults.
@@ -98,7 +108,7 @@ The storage names retain historical `ETCD_*` terminology, but current Compose pa
 | `./tailscale-state` | Bound at `/var/lib/tailscale`; preserves sidecar identity across container replacement. |
 | Deployed Compose, environment, TLS certificate/key and account configuration | Required to reconstruct the intended configuration and access paths; treat recovery copies as sensitive. |
 
-Create a restricted host-local recovery copy of configuration and state before mutation. For a running SQLite database, use the **SQLite backup API** rather than treating a raw live database-file copy as a consistent backup. Run an integrity check on the backup and require a successful result. Confirm that the backed-up database is the one selected by the deployed storage configuration.
+Create a restricted host-local recovery copy of configuration and state before mutation. The skill records deployed `omni.env` and `omni.asc` as mode `600`; preserve those permissions, including for per-hop environment copies. For a running SQLite database, use the **SQLite backup API** rather than treating a raw live database-file copy as a consistent backup. Run an integrity check on the backup and require a successful result. Confirm that the backed-up database is the one selected by the deployed storage configuration.
 
 Stop the sidecar for a consistent archive of its state directory; verify archive contents against the actual bind source. Account for that network interruption in the maintenance plan. Keep encryption material and secret-bearing archives protected, and do not emit their contents while verifying coverage. Never use `down -v`, prune state, remove bind directories, or delete Tailscale state to fix login.
 
@@ -179,7 +189,7 @@ Require the intended backend version and expected version support. Inspect combi
 
 ### Failure boundaries and closeout
 
-- **Crash loop or unknown flag:** inspect sanitized Omni startup logs. Correct removed flags in repository Compose, re-sync and re-apply; do not alter state to compensate for a command-line incompatibility.
+- **Crash loop or unknown flag:** inspect sanitized Omni startup logs. Correct removed flags in repository Compose, then explicitly reconcile and approve the exceptional deployed command delta before re-syncing and re-applying. This is not an ordinary image-only hop; do not alter state to compensate for a command-line incompatibility.
 - **UI/API unreachable:** inspect sidecar attachments, interfaces/routes and actual namespaces. Restore only an approved missing attachment; this does not fix Auth0 authentication or reconnect an existing Omni process automatically.
 - **Provider remains disconnected:** investigate the separate `omni-provider` LXC lifecycle using the [omni-talos skill](../../.agents/skills/omni-talos/SKILL.md), not destructive Hub changes.
 

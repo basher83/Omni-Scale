@@ -5,7 +5,7 @@ description: Defines the networking, Talos storage and secret prerequisites betw
 tags: [talos, cilium, gitops, bootstrap, storage, secrets]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-22T17:03:02.055Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-d3cba2290d494077f7f1ce41
     resource: repo://clusters/README.md
@@ -27,7 +27,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-41c698f171093946a252389b
     resource: repo://scripts/disaster-recovery.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-22T17:03:02.055Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # CNI bootstrap and GitOps substrate contract
@@ -64,7 +64,7 @@ The [roadmap](../../docs/ROADMAP.md) requires recovery to remain executable by *
 
 ## Cilium is currently imperative
 
-The [Cilium guide](../../docs/guides/CILIUM.md) records CLI/Helm installation and explicitly states that no ArgoCD Application manages Cilium. Its statement that GitOps management of Cilium is tracked in the [roadmap](../../docs/ROADMAP.md) is **stale**: the current roadmap tracks MTU durability and a future pod-MTU regression signal, not a concrete Cilium-to-GitOps migration plan.
+The [Cilium guide](../../docs/guides/CILIUM.md) records CLI/Helm installation and explicitly states that no ArgoCD Application manages Cilium. It now tracks planned GitOps management in [Omni-Scale issue #24](https://github.com/basher83/Omni-Scale/issues/24). That migration is planned, not the current installation mechanism: keep the explicit imperative bootstrap step in deployment and recovery procedures until ownership actually changes.
 
 A basic Talos-compatible installation from the guide is:
 

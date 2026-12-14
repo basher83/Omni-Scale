@@ -5,10 +5,12 @@ description: Destructive Talos cluster rebuild through Omni, with exact readines
 tags: [disaster-recovery, talos, omni, proxmox, gitops, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-22T17:03:02.055Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-ad017f103f82227c6212df2f
     resource: repo://.agents/skills/omni-talos/scripts/provider-ctl.py
+  - id: openwiki-source-3b90aa37c56bc3969c1e53ef
+    resource: repo://.agents/skills/omni-upgrade/SKILL.md
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-4d1645cb6317345817452838
@@ -23,7 +25,7 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-41c698f171093946a252389b
     resource: repo://scripts/disaster-recovery.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-22T17:03:02.055Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Destructive cluster rebuild and recovery limits
@@ -37,6 +39,8 @@ Plan for the same operator to have the infrastructure access, external bootstrap
 ## Safety and prerequisites first
 
 **This procedure destroys the selected cluster. Treat all workloads and data as lost.** It recreates infrastructure from declarative specifications; it does not restore workload data, backups, or Omni Hub state. There is no rollback, backup, or automatic compensation path in the script. A failed run can leave the old cluster deleted and the replacement only partially provisioned.
+
+For management-state recovery, follow [Hub lifecycle](../operations/hub-lifecycle.md), not this script. That procedure protects the actual Hub database, encryption material, configuration, and Tailscale identity. An older-state restore can also lose recorded EULA acceptance: Omni >= 1.13 requires acceptance to start. The upgrade skill records that deployed `compose.yaml` does not pass the acceptance flags, so setting environment variables alone is insufficient; explicitly reconcile the command to pass `--eula-accept-name` and `--eula-accept-email` and supply non-empty `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL` in `omni.env`. This is a separately reviewed Hub recovery change, not a cluster-rebuild step.
 
 Run from the repository root using either entrypoint:
 
@@ -144,6 +148,8 @@ kubectl create secret generic universal-auth-credentials \
 ```
 
 Create it in another terminal with the correct cluster context and appropriate credential-handling precautions. After Enter, the script checks once more and exits `1` if the secret is still absent. There is no timeout on this human pause, no automated Infisical login, and no secret-content validation.
+
+The [scripts README](../../scripts/README.md#interactive-points) now makes this pause explicitly **conditional**: when the secret already exists, the script skips the creation prompt. Its description of unattended operation after confirmation describes the scripted prompts, not proof that a fresh rebuild can pass every gate without intervention; the missing-Cilium ordering gap still applies.
 
 The script then applies `GITOPS_BOOTSTRAP` and observes ArgoCD availability and application status. Application implementation belongs to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this infrastructure repository; see [GitOps handoff](../integrations/gitops-handoff.md).
 

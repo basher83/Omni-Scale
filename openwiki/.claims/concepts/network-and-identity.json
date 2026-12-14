@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1f4a5744d6dc5373596d519ce4c24cadf9202bcbaa789a88ab57ed0c4e7ad747",
+  "pageVersion": "sha256:395b42f039280983af1b13c369d3f3afa5419c2d670bb084f1ecda34031607dd",
   "claims": [
     {
       "id": "claim_29b94d0b6aa94403966688be7633ef2f",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         }
       ]
     },
@@ -38,11 +38,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:ac53955aae6c05b9ed1579f8a5c6c89d5d9fab8d4ca32baf5076224193b2154a"
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
         }
       ]
     },
@@ -52,11 +52,11 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:ac53955aae6c05b9ed1579f8a5c6c89d5d9fab8d4ca32baf5076224193b2154a"
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
         }
       ]
     },
@@ -66,7 +66,7 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         }
       ]
     },
@@ -76,11 +76,11 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         }
       ]
     },
@@ -90,7 +90,7 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         }
       ]
     },
@@ -100,7 +100,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
@@ -114,7 +114,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
@@ -128,7 +128,7 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
@@ -148,15 +148,19 @@
     },
     {
       "id": "claim_d8367abf40cc49dab98bccd485a0147c",
-      "statement": "Tailnet saved identity state must not be treated as restoration of deleted server-side registration; lost identity state can also leave stale registrations and cause hostname collisions.",
+      "statement": "Saved tailnet state and TS_AUTH_ONCE cannot restore a deleted server-side registration; recovery must compare saved node identity with tailnet inventory and stop before unauthorized re-enrollment rather than deleting state to fix login. Lost state can leave stale registrations and hostname collisions.",
       "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L79-L90",
+          "version": "repo-lines-v1:sha256:4df4c76e700977b7bcdd1ecde12ddaf96297bc2e43f568c9c9753a2961804631:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjYjcwMmY1MWNiMjk5Zjc5NTUzN2JlYjRkY2RiYWYxOGE5MjlkNDljZTE1YmE3M2I5MDhkMWUxZTA5NDMyZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYzgyMzMxZWU0OTlmYzFmYzdlMjQwZDIzNWY5ZjQ0ZmI4ODVjMzVjZjdiNGQ2N2ZlNGY4ZGRlMzlhNDA3NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MWEwZDAxYzI5OTRhNDQ0MDE3NTM2NmM2ZjM1YjhhNmY0NDU0ZDhmYTg2MGZjNGI2NjhkZDVjMDMzZDYzNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3Y2UzMzAyZTJjZGIwYzgzZDhhM2Q1NTIzMzlkZmNlYzMxNjIxMjMzNGVhMzVkNmU1ZjMwOTg3YTdhNjg0ODEifQ"
+        },
         {
           "resource": "repo://docs/TROUBLESHOOTING.md#L502-L511",
           "version": "repo-lines-v1:sha256:938111be0bc0605f00288e610034de0084874911826378f5915cceaa0eac2b37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZTM4OTkxYjk5MjM0YzI1Y2IyNWEwMmY0M2YyNTg4NGVjN2UyZWM3ZGExMGUzMzI0YTdhZGIwYTYxNjA1NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NmEyNDI4Y2Q3ZWRmNDNmMGUzNjY2NjA4YzFkZWRlMzgzODAzNjJlYWU3MDJjMzQ4MDdlNzNmZjM5MGEyYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNWJlOGU2YjE3MGQyZDdhZjFkMTFmZGRmMDBhZTNjNWI2MjU3MWM2OTc0ZjI5YTFiM2JiYTM3MTk0MmNlNDkifQ"
         },
         {
-          "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "resource": "repo://omni/compose.yml#L12-L17",
+          "version": "repo-lines-v1:sha256:05fe2370cc71b74cc58612c5cbde7c8f261bd40da5a4d40819210c044b118abc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI3NDYzMzRmZGJkNjUxMzIzOWYxMzI2ZGI4YjYxMjc1N2I1YjMyYzA4MDhiNTA4MWE5OTM3ZjY1MzNiOGRiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQxZTUzYmYyNGMzMWQzZWRjNGE4YTQ1ZDVkOGNlZDc0ZWQ4ZmQ5NDI1Mjg4NmIyYjU1YWZmMjU3ZWNiYTVjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNlY2I5MDI3MDZlNjRhNDQ5YzM3ZDlmMjhiODVjOWNiN2M5OWJhZjMwZDdjZDE0ZjQ3NmNjZTZkMGIyNDY1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkwNDZjODZjZmUxOWJjZTdiM2UxNDUyMjFhODcyNTdlMWM5Yzk2NDM3ZWMxYjA1ZmNkYjljNjk1M2U0OTE4YiJ9"
         }
       ]
     },
@@ -166,11 +170,11 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:ac53955aae6c05b9ed1579f8a5c6c89d5d9fab8d4ca32baf5076224193b2154a"
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
         }
       ]
     },
@@ -180,7 +184,7 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         },
         {
           "resource": "repo://proxmox-provider/.env.example",
@@ -216,11 +220,11 @@
       "evidence": [
         {
           "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "version": "repo-file-v1:sha256:c432ab57cadd85c7cc7a533631b0440cb6af3c5ecb8a3c663300b4d5f28393b4"
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:ac53955aae6c05b9ed1579f8a5c6c89d5d9fab8d4ca32baf5076224193b2154a"
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
         }
       ]
     },
@@ -230,7 +234,7 @@
       "evidence": [
         {
           "resource": "repo://docs/guides/CILIUM.md",
-          "version": "repo-file-v1:sha256:f20fcf865517c07d4cc28aeec3e011994a6894ce92a7fd8ed2b339c11ad281ea"
+          "version": "repo-file-v1:sha256:018ee3ce2c42aa5500f439ebd98b6d2eb82aeff8226de3b852c714bc547c63c1"
         }
       ]
     },
@@ -240,27 +244,79 @@
       "evidence": [
         {
           "resource": "repo://docs/guides/CILIUM.md",
-          "version": "repo-file-v1:sha256:f20fcf865517c07d4cc28aeec3e011994a6894ce92a7fd8ed2b339c11ad281ea"
+          "version": "repo-file-v1:sha256:018ee3ce2c42aa5500f439ebd98b6d2eb82aeff8226de3b852c714bc547c63c1"
         }
       ]
     },
     {
       "id": "claim_338108ae49274d7083ddbc4cad5c6e30",
-      "statement": "Cilium is documented as imperatively managed rather than an ArgoCD Application, while post-cluster workload platform reconciliation including Tailscale Operator belongs to mothership-gitops.",
+      "statement": "Cilium is documented as imperatively managed, with migration to GitOps tracked in Omni-Scale issue #24, rather than an existing ArgoCD Application; post-cluster workload reconciliation including Tailscale Operator belongs to mothership-gitops.",
       "evidence": [
         {
-          "resource": "repo://docs/DEPLOYMENT.md",
-          "version": "repo-file-v1:sha256:ed5609bcd14d2fe23b9fe4aa2dbdba204d095521b07cd938985188087d0bc03a"
+          "resource": "repo://docs/DEPLOYMENT.md#L180-L184",
+          "version": "repo-lines-v1:sha256:4b04ec1611a7e40832a7225eb2a2b9124790253822ce33b315df132e7b8c9a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBkZmJiZjQwNzAxMzQ4ZmUyNTUxYzlkMjM3YjU1ODM5YzEyODI0YWUyMDZjNWZmOGQ5N2FkNTUxY2Y3OGIyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBkM2I1Zjc5ODRhNjZhNTE1YmZiMjJmNTU4ZWEyMzY1ZmZlMDg5MmIxN2I3YTliNDEzOTA1NDM2ZjJiNTJkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMyNzQ4ZDNiZjY0ZDUzZTBlMzBmODdhOGYyYWM1ZTQzODQzZGVkZGNlYjcwN2RmZjQ4NzIwY2EwMGViOWZkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDkyN2ZjMzcxNWQxYTQ2ZDQ5YmZjNWQ0Zjk3OWI3NmM2YzllM2NiOTdiMjI0MzMxOGQyOGUwN2UzOWNhOWE0OSJ9"
         },
         {
-          "resource": "repo://docs/guides/CILIUM.md",
-          "version": "repo-file-v1:sha256:f20fcf865517c07d4cc28aeec3e011994a6894ce92a7fd8ed2b339c11ad281ea"
+          "resource": "repo://docs/guides/CILIUM.md#L65-L76",
+          "version": "repo-lines-v1:sha256:ab37a3912cbd584a8011d1b21da66a4ad5595e9781736358d0e087002158c1f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjYWNjMzdhNjE1YzQxZTE5NDU4ZjBiZmVhYzgxZjkwM2NmMWE4Zjk0NWZlZDE4YTZiODdhN2UxMjVhNTM1MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NTFjYjZlNTI4ZjQyNjhjZmI1OTU5YzlkZTJjMTgzMTUxZTEzZDczZDFkZTc1NmJmNDJkMjFlMjJhOTQyYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkYzVjZDAyYjE5YTllMjhjM2RiMzA5OGM3ZTcwM2MxNTcxOWFhNDYzNmFjODZmMDk1MGI2YzAxNGZmMzNkYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_46df9ab315ca4f92ad12efeab8ca8024",
+      "statement": "Hub Compose commands require --env-file omni.env from the Compose directory because Compose auto-loads .env, not omni.env, and interpolates image, enrollment key, paths and endpoint settings at parse time; restarting a container does not apply changed environment.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L98-L104",
+          "version": "repo-lines-v1:sha256:afa84d39ca268d58f8f028c1290d9b94eac20f7b091b8a1310b02454dd66484b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNkYWZjNWYyYzhlY2U0MDYxODMyMzk0OTMwZGJkZWJlMTdhNDFmMjI4NTVlM2MzN2MzMGRlODY4MTZmMzUxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE4ZjRhNTk4YjE2YzFmOWM1NjgxYTViMzRmNWE4MDhiYmY2MWU5M2I3ZDg0NDAzYzdlZjgyNGNjNDgyNWJmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2MyYTI3N2JkYzQ4ZmM4YjY3OWI0ZDVlNmQwMjE1ZjMwNjZjMjQ2OGQ3MWIxYzgyMmZlMGJmYjViZjg1MzhlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk2YWQzN2FlN2I3NTRhMjQwYjk2Mzk5YjI0MzMzYzQ1MDRlNzQ2ZjIxMDc2OGVmMDk5ZTEyYTA2MjIyZTI2YiJ9"
+        },
+        {
+          "resource": "repo://docs/DEPLOYMENT.md#L336-L340",
+          "version": "repo-lines-v1:sha256:1e8b402798e8c9215333336d596c85fb72e2b8d44e29a37219b361a5be19d597:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBjMDg4NDI2ODY3NzhjNmRlYWE1Mzk3NzlhMTU1ZGU4ZGY5MDliMWExZDA4MzA3OTI0Y2QxNjVlNDJmYjI4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE3MTYyMTkzYTFjNzJjN2UyMzA1NDVkZTE2ZWE0ZTMxYmRhODllNGZiMzJmZDRkZGU4YzdkMjRmZjhkNTk5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNkYTBiOWM2MzYwYjdjYjQ0YWIzZjVmOTYzYzAzNTljYTA3ZDVjZmFlNmNiY2RmMzFjMjA3MmY1MzMxN2JiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFkMDYwNGRkMjc1MmEzZmU0ZjNhNzQyZmM5MmY5MTNmNWZmNjRjNWMyZmRjOTFkM2YzNmVmNWNlZTYzOWU1NSJ9"
+        },
+        {
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd7742eb16534a17968b07133e9078a9",
+      "statement": "The deployed hub stack is in /home/ansible/docker/omni on omni-host with filename compose.yaml, not a Git checkout; operations must compare rendered deployed and repository configuration without exposing secrets or blindly overwriting deployment differences.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L24-L26",
+          "version": "repo-lines-v1:sha256:aa528d93ca5184344fd0adc50ede491402a75b9cd850fc8da60fe5be51ff51e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg4OGUyNWMzYjgxYmM3ZjU0ZjdiMmM2ZjQ1MTgzYjMxMTEzMTNjYjY3N2NjOTVhMTdhMzRmOWNjNzQzNjBiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkyYTlhMDVkMTVjMjFlZmEzMjllOWUzYTI4YWUzODFlMzEwZTk3YWRiZjA4MWJkYmEzMTUzZWM1NWU1ZWVlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhmZjI1YTIzOTFhZmMzZWZiNjU3OTdhZWI1NWQxMGU3MTg2MDA2ZWFmMTEyMzE0NDQ3NmE2OGVhMjFhMTNmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjQ0ODM4NTkzNjMwMmZhZGYyNTM5Y2QzOTQxMWMzM2Q2MmU1NWI0YzBiOWQzMmM1ZmMxMWVmNzlmODdjNjBkMSJ9"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L67-L70",
+          "version": "repo-lines-v1:sha256:d2ee70e94860dcec44b292c2e454643b95ad7a38f9a6615b55741b0e42778ced:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVjZjBjNDM2ZjBmMmVhZWZmMDZmZmQyNTBiZjEyZjdkNTVjNDdjYzZmNDRmYWNmZmU2YjhiYTE3MjViMGExZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFlZDA1NGJhMGFkOWFiZWMxOTVjMWQwMjIxN2ViM2UwMzVmMjM3MmM4YjM0YjJlNDVjZTQzNTUxMWIzY2JhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ0N2YwM2I4OGYxNjgxODMyOTJkYmExYzM3MWQzZmNjZmYwZTllZjkyZmQ1OGM3NDE1NGQyZDAzMjNiODRlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFiNDc3NzU3MzU3MzA3ZmQwY2EyZTcyMTQ4MmZlYmFiNGE3MzU5ZTJmZDBjZmNlNmU5ZmE3ODMzYTdhOGI2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_936a512946b645e3a9634b85548fb093",
+      "statement": "After the hub sidecar container ID changes, recovery must verify sidecar health and identity first and recreate Omni against it: restarting Omni alone leaves its old configured namespace target unchanged. Actual process network namespaces and LAN/tailnet TLS plus authenticated reads must be checked rather than trusting network_mode configuration alone.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L106-L143",
+          "version": "repo-lines-v1:sha256:8070d8af4b4cfe6bd172e4cc3e91d7c0c1510321c2a43f1f1308d749582e9c5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZmRmMmNmYTJmNGIwNTFhNTdlMzlhNWQ2ZDNmN2ViYThjOGM1ZTE4OTgxYWI1ZDMyMmQ2YmQ1NjVlOTM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhOTk3M2YzMDQzMzMxNDAzODI0YjBkNGNjMDU5Y2ZiYzljYTA0Mjc5MmQ5YWJhYjRkMjhhM2ZhYTI1ODg2ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiMTk3YzJkMWEzMjMzMGZhNWU0NGI3MjFiZWU3OTg1OWNhNjgwOGJkYmVmNTMzZGJjYTMwZTcwZjk3ZTFhZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1be7ecb27c34739a5b9faf61f717d11",
+      "statement": "Expiry of a Tailscale enrollment auth key does not expire an already authorized device; tagged devices normally disable node-key expiry, but that setting must be verified after enrollment.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L79-L83",
+          "version": "repo-lines-v1:sha256:98246aa05307cfcb73d88f91f3facc5c8f8fcbddc09a46694d49944abfd9a754:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NiNzAyZjUxY2IyOTlmNzk1NTM3YmViNGRjZGJhZjE4YTkyOWQ0OWNlMTViYTczYjkwOGQxZTFlMDk0MzJkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2NGYwMWNkNzMwNDgzNjExMGM3ODJhNTMxOTY4ZGRhOTc2N2JiODQ3MDRkMzBkMDBkNjRkZjRkZTIyNGRkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQxYTBkMDFjMjk5NGE0NDQwMTc1MzY2YzZmMzViOGE2ZjQ0NTRkOGZhODYwZmM0YjY2OGRkNWMwMzNkNjM0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODkwNzUwMDM3MjE0OGRjYWYxYTY1NDk3Zjk2MzM1MTlhYTlmNDFjZDllNWM2YmQ4ZGY4ZDczMjFhYzg4YjQzYSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T17:46:58.318Z"
+    "at": "2026-12-14T00:44:34.673Z"
   }
 }

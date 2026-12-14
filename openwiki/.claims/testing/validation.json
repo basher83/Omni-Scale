@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1f0f533c8f9254463757344f4cf3fd7afc40835eb57e8f82c9f79d11dac7a1f1",
+  "pageVersion": "sha256:2b7b675d598c4e41b664a6b9de648a4d8310369bc5d17022f98208c4a7aed933",
   "claims": [
     {
       "id": "claim_f68d4516f6e74dc38471ee64e9711df0",
-      "statement": "The inspected CI runs the same static pre-commit gate as mise run check on pull requests and main pushes; it has no infrastructure deployment or recovery steps, uses read-only contents permission, Ubuntu, a ten-minute timeout and workflow/ref concurrency cancellation.",
+      "statement": "CI runs the same static pre-commit gate as mise run check on pull requests and main pushes, with no infrastructure deployment or recovery steps; it uses SHA-pinned checkout v6, read-only contents permission, Ubuntu, a ten-minute timeout and workflow/ref concurrency cancellation.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:137a4134f04106b303716500a472a6ee27b58758c95be0e7bf995e6261deaca9"
+          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
         },
         {
           "resource": "repo://mise.toml",
@@ -120,7 +120,7 @@
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
@@ -138,7 +138,7 @@
         },
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:5d7dcea5fe0065b125fd22d663cf095214211abd8c956ce0a0dd055d5236e055"
+          "version": "repo-file-v1:sha256:754e32cf4c1151b9aa32a0f4e844007ede47dce1e8c5cb69cfd045c146cf7aa0"
         }
       ]
     },
@@ -182,7 +182,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:137a4134f04106b303716500a472a6ee27b58758c95be0e7bf995e6261deaca9"
+          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
         },
         {
           "resource": "repo://mise.toml",
@@ -196,7 +196,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml#L25-L29",
-          "version": "repo-lines-v1:sha256:379657bb2594c2c619fdf7d96fd1435e04d497c5f8173aaacdc7677e96c1df42:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjljNGYzNmZhMzQ4ZDllYTBhMGJhYWIxOGZlYzIyNzVhYmYxNmQyMjVhMjY1NjE2YTdkNTViMmU4ZTQ5NGM3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTExMzczN2FkMTBhYTlkYjkyYWI2OGNmYTUzYjBkMzZmYWRhMTcwNDk5ZTBhMzY0NzE2YWJjOTY0NWQ3NzdhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU5ODc3NGI4MzRjODJkOTA2M2Q4ZDliYTVhYWJmODBjM2JkMzdlODZiMDYxNGVkY2JiZWI4ZTVmMmI2OTdlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBlNGViOGM3MTMyODRlMTU5ZTgwYWMzMGY3MzBjYzk3ODgzMmY4ZTdlZDM5NmQwY2JlOTQ5MWQ0OTE3ZjI4YSJ9"
+          "version": "repo-lines-v1:sha256:24ee7a0f043f5c8a9011329d8077ac94c0c97f83fc514de20ae490ebbecac4e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjljNGYzNmZhMzQ4ZDllYTBhMGJhYWIxOGZlYzIyNzVhYmYxNmQyMjVhMjY1NjE2YTdkNTViMmU4ZTQ5NGM3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTExMzczN2FkMTBhYTlkYjkyYWI2OGNmYTUzYjBkMzZmYWRhMTcwNDk5ZTBhMzY0NzE2YWJjOTY0NWQ3NzdhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU5ODc3NGI4MzRjODJkOTA2M2Q4ZDliYTVhYWJmODBjM2JkMzdlODZiMDYxNGVkY2JiZWI4ZTVmMmI2OTdlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBlNGViOGM3MTMyODRlMTU5ZTgwYWMzMGY3MzBjYzk3ODgzMmY4ZTdlZDM5NmQwY2JlOTQ5MWQ0OTE3ZjI4YSJ9"
         }
       ]
     },
@@ -236,21 +236,21 @@
     },
     {
       "id": "claim_b4b1ab04dc184b46b6e0141550ca6bdb",
-      "statement": "OpenWiki Update is manually dispatched or scheduled Sundays at 09:00 UTC rather than triggered by source pushes; it checks out full history for baseline diffs, connects to the tailnet, configures Node.js 22, installs OpenWiki 0.9.0 with Mermaid/jsdom and runs openwiki code --update --print.",
+      "statement": "OpenWiki Update is manually dispatched or scheduled Sundays at 09:00 UTC, not source-push triggered; it checks out full history, connects to the tailnet, configures Node 26 with SHA-pinned checkout/setup-node v7, installs OpenWiki 0.9.0 with Mermaid 11.16.0 and jsdom 29.1.1, and runs openwiki code --update --print.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L1-L44",
-          "version": "repo-lines-v1:sha256:a0eb6a67582daf70dba3d6083ab27c02aeb28573691e55d2b4a7d3561bc859ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNTUwYzliMzNjZjM4YWYyYzNiYzFhOTRkNGZhYTYxNjdlMTE2OTk2MTY4YmEyYjM3MGEwZjY0MTdkYmIzZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MGY2NjQyMDc2NjRkNDA2NWMyN2ZjOGFmMWE0NjZmMjQ0OTk3ZTM3OWJmOTMyZWExNjBjOGM1ZWRhZDk2MzQifQ"
+          "version": "repo-lines-v1:sha256:435d09369bb80c11f6ab681da06284162f376be1b7e4a27e79030ec665c1d171:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNTUwYzliMzNjZjM4YWYyYzNiYzFhOTRkNGZhYTYxNjdlMTE2OTk2MTY4YmEyYjM3MGEwZjY0MTdkYmIzZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MGY2NjQyMDc2NjRkNDA2NWMyN2ZjOGFmMWE0NjZmMjQ0OTk3ZTM3OWJmOTMyZWExNjBjOGM1ZWRhZDk2MzQifQ"
         }
       ]
     },
     {
       "id": "claim_741c25077aa04aa7bc3220e7d6528d5a",
-      "statement": "After the OpenWiki step, non-cancelled workflow runs remove openwiki/.run.json and attempt an openwiki/update PR containing openwiki, AGENTS.md, the updater workflow and CLAUDE.md only when present; the PR records the generator outcome and intentionally preserves completed pages after failure as the next baseline if merged.",
+      "statement": "On non-cancelled runs after generation, OpenWiki automation removes openwiki/.run.json and attempts an openwiki/update PR using SHA-pinned create-pull-request v8, staging openwiki, AGENTS.md, the updater workflow and CLAUDE.md only when present; the PR records the outcome and preserves completed pages after failure so merging carries their completed baselines into the next run, not a full-refresh success.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L61-L93",
-          "version": "repo-lines-v1:sha256:c25d075ff010b739a4d84e797ef7cf0f034c708ad637270e1191b55f3ea6c5e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNjE3ODE1YmY5YzBlZGQ4MjRhMWVmNDcwOGI4NTgyZmRjN2I3MTk5NWU5ZjlhOGJkYzg4ZmI0YmRjMTRkZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyN2Q5ZWE2MGMzZTBmMzUxMDdmYmE5YThhZjY1ODRiNWM3OTQ1NDEwYTRmZTgzOGM0M2ZlMzRjMWQ1MzBjYzcifQ"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L61-L101",
+          "version": "repo-lines-v1:sha256:82652e369c2f034d857d8db1bc223f185ba9cb008874c233877a635ae3b5734b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -264,35 +264,39 @@
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L61-L101",
-          "version": "repo-lines-v1:sha256:8c75d2748a14615908502df44c06400bfb179822611a317b0405f43615822dca:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:82652e369c2f034d857d8db1bc223f185ba9cb008874c233877a635ae3b5734b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_0dd3944b0e2c4d0ead3a324796076144",
-      "statement": "Omni's application image is digest-qualified at v1.9.3; the Omni and provider Tailscale sidecars use stable and latest tag labels respectively but pin the same sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4 digest. The provider application still uses an unpinned :local-fix reference, so sidecar digest pinning does not resolve its desired-state reconciliation warning.",
+      "statement": "Omni Compose interpolates OMNI_IMG_TAG, whose example value is v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad; the Hub Tailscale sidecar floats on stable without a digest, while the provider sidecar remains latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4 and the provider application remains unpinned :local-fix requiring desired-state reconciliation.",
       "evidence": [
         {
-          "resource": "repo://omni/compose.yml#L1-L35",
-          "version": "repo-lines-v1:sha256:8dfbf006de93fbe31e703b06bf3b7607178b8a2ec099221044e8640803248af3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjhjOTEyM2JhNjc0YTY4ZTc2NmI1ZTdhMDM4OWZjMzkyMWQ0ZDcyNGMwMGE0NGZhMDU4YTcwODEzYzY3MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NTJhYmU3NzlmMDkwNzY1YTE5ZWRlMGE3YzJmNGIwOTVlNTA2MTQ1NmQyZGIyYzkxOGZiNDg0MGE0YTAyYWYifQ"
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
-          "resource": "repo://proxmox-provider/compose.yml#L1-L31",
-          "version": "repo-lines-v1:sha256:2136cf854eec2da9acbe83c566a2c7acc5b16c469d763dc40f9f2ef8f97c9db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYzJjNTUzNmViMDNkNWJlYjI1NzZlZDU0NDMxZjE3MzYwZTY4ZTMxZDY2MjQ5ZGZkZDljOTU5NzM5Zjg0N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODlmNjM1OTQ1MjJhZjRlMWM1MjU1NWEyNTU0NjQ1NGE0OGU3OGRkOWJmNDIwMmNhYzRiMWJiYjAyMWNmYjkifQ"
+          "resource": "repo://omni/omni.env.example#L14-L16",
+          "version": "repo-lines-v1:sha256:35eedee0354d07dd023d697c4a0b1283c86a7226770c90c7a03e1d75dc6dfff7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdiODBkODFlN2RjMjZjMDMyYWZlY2Y1NWQyMDZiMTkxOWMyY2JiNzFmZjdjMDQ1M2ViMTkxYjJiMzE5ZGI1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI1YzM4ZjRjODY4MGE4YzNmMTU3ZWE3ZmU0NTEyMDdjNmJiMzBjNGIyZTMxNTg0N2U3ZjUxNGRkYWUzMjk0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY5OTYxYzBkOTkzODFmOTlkOWM2ZTNjN2I4ZDA1MzQwNDBkZTE2M2I0YzU5OTAyOGFhODAwM2E2Yzk4YmY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYyMWMwMmIzMTI1ZWNkYmEyZWZlM2JmOGI0ZTA4OTNmMWIzZjY0NmIwOGQwOTFmMTQ5NmFjY2VkMDFmZjljNSJ9"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml",
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
     {
       "id": "claim_0b0c9064da584e8685eb58a2e0ec7b83",
-      "statement": "The local Compose review route uses docker compose --env-file omni.env config for Omni, whose services also load omni.env through env_file, and docker compose config with the intended .env for the provider; config --quiet validates configuration and config --images lists resolved image references for digest review.",
+      "statement": "Local Compose review explicitly selects interpolation through --env-file omni.env for the Hub and --env-file .env for the provider; the Hub has no service env_file and interpolates its image, commands, mounts and sidecar environment instead. config --quiet validates without exposing full rendered configuration, while config --images lists resolved image references.",
       "evidence": [
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:ac53955aae6c05b9ed1579f8a5c6c89d5d9fab8d4ca32baf5076224193b2154a"
+          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
         },
         {
           "resource": "repo://proxmox-provider/.env.example",
@@ -309,20 +313,12 @@
       "statement": "Both Compose sidecar healthchecks execute tailscale status; application startup depends on service_healthy for that sidecar, not on an application-readiness or provider-provisioning check.",
       "evidence": [
         {
-          "resource": "repo://omni/compose.yml#L36-L40",
-          "version": "repo-lines-v1:sha256:f390ee406a93788be42bf8200d4fd9ccad1f4e0cd0d6cc970f2c98a3c61d527c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhhZmM2ZTE4MzJkZGNlMmM4ZDg0M2FkOTdlMmVhNjBhNWFhNjdiZjQzZTI2MjYxZGZjY2M4YjJmNjJmMjI0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJlNjE2ZGQ0MGRkYjI2ODU2Mzk4ZjZjOTU1OGI4MjI2MmQyOGMzOTRjOTA1NDAwZTY5ZDk5MzE4NjM4ZWVlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgwNDQwYjBiNDRkZjVkZGU2N2Y4YjhiMzc1OWVkZDlmY2JlMjlhMTAxYTViYTg2Y2I4MjEyZTY5NjRlYzVlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E4NjVlNWQxZDg0OWI4NjY3YWU0OGE5ZjRkYmFjYWMxYWYwZTVjZjcyOTc0MTY0OWE1ZWM5YzdlMjUxZDg0MiJ9"
+          "resource": "repo://omni/compose.yml",
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
-          "resource": "repo://omni/compose.yml#L7-L12",
-          "version": "repo-lines-v1:sha256:9bdabb1c16948fbed789549f4c942d1445bf0c1019082524fdab93cb5eb5e6d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcxZGI0ZTg3NWViOWE2YWYxNDU1NjMwNTg2MTk2Zjc0MjIyMzEyOGIzNjI1ODAwOTg0OWE2OGY4MDJjY2Y5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJlZGQ4NTMxMzZlOWI5NmJiZjg5MjAyNWMzNzc3MmEwNDFlYTY0YWU0ZjczZWJiMTZhMTAzNTU5MjEzZTNkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE2N2VjMGZjZjhkMGNlZGMzZWIxZWU4Nzk3MTkyZjM1YmE0MWZiNDFjZDg5ZjFkNzJkNGZlOGVkNTkyOTg4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUyNDYzNTlkNzM3MWE3MTRhOGNhMTgwZjcwNWRiYjIyOTNlZGQyY2EzYjY0NDI5MTc0ZTZlMzZlNzA3MWVhMiJ9"
-        },
-        {
-          "resource": "repo://proxmox-provider/compose.yml#L18-L23",
-          "version": "repo-lines-v1:sha256:dcea31cc5ed522e08508ca36b006b5d221b7ed23980616ad2951c6032be2828a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcxZGI0ZTg3NWViOWE2YWYxNDU1NjMwNTg2MTk2Zjc0MjIyMzEyOGIzNjI1ODAwOTg0OWE2OGY4MDJjY2Y5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJlZGQ4NTMxMzZlOWI5NmJiZjg5MjAyNWMzNzc3MmEwNDFlYTY0YWU0ZjczZWJiMTZhMTAzNTU5MjEzZTNkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg3NTM0ZWEyZTRhYzg0ODNjMGE1MzhiYzlkNTkxMWFjMjAxMTFjZmJjMDg5MGE1NTk4MDUzNjk2ZDNjMjE2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmNWFkYzJlMmUwZDM0ZWQ0ZTY1ZjQ5Njc0ZTA3NDI1NDA4NTE1M2ZjMmVkYjE0YWY2NGYzYjA0ZTNiMWY3NiJ9"
-        },
-        {
-          "resource": "repo://proxmox-provider/compose.yml#L34-L38",
-          "version": "repo-lines-v1:sha256:d596e91204d2dcc931c63fd4d0d4f25f9bf9c41fc29cee70588a5a8729dfc75c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJhODA3YmJjNGM0NzZlNjIyZGM4OWQxMGFmOGMyM2RhZmI3MTM1N2UxZjRmYWYxOWQ2NjhiYTVmNGM3YjUxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJlNjE2ZGQ0MGRkYjI2ODU2Mzk4ZjZjOTU1OGI4MjI2MmQyOGMzOTRjOTA1NDAwZTY5ZDk5MzE4NjM4ZWVlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg4YmU4MTZhNzcyZGU0Njg3NzZmOGQyZDY2N2Y3YjlkZDYzYzZiYzE0NGQxYTA5MWVjMjMwZDM3MWEwNTkwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzgzZDkyY2U2ODJlMTk5ZTk3ODkxZGU2MmYzZjg2YzIyZTNhZDY4MjQzM2Q3NmFjZjdiNTVmNjFmMTllMmU1NCJ9"
+          "resource": "repo://proxmox-provider/compose.yml",
+          "version": "repo-file-v1:sha256:6ff367ab8e8c9f492cf840055b437006bb1ac966b46d0ff3c8381085446d8962"
         }
       ]
     },
@@ -332,7 +328,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:137a4134f04106b303716500a472a6ee27b58758c95be0e7bf995e6261deaca9"
+          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
         },
         {
           "resource": "repo://.pre-commit-config.yaml",
@@ -344,7 +340,7 @@
         },
         {
           "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:26a94b91cb1dd00f34e7187b78acd437cb82856b7a3423ac3c317331314a5c5b"
+          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
         },
         {
           "resource": "repo://proxmox-provider/compose.yml",
@@ -365,10 +361,50 @@
           "version": "repo-lines-v1:sha256:c2efd75bf9ef30e54620f670ef1655671a5a2ff3d9e17547fbd786aa2d66ad21:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2MmY3NTI4OGEwZWQwM2E0YWRjM2IxOTU2OWFjOWI4NGEyNDRlNTI1M2RjMDhiN2ZlNzc0OTZhNDRiYTMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjMmM1NTM2ZWIwM2Q1YmViMjU3NmVkNTQ0MzFmMTczNjBlNjhlMzFkNjYyNDlkZmRkOWM5NTk3MzlmODQ3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Y2Y2EyNjYzMDRkOWY2ZDM2NmVhMDM4Y2JiM2M4M2EzZGY4MjZmMmRiMTM0YWMxZTQ3Y2NhMjQ1NmQzOWNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU4OWY2MzU5NDUyMmFmNGUxYzUyNTU1YTI1NTQ2NDU0YTQ4ZTc4ZGQ5YmY0MjAyY2FjNGIxYmJiMDIxY2ZiOSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_18098b6250b343938106f4ba46794502",
+      "statement": "Renovate's Docker-datasource regex manager extracts currentValue and currentDigest from OMNI_IMG_TAG's version@sha256 assignment in omni/omni.env.example for ghcr.io/siderolabs/omni; updating that template does not update the host's private omni.env or deploy the Hub, and configuration validation alone does not prove regex extraction after layout edits.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L61-L65",
+          "version": "repo-lines-v1:sha256:33d53a8c0a4e8505d3aaf0b96963c27eed9a6f946ecdc633d7d3d9c5254f2709:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY3NmQ1MjNmZTQxNDkyNjViY2U2MmJhNTMxNzQ1ZWNiMWIzNzE3MjQ0NjU2YzFiOWZmOGJiZTY1ZjRjODRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U2OTViZDRmY2JjMDYyZTBhMWE5NzViZmEzYjQ3ODA5MTZkMmZjZWI1OGNkM2Q1OTY3OTE0OTBlNTYyMmU5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFjOWE5YTNmMTQ5MDU4NTZhNDM5MDY1NmFhNzUzYjRjN2IyOWQxNmEzYjVhZjY0NDZjYTJiMTE4ZDcyYjk3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://omni/compose.yml#L32-L33",
+          "version": "repo-lines-v1:sha256:bde98ae35c51460744a48ddcf29b8acc89a8df4f3fd305b6d3e323802ba5e4e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZlOTMxMmFiZmZlZGYzMTVjZDcyODcyMzZlZGNmZGQyOWM4MGMxNjgwMTBlOWYwOGQ2Y2ZiOWEwNGFhNDE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0NTZjNWVlNDU2YTMyM2M0MTU3NWNkMDg5MTZlZjczYmVlMTBhZTA0ODIwYjY5ODZlZTkxNzY4ZGU0MjYzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY5YWY5ZDY2MzY0NjUzZDNlMjI5NjUyZWIzN2I0NjQxYzI5Njk4MDQyZTRkNmFjYmFkYzBjZjczYzE4MDI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVkMWM4NzFkZWZjNjRhZDFhN2E2NmFhMzQzYTljYzE3YjNiYjBmMzkzZjUyODBiOGRkOTdlNDQwOWIxYTNjYiJ9"
+        },
+        {
+          "resource": "repo://omni/omni.env.example#L1-L16",
+          "version": "repo-lines-v1:sha256:91dac59446bf4bdd6fa4f5d30dd89ba8aee21dabd823497c87e589d2c37ebdca:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MjhjY2ZmNjdhOGMyODFiYTc1ZTlmY2RmNjgwMGE3OWUwMzk0MzFkOTg1MzY5NmFhOThkMmJjMDRkMTYwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNWMzOGY0Yzg2ODBhOGMzZjE1N2VhN2ZlNDUxMjA3YzZiYjMwYzRiMmUzMTU4NDdlN2Y1MTRkZGFlMzI5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MjFjMDJiMzEyNWVjZGJhMmVmZTNiZjhiNGUwODkzZjFiM2Y2NDZiMDhkMDkxZjE0OTZhY2NlZDAxZmY5YzUifQ"
+        },
+        {
+          "resource": "repo://renovate.json#L33-L44",
+          "version": "repo-lines-v1:sha256:c141cf81795a01d0f44730e2ed21d4c732172266bed1cbba56b64a329003ca81:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYmUzZDJkOWZjZGExOTRmOGFmZDE4YzAxNDIxYzljN2UxZWJkZGU1ODdjMTQ3YmJlZTMxYWE3YzQyNmFjY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MjM2NjUxZjE5NGFiYzdlYTI2MzI5MDUxYjBiODU0MDIzYmM5YTRiZGZmNGE3NzljNTk5ZmEyNGEzZTc4NWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff39a423d51f421c9a87e54bd6f65fad",
+      "statement": "Renovate's pinDigests:false exception is scoped to tailscale/tailscale in omni/compose.yml only; it preserves the Hub sidecar's floating stable policy without unpinning the provider sidecar or replacing Omni's separate tag-and-digest tracking.",
+      "evidence": [
+        {
+          "resource": "repo://omni/compose.yml#L1-L3",
+          "version": "repo-lines-v1:sha256:28f73be928aec9d4f77a9c5f3428a6fd21f270ec05ded3a544aa4e4a5f91757d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVkOTkxZWQ4NDhlMzUwMmNlMjJkMzg4MjQyMjk3NTIyYTdmOGZhNDgyYTYxODY1M2QwYjFlNTkwZGNhNWQ4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGEzN2M2YmE0ODUxMDJjMjMzYTdkMWI2MWJlYzQ0M2RjZDQ4ZTFiZDY3OGQ3NGM3NjIwMjJmZDhlNzk4OWNmYiJ9"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L1-L4",
+          "version": "repo-lines-v1:sha256:2edb510f59887e0aaa561e9ca6b65ff8881773eb77a87717ebc07a22d7510e62:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTExYTI1Yzc4YWVhY2M1MjU2YWM1Y2ZlY2JmZjc1NDRhMjViNmU4YmE3NWEwNTk4NjY4MDMxY2IzZWM1ZWQ4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIyMzdhNGU1OGNlYzIxZTg4ZThlZDViZTQyZGUxMzg3ZDNiODc4MDA0ODQwY2Y4OWQzMDZlOWJlYTY4Y2ZkYiJ9"
+        },
+        {
+          "resource": "repo://renovate.json#L33-L58",
+          "version": "repo-lines-v1:sha256:8a851cbaadcc85d70d1b774d9ca4c63dfbeb36b86cb673e63443793d9aa5ae5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYmUzZDJkOWZjZGExOTRmOGFmZDE4YzAxNDIxYzljN2UxZWJkZGU1ODdjMTQ3YmJlZTMxYWE3YzQyNmFjY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T17:46:58.318Z"
+    "at": "2026-12-14T00:44:34.673Z"
   }
 }

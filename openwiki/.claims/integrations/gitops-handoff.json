@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1d01ed8fc631b27dc55b0c1d104bf9924dccb018388f8a32edb627c60174e700",
+  "pageVersion": "sha256:942f6f49b0ba60c9ac096a0ee2e5781b19445b0fe0a8e2d2c4096fa72d5e91ad",
   "claims": [
     {
       "id": "claim_fa36088d0b6d49569ad6b4aeb370689d",
@@ -36,15 +36,11 @@
     },
     {
       "id": "claim_6b88cc06303043068d1886fcf6f1f5c4",
-      "statement": "Cilium is documented as imperatively installed through CLI/Helm with no managing ArgoCD Application. The Cilium guide's assertion that GitOps management is tracked in the roadmap is stale: the current roadmap tracks MTU durability and a future pod-MTU regression signal, not a concrete Cilium-to-GitOps migration plan.",
+      "statement": "Cilium is currently documented as imperatively installed through CLI/Helm with no managing ArgoCD Application; the Cilium guide explicitly tracks planned GitOps management in Omni-Scale issue #24, rather than presenting that migration as completed.",
       "evidence": [
         {
-          "resource": "repo://docs/ROADMAP.md#L17-L35",
-          "version": "repo-lines-v1:sha256:7f7b659a5f8e1e833559f737c81459a1b092a35ed3671133df42bc1ee7054f4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YmEwMTc4MzA5MDQyMjI0MzlkMTdhYWI2NWNkNGFkMzRkNjdkYzQ2NjZjZDY1OTkwNmJjZGJjMDNiNzNjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMjg3Zjk2ZWEyZWYwOWIyMjUzNjFkMzE5MmM5OTVhNmE1NjBhMzYyMjM2ZTBlZjE1MjVhZTM4YzFlYmY2MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
-        },
-        {
-          "resource": "repo://docs/guides/CILIUM.md#L64-L78",
-          "version": "repo-lines-v1:sha256:d4f366959dd4c4c46f4e31669268cfaaee7b1603b50866f7fc7f524d943b7aa6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MTEzMzdhZTJiNzBhZmM2ZGFmNjgzYjViMDUyZmU0ODk2NDVhNjdkM2E5ZDZhN2Q1MzYxYjFkNTQ0MzVlZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNDIyOTNkN2RhMDdjMTk5YmZkOTUxYWQ5MjI1YzFiZjA0ODc5MThhMDQzN2QyOTk4MWQ3YmY2YmQ2NDU4YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYWI1ZWRiNWM2YzM3MTkxOWU5ODY4OWEwYjFiYTAwNDIwMjM1Mjk3MWZlNmQ0NmE1MWE5MzVjOTA4NzljZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNDliNDY0YjE4NzI4NTI1M2JkMWZmYWZkY2VkM2E2OGViZTI2Y2FhNDI2MTBkNTVlYzI3OGZlOTVkZDFhYzIifQ"
+          "resource": "repo://docs/guides/CILIUM.md#L61-L78",
+          "version": "repo-lines-v1:sha256:ec3f19dea1d322e63e4f5f555f85ea78d2f3fd2156fe01420b0e3fd7a507b17c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNDIyOTNkN2RhMDdjMTk5YmZkOTUxYWQ5MjI1YzFiZjA0ODc5MThhMDQzN2QyOTk4MWQ3YmY2YmQ2NDU4YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYmQ5N2FhMTcwYTA1ZjhhZmUwOWM5NGVmYTI2ZmE4YWZkMTBmNzg4NWViNGFjOTQzYTI0ZTZjOTc1ZDlkNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNDliNDY0YjE4NzI4NTI1M2JkMWZmYWZkY2VkM2E2OGViZTI2Y2FhNDI2MTBkNTVlYzI3OGZlOTVkZDFhYzIifQ"
         }
       ]
     },
@@ -126,7 +122,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         },
         {
           "resource": "repo://machine-classes/matrix-worker-foxtrot.yaml#L9-L23",
@@ -245,6 +241,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-22T17:03:02.055Z"
+    "at": "2026-12-14T00:44:34.673Z"
   }
 }

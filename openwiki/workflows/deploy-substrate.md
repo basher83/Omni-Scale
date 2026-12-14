@@ -5,16 +5,24 @@ description: Ordered first-deployment gates for Omni Hub identity, split-horizon
 tags: [omni, deployment, proxmox, provisioning, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
+  - id: openwiki-source-a55f3df255788cea6650baaa
+    resource: repo://.agents/skills/omni-talos/references/gitops-bootstrap-issues.md
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-7bb22b8efccfbf0bb8b91ffb
     resource: repo://.agents/skills/omni-talos/references/proxmox-permissions.md
   - id: openwiki-source-ad017f103f82227c6212df2f
     resource: repo://.agents/skills/omni-talos/scripts/provider-ctl.py
+  - id: openwiki-source-3b90aa37c56bc3969c1e53ef
+    resource: repo://.agents/skills/omni-upgrade/SKILL.md
+  - id: openwiki-source-c1041c318b986e07adf80e3b
+    resource: repo://clusters/talos-prod-01.yaml
   - id: openwiki-source-1f2994ce2c818471371d726c
     resource: repo://docs/DEPLOYMENT.md
+  - id: openwiki-source-6da833316bb893278ea33792
+    resource: repo://docs/guides/CILIUM.md
   - id: openwiki-source-b7b85158fefb9a43f4887ead
     resource: repo://docs/OPERATIONS.md
   - id: openwiki-source-8eb804b8a4951597b858aa45
@@ -29,7 +37,9 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-349061ed719953c349362394
     resource: repo://proxmox-provider/config.yaml.example
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+  - id: openwiki-source-cc2828785988d51226a4241e
+    resource: repo://renovate.json
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Deploy the Hub and Proxmox provider
@@ -47,7 +57,8 @@ flowchart TD
     Deploy --> Ready["Live provider readiness verified"]
     Ready --> Classes["Machine classes bound to provider ID"]
     Classes --> Cluster["Cluster creation and VM registration"]
-    Cluster --> Handoff["GitOps handoff"]
+    Cluster --> Cilium["Explicit Cilium install and node readiness"]
+    Cilium --> Handoff["GitOps handoff"]
 ```
 *Dependency gates for first deployment: do not advance from registration directly to cluster creation.*
 
@@ -80,10 +91,16 @@ flowchart TD
 | `ETCD_VOLUME_PATH`, `OMNI_SQLITE_PATH` | Persistent host directory mounted at `/_out/etcd`, with the database path inside it. |
 | `ETCD_ENCRYPTION_KEY`, `TLS_CERT`, `TLS_KEY` | Existing host files mounted read-only into Omni. |
 | `OMNI_ACCOUNT_UUID`, `INITIAL_USER_EMAILS`, `AUTH` | Installation identity, bootstrap administrator identities, and Auth0 configuration. |
+| `OMNI_IMG_TAG` | Reviewed Omni `tag@digest`, interpolated into the image reference. |
+| `EULA_ACCEPT_NAME`, `EULA_ACCEPT_EMAIL` | Real acceptance identity, both nonempty for a fresh install or restore without persisted acceptance. |
 
-**Image gate:** current Hub Compose selects `ghcr.io/siderolabs/omni:v1.9.3@sha256:d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf`. Its sidecar selects `tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`. These are digest-qualified desired-state references, not evidence that a running installation has been upgraded. Review the checked-in references before first deployment; use the lifecycle procedure for an existing Hub rather than treating this workflow as an upgrade command sequence.
+**Image gate:** current Hub Compose selects `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`. The checked-in environment example supplies `v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad`; Renovate manages that example pin, not the deployed environment file. Inspect the local `OMNI_IMG_TAG` before deployment: repository configuration alone does not establish the running version. The Hub sidecar intentionally floats on `tailscale/tailscale:stable`, and [Renovate configuration](../../renovate.json) disables its digest pinning. Record resolved image IDs/digests for operational evidence. For an existing Hub, use [Hub lifecycle](../operations/hub-lifecycle.md) and the [upgrade procedure](../../.agents/skills/omni-upgrade/SKILL.md#preconditions), not this first-install command sequence.
 
-**Always supply `--env-file omni.env` for Hub Compose interpolation.** The service-level `env_file: omni.env` populates container environment variables; it does not itself supply parse-time `${...}` values for mounts, commands, or port mappings.
+**Always supply `--env-file omni.env` for Hub Compose interpolation**, including validation, `up`, `ps`, and `logs`. Compose auto-loads `.env`, not `omni.env`; mounts, ports, image selection and command flags need `${...}` values at parse time. Current Hub Compose has **no service-level `env_file`**. Its former `env_file: omni.env` was removed; that mechanism supplied container environment, not Compose interpolation, and is not a substitute for the explicit option.
+
+**EULA gate:** Omni >= 1.13 will not start without an accepted EULA. For a fresh install or a restore from older state without acceptance, set both `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL` in the local `omni.env` and verify that the **command actually deployed** passes `--eula-accept-name` and `--eula-accept-email`. Current checked-in Compose passes both. Nonempty environment values alone do nothing if an older deployed command omits the flags; the [upgrade skill's deployment facts](../../.agents/skills/omni-upgrade/SKILL.md#facts) explicitly records such a deployed-file difference. Reconcile that command through the lifecycle/recovery procedure before restoring older state.
+
+Acceptance already recorded in Omni state persists: the existing installation's recorded acceptance is distinct from these bootstrap flags. Empty values are a no-op on 1.9.3 and on already-accepted 1.14.x state, not acceptance for a fresh 1.14.x instance. Do not infer restore readiness merely from a currently running, already-accepted Hub.
 
 Validate configuration without starting or replacing services:
 
@@ -104,7 +121,7 @@ docker compose --env-file omni.env logs --tail=50 omni
 
 **Risk:** interpolation mistakes can select wrong mounts or addresses. Full rendered Compose output can expose credentials: use quiet validation and do not paste environment files or unredacted inspection output into tickets. Persistent state and its encryption key are not disposable bootstrap artifacts.
 
-**Expected result and checks:** Compose services are running, logs have no startup/configuration failure, the UI is reachable through the intended routes, and Auth0 login succeeds. A healthy Tailscale check alone is not a Hub API or login test.
+**Expected result and checks:** Compose services are running, logs have no startup/configuration or EULA-acceptance failure, the UI is reachable through the intended routes, and Auth0 login succeeds. A healthy Tailscale check alone is not a Hub API or login test.
 
 ## 3. Create provider identity and authorize Proxmox access
 
@@ -126,7 +143,7 @@ Use a dedicated Proxmox user/API token rather than root. Review the permission r
 
 **Prerequisites:** nesting and TUN access for the unprivileged LXC, populated local credentials, and a verified image choice. The worker sidecar uses `TS_USERSPACE=false`, `/dev/net/tun`, and network capabilities; the provider shares its namespace and waits for sidecar health. A working `tailscale ping` alone does not prove kernel networking is usable by the application.
 
-The worker sidecar is also digest-qualified: `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`. Although its tag is `latest` and the Hub sidecar's tag is `stable`, both checked-in sidecars select the same digest. Pinning these dependencies does **not** select or establish provenance for a safe provider application artifact; the application reference below remains unresolved.
+The worker sidecar remains digest-qualified: `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4`, unlike the Hub's intentionally floating `stable` reference. This worker dependency pin does **not** select or establish provenance for a safe provider application artifact; the application reference below remains unresolved.
 
 Quiet configuration validation is safe to perform before resolving the application-image gate. From the worker's `proxmox-provider/` directory:
 
@@ -185,8 +202,12 @@ Machine classes pass `autoprovision.providerid` and provider-specific VM setting
 
 **Risk:** cluster template sync is a mutating operation that can initiate VM provisioning. Wrong provider IDs or storage selectors prevent useful provisioning even when the provider is connected.
 
-**Expected result and checks:** watch `omnictl get machines -w`; verify Proxmox VM creation, stable boot, green SideroLink, node registration/join, and healthy cluster control-plane components. The provider handles VM creation; manual ISO/template provisioning is not required for this route.
+**Expected result and checks:** watch `omnictl get machines -w`; verify Proxmox VM creation, stable boot, green SideroLink, node registration/join, and healthy cluster control-plane components. The provider handles VM creation; manual ISO/template provisioning is not required for this route. For template validation and the distinction between offline checks and live provisioning tests, see [Validation](../testing/validation.md).
 
-The substrate boundary ends at a reachable cluster and bootstrap handoff. Continue with [GitOps handoff](../integrations/gitops-handoff.md): platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this deployment workflow.
+**Explicit CNI gate — authenticated workstation with the new cluster's kubeconfig:** the [production template](../../clusters/talos-prod-01.yaml) disables the default CNI and kube-proxy. Once API access exists, follow the [Cilium installation](../../docs/guides/CILIUM.md#installation) and [required MTU configuration](../../docs/guides/CILIUM.md#mtu-configuration-required) before expecting all nodes Ready or installing ArgoCD. Use the guide's Talos-specific settings, including `MTU=1450`; do not wait for GitOps to install networking. Cilium is currently installed imperatively and has no managing ArgoCD Application. Without CNI, node `NotReady` and unschedulable ArgoCD pods can block the handoff.
+
+**CNI expected result and checks:** `cilium status --wait` succeeds, `kubectl get nodes` reports Ready, and the effective `cilium-config` MTU is `1450`; use `cilium connectivity test` for network validation as described in the guide. Resolve networking failures before platform bootstrap.
+
+The substrate boundary ends at a reachable cluster and explicit CNI/bootstrap handoff. Continue with [GitOps handoff](../integrations/gitops-handoff.md): platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this deployment workflow.
 
 **Do not use historical “nuclear options” as first-install troubleshooting.** Wiping Hub storage can leave physical VMs orphaned relative to management state. Preserve data and keys, diagnose the failed gate, and use lifecycle/recovery procedures before any destructive reset.
