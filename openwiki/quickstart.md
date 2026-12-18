@@ -5,10 +5,12 @@ description: Safe local setup and task-based routes for the Omni-managed Talos s
 tags: [quickstart, substrate, mise, validation, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
+  - id: openwiki-source-3b90aa37c56bc3969c1e53ef
+    resource: repo://.agents/skills/omni-upgrade/SKILL.md
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-4d1645cb6317345817452838
@@ -25,6 +27,8 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-b51bf659e7783ebdceecb0ff
     resource: repo://omni/compose.yml
+  - id: openwiki-source-445e51c0b92115e6d596c551
+    resource: repo://omni/omni.env.example
   - id: openwiki-source-455c7f12dc1bc2d4498fc94c
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
@@ -33,7 +37,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Quickstart and engineering task map
@@ -87,6 +91,8 @@ These inspect local contexts or remote state rather than apply changes. Confirm 
 
 ## Choose a task, then follow its runbook
 
+The five owned engineering surfaces are the **Hub** (service and environment configuration), **provider** (VM provisioning service and credentials), **machine classes** (VM sizing, storage selection, and placement), **cluster templates/patches** (versions, node counts, extensions, and Talos configuration), and **scripts** (operational automation, including destructive recovery). Start at the matching source entrypoint rather than treating every change as a cluster-template edit.
+
 | Task | Source entrypoint | Wiki route |
 |---|---|---|
 | Understand or change the Hub stack | [omni/compose.yml](../omni/compose.yml), [environment example](../omni/omni.env.example) | [Architecture](architecture/substrate.md); [Hub upgrades and persistent state](operations/hub-lifecycle.md) |
@@ -102,7 +108,8 @@ These inspect local contexts or remote state rather than apply changes. Confirm 
 
 Deployment and disaster recovery are **not quickstart defaults**. `omnictl apply`, template `sync`/`delete`, Compose lifecycle changes, and recovery scripts belong to the linked workflows, with credentials, target context, and persistent state reviewed first.
 
-Two especially important review gates:
+Three especially important review gates:
 
-- **Provider image:** both Tailscale sidecars and the Hub application now have digest-qualified image references in Compose, but the provider application still references historical `:local-fix`. Those pins do **not** resolve provider deployment drift: the provider Compose comments require reconciliation with the verified deployed digest before redeployment. Follow the [provider deployment gates](workflows/deploy-substrate.md) rather than copying the README's old hostname workaround as current deployment advice.
+- **Hub images and configuration:** [omni/compose.yml](../omni/compose.yml) consumes `OMNI_IMG_TAG` from the explicitly supplied `--env-file omni.env`; the [environment example](../omni/omni.env.example) carries the Hub's `tag@digest` value. The Hub's Tailscale sidecar intentionally floats on `tailscale/tailscale:stable`. Do not assume every service is digest-pinned or copy upgrade pins from this page: follow [Hub lifecycle](operations/hub-lifecycle.md) for environment loading, image selection, protected state, and verification.
+- **Provider image:** the provider sidecar remains digest-qualified, but the provider application still references historical `:local-fix`. Neither this reference nor the sidecar pin resolves provider deployment drift: the provider Compose comments require reconciliation with the verified deployed digest before redeployment. Follow the [provider deployment gates](workflows/deploy-substrate.md) rather than copying the README's old hostname workaround as current deployment advice.
 - **Recovery task:** `mise run disaster-recovery` invokes the script that destroys and recreates the target cluster; it is not a health check. It defaults to `talos-prod-01` and requires confirmation. Read the [recovery workflow](workflows/disaster-recovery.md) before considering it.

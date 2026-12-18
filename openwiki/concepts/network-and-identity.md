@@ -5,10 +5,12 @@ description: How Talos boot-time LAN access, administrative tailnet access, DNS,
 tags: [networking, dns, identity, tailscale, tls, talos, omni]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-a663b891b81e0bc2e598b342
     resource: repo://.agents/skills/omni-talos/references/architecture.md
+  - id: openwiki-source-3b90aa37c56bc3969c1e53ef
+    resource: repo://.agents/skills/omni-upgrade/SKILL.md
   - id: openwiki-source-1f2994ce2c818471371d726c
     resource: repo://docs/DEPLOYMENT.md
   - id: openwiki-source-6da833316bb893278ea33792
@@ -25,7 +27,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-349061ed719953c349362394
     resource: repo://proxmox-provider/config.yaml.example
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Network, DNS and identity dependencies
@@ -104,6 +106,17 @@ The current [hub Compose](../../omni/compose.yml) publishes ports on the **sidec
 
 Explicit LAN publication matters even when tailnet access works. The runbook records a LAN-only `ERR_CONNECTION_REFUSED` failure fixed by adding the host-IP `443` mapping. Changing `HOST_IP` also requires reviewing LAN DNS, the advertised WireGuard address, and routing; those values are not derived automatically from each other.
 
+### Compose environment loading
+
+From the hub Compose directory, pass `--env-file omni.env` on **every** Compose command. Compose auto-loads `.env`, not `omni.env`; this file supplies interpolation values such as `${OMNI_IMG_TAG}`, `${TS_AUTHKEY}`, certificate paths, and advertised endpoints at parse time. Merely keeping it beside `compose.yml` does not load it.
+
+```bash
+docker compose --env-file omni.env config --quiet
+docker compose --env-file omni.env ps
+```
+
+The deployed stack uses `/home/ansible/docker/omni/compose.yaml` on `omni-host`, not a Git checkout. The [hub upgrade procedure](../../.agents/skills/omni-upgrade/SKILL.md) requires comparing rendered deployed and repository configuration without exposing secrets rather than blindly overwriting local differences. A container restart does not apply changed environment; configuration changes require recreation.
+
 ### One HTTPS name across both horizons
 
 The hub mounts `TLS_CERT` and `TLS_KEY` read-only, then supplies the same `/tls.crt` and `/tls.key` to both its main HTTPS API and machine API. Certificates must cover the hostname clients actually use. Keep the shared hostname on both DNS horizons rather than advertising an unrelated `omni-internal` name without matching certificate names.
@@ -112,7 +125,9 @@ The runbook documents Certbot with Cloudflare DNS-01 for certificate issuance, a
 
 ## Sidecars, capabilities, and persisted tailnet identity
 
-Both application containers share their respective Tailscale sidecar's network namespace and wait for a `tailscale status` healthcheck through `condition: service_healthy`. This gates startup on that check, not on a complete end-to-end DNS, TLS, or provider authorization test.
+Both application containers are configured to share their respective Tailscale sidecar's network namespace and wait for a `tailscale status` healthcheck through `condition: service_healthy`. This gates startup on that check, not on a complete end-to-end DNS, TLS, or provider authorization test.
+
+**Configured sharing is not proof of live sharing after recovery.** When the hub sidecar container ID changes, recreate Omni against the new sidecar after verifying the sidecar is running, online, healthy, and has the expected identity. Restarting Omni alone leaves its old configured namespace target unchanged. Verify the two processes' actual `/proc/<pid>/ns/net` identities, then test both LAN and tailnet HTTPS with valid TLS and authenticated management reads. This ordering and the live namespace checks come from the [hub upgrade procedure](../../.agents/skills/omni-upgrade/SKILL.md).
 
 The checked-in privileges are specific, not blanket `privileged: true`:
 
@@ -130,7 +145,9 @@ The recorded worker failure was that `tailscale ping` worked while ordinary appl
 
 Both sidecars bind-mount `./tailscale-state` to `/var/lib/tailscale` and set `TS_STATE_DIR` to that path. The hub additionally sets `TS_AUTH_ONCE=true`, expressing authenticate-once behavior with saved identity rather than re-enrollment on every restart. The worker Compose does not set `TS_AUTH_ONCE`.
 
-Treat this directory as identity state, distinct from Omni's database and from enrollment credentials. Preserve it across ordinary container recreation. **Saved state is not a backup of tailnet registration:** do not expect it to restore a device deleted from the tailnet; plan explicit re-enrollment with an authorized key when registration is gone. Likewise, losing state can cause a new identity or hostname collision while an old registration remains. The troubleshooting guide records the `omni-1` collision case. Here the state is a bind mount, so inspect actual mounts rather than assuming `docker compose down -v` removes that host directory.
+Treat this directory as identity state, distinct from Omni's database and from enrollment credentials. Preserve it across ordinary container recreation. An enrollment auth key's expiry does not expire an already authorized device. Tagged devices normally have node-key expiry disabled, but verify that setting after enrollment rather than assuming it.
+
+**Saved state is not a backup of tailnet registration:** compare the saved node ID with tailnet inventory. `TS_AUTH_ONCE` cannot restore a deleted registration. If re-enrollment is outside the approved recovery scope, stop before replacing credentials or identity; never delete state to fix login. Likewise, losing state can cause a new identity or hostname collision while an old registration remains. The troubleshooting guide records the `omni-1` collision case. Here the state is a bind mount, so inspect actual mounts rather than assuming `docker compose down -v` removes that host directory.
 
 Use placeholder examples in [the hub environment template](../../omni/omni.env.example) and [provider environment template](../../proxmox-provider/.env.example), not local credential files, when sharing configuration or incident reports.
 
@@ -153,7 +170,7 @@ Auth0 callback, logout, and web-origin settings must match the Omni HTTPS origin
 
 Do not equate the hub sidecars, Talos SideroLink, and Kubernetes Tailscale ingress proxies. They operate at different stages. The [Cilium guide](../../docs/guides/CILIUM.md) records a Talos `siderolink` WireGuard MTU of `1280`; without the explicit Cilium override, pod networking ended up at `1280` and Tailscale Ingress throughput was observed around `22 KB/s`.
 
-The required install/upgrade value for this deployment is `--set MTU=1450` (1500-byte NIC minus 50-byte VXLAN overhead). **The exact auto-detection path that selected 1280 on these nodes is not mapped.** Do not turn that observation into a claim that Cilium always chooses the smallest interface MTU.
+The required install/upgrade value for this deployment is `--set MTU=1450` (1500-byte NIC minus 50-byte VXLAN overhead). **The exact auto-detection path that selected 1280 on these nodes is not mapped.** Do not turn that observation into a claim that Cilium always chooses the smallest interface MTU, or infer a proven Tailscale performance mechanism from the throughput observation.
 
 Keep the override in installation inputs: a ConfigMap-only patch is overwritten on reinstall. Verify the live result after upgrades, even when the CLI reports success:
 
@@ -164,13 +181,13 @@ cilium status --wait
 cilium connectivity test
 ```
 
-Existing pod veth MTUs do not change in place. The documented repair restarts Cilium components and the Tailscale proxy StatefulSets so new pod interfaces pick up the value. Platform reconciliation belongs beyond the substrate handoff; the local guide currently records imperative Cilium management, not an ArgoCD-managed Cilium Application.
+Existing pod veth MTUs do not change in place. The documented repair restarts Cilium components and the Tailscale proxy StatefulSets so new pod interfaces pick up the value. Platform reconciliation belongs beyond the substrate handoff; the local guide currently records imperative Cilium management, not an ArgoCD-managed Cilium Application. Moving Cilium under GitOps is tracked in [Omni-Scale #24](https://github.com/basher83/Omni-Scale/issues/24).
 
 ## Focused validation
 
 Validate each boundary separately rather than testing only dashboard availability:
 
-- **DNS and LAN:** resolve `omni.spaceships.work` from the Proxmox/VM boot context and confirm the LAN answer. Check cross-subnet routing and the four hub port publications with `docker compose ps`, distinguishing TCP `443`, `8090`, and `8100` from UDP `50180`. Compare the advertised machine API URL and WireGuard address with the destinations the VM can actually reach; a working UI is not a substitute for this check.
+- **DNS and LAN:** resolve `omni.spaceships.work` from the Proxmox/VM boot context and confirm the LAN answer. Check cross-subnet routing and the four hub port publications with `docker compose --env-file omni.env ps` from the hub Compose directory, distinguishing TCP `443`, `8090`, and `8100` from UDP `50180`. Compare the advertised machine API URL and WireGuard address with the destinations the VM can actually reach; a working UI is not a substitute for this check.
 - **Sidecar and application path:** inspect sidecar logs and `tailscale status`, then test HTTPS from the worker network namespace. If Tailscale probes work but application traffic fails, check TUN access, kernel mode, and `tailscale0`.
 - **TLS and human login:** confirm the shared HTTPS hostname works and Auth0 login succeeds without a certificate-name or double-scheme error.
 - **Provider authorization:** check the provider is connected and healthy, then test actual VM creation/registration. Network reachability alone does not validate either API credential.

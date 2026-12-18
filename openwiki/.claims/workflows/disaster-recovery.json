@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:eecb377e55d037cd81a5d56338980212bb203d6a83024cfc75a7ea6a3b7c767d",
+  "pageVersion": "sha256:edbb93e5be7a3c3c2c607f2def90109c5feb7c42567e92535a8b700e133c3b6b",
   "claims": [
     {
       "id": "claim_02b43a253d2541649d236907e4c761f4",
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         },
         {
           "resource": "repo://scripts/disaster-recovery.sh#L188-L205",
@@ -136,7 +136,7 @@
         },
         {
           "resource": "repo://docs/guides/CILIUM.md#L65-L78",
-          "version": "repo-lines-v1:sha256:8181fba11a8261810c35faba957e4c20f513ec2e810cb49bbb92338125c970dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNDIyOTNkN2RhMDdjMTk5YmZkOTUxYWQ5MjI1YzFiZjA0ODc5MThhMDQzN2QyOTk4MWQ3YmY2YmQ2NDU4YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NTFjYjZlNTI4ZjQyNjhjZmI1OTU5YzlkZTJjMTgzMTUxZTEzZDczZDFkZTc1NmJmNDJkMjFlMjJhOTQyYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNDliNDY0YjE4NzI4NTI1M2JkMWZmYWZkY2VkM2E2OGViZTI2Y2FhNDI2MTBkNTVlYzI3OGZlOTVkZDFhYzIifQ"
+          "version": "repo-lines-v1:sha256:1dd04d63ff389171710d07b4b47f2ead51bd6b8f4dd204cbea9aed6af92acf79:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNDIyOTNkN2RhMDdjMTk5YmZkOTUxYWQ5MjI1YzFiZjA0ODc5MThhMDQzN2QyOTk4MWQ3YmY2YmQ2NDU4YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4NTFjYjZlNTI4ZjQyNjhjZmI1OTU5YzlkZTJjMTgzMTUxZTEzZDczZDFkZTc1NmJmNDJkMjFlMjJhOTQyYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyNDliNDY0YjE4NzI4NTI1M2JkMWZmYWZkY2VkM2E2OGViZTI2Y2FhNDI2MTBkNTVlYzI3OGZlOTVkZDFhYzIifQ"
         },
         {
           "resource": "repo://scripts/disaster-recovery.sh#L208-L280",
@@ -256,7 +256,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:137a4134f04106b303716500a472a6ee27b58758c95be0e7bf995e6261deaca9"
+          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
         },
         {
           "resource": "repo://.pre-commit-config.yaml#L30-L59",
@@ -278,7 +278,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:137a4134f04106b303716500a472a6ee27b58758c95be0e7bf995e6261deaca9"
+          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
         },
         {
           "resource": "repo://clusters/talos-prod-01.yaml#L17-L25",
@@ -301,10 +301,38 @@
           "version": "repo-lines-v1:sha256:b161923b97e7ab57d856ecc7972d756346bcc5eef105b3e414b0c96ef090b0a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNjM1Y2ZjMjRhYjg0ZWY4OTYxZGExZWJiOTkxMTI0YzlmODFiMGI4ZTYyMTEzZTM1OThlODQ3ODQxNDkzNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljMzM4YWU1ZjAwNzVhODZjY2ViZmE5ZmI2ZTQ5ZjhkZDM4ZTQ3OGU1NTQ4YTY1NzAwMDc5MTk1N2M1NThhZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_2d182e1fcec5426992c68df3003b8f93",
+      "statement": "Hub management-state recovery is a separate procedure from destructive cluster rebuild: the omni-upgrade procedure requires protecting the actual storage backend with a consistent backup, required encryption material, deployed configuration, and persistent Tailscale identity; a local copy alone is not a tested disaster-recovery procedure.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L68-L93",
+          "version": "repo-lines-v1:sha256:87036d7babdb0956157d01b6d1747e3456b31b6d76c65dd625474d3f66369d4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNWNlYzMxOGZjNDRmZDk4MmIxZDNiYjBhZGNlMDIwMmM5OGQxMDRlNmQxNzFiZTY3NGI4Mzc4Zjg1MTEwZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NjE1ZjlkZDZkZTZlMDkyYTQyYjgzNTMwMmE0NTRjOGQ3ODU2ZDdiZTA1ODgyYmU5MThhZDBmNTY4YzZkOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExYmUwMzdhNGJlMGU4MTVlMzI0NWMyMjUxNjYxZTQ0YmE3MGYxZjZiMGM2MmQ2Y2QyN2E5ZDg3NzcwOTdiOTYifQ"
+        },
+        {
+          "resource": "repo://scripts/disaster-recovery.sh#L328-L333",
+          "version": "repo-lines-v1:sha256:0efe2f233cfe7e4c46e6869e8b16ac607e9b63a31dc3b2815c0140726c4310bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmYzkwZmY4YTQ0MTRjNTQ0MWQwZjY3N2M1Y2JmZGEzOGI0NzRlNTFiZmQ1NTlhNTU1OWRlMGY4NzcwNTUyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E1MTI5ODdiZWRlMDcwYTkyYzhmZmI2YjE1YzYxMDFhOGVjNTRlODdkZDJkOGQwNDVhOTRhYzE1MWFmYTFiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGUwMzY0YTEyZGJhMjQ4NjVmMzdhNGE0YzdjY2Y3YWUyY2UxNjQ0YjdhMDQ0NWE2N2I3NTNlNjg0NDYwYmQ4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJmODFjMDBjNGU5NWNmYmJmY2E2ZTg1YWE4NWI1MDIxOTVjYTg3ZDk0NDE1OTdjMTg4MWI3Nzc5MDc1YmU2ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_75722acef9f7438599079c861e9f67f3",
+      "statement": "Restoring older Omni state can lose EULA acceptance required to start Omni >= 1.13; the upgrade skill records that deployed compose.yaml lacks the acceptance flags, so recovery requires an explicitly reconciled command passing --eula-accept-name and --eula-accept-email plus non-empty EULA_ACCEPT_NAME and EULA_ACCEPT_EMAIL in omni.env, not environment changes alone.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L27-L40",
+          "version": "repo-lines-v1:sha256:8b70fee622e2aafa6f69a926983a11b1a56ff711ec710081da9e2ffc9bbb79f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDFlNTllZTY1MWVjYzc2YzM5OGQyZmRjMDM1ZDdhNzI0OTI2Y2UzZGMyNWQ4ODAzYjFlNWE3ZjZlNmQwNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyNTgwOWYyMTk1NGY5Y2FjZGNkN2QwMjJhNTJjOGMxMGExNTMxODYzMjE3NDZmZDI1NTI1NDM3ZmM5YmQ3OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNTI4ZDkzY2E1MTg0MzQ0ZmQwYWRjNTBlZGU0OTE0MDJhNzViOWNkODUwZmM4ZGE2MGZlNWJlNTFmZjUxZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNDg0OGViMmM2MTJkZjc1ODdlZmJmNmMzMmNhMzg5OTQ1NWU4ZDcyNzk4Mjg0NzJmZDNkZjFkMDI2YmI2NTEifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L96-L98",
+          "version": "repo-lines-v1:sha256:25aefb68b1087080806a6c69dc4a2414b0b400df9cda0e6c9d9bfd3adf3506b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ0Mjg3OTkwZWUwYWRhYjE5Njc4MmFhMmYyZjc2YzEyNjkwOWNhODk4YTg5NGJhMWUxNGMxOWM1OWRjZjU0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNkYWZjNWYyYzhlY2U0MDYxODMyMzk0OTMwZGJkZWJlMTdhNDFmMjI4NTVlM2MzN2MzMGRlODY4MTZmMzUxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTgxMzUyMGFlZmNiZGMzOWRlNTYwYTFjMWY4ZDUxMGU1NzBiMjlmYmY0MzJjYWY4MTE1OTJkZThhMDdhNDFlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE4NzcwNDU3YWNhNGJhZGM1NDIwMmU3NmQzOGE4NmFhYWM3MjRlOGZjZjljNDdkNGZiMWQyMzFkZjlkOWNhMCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-22T17:03:02.055Z"
+    "at": "2026-12-14T00:44:34.673Z"
   }
 }

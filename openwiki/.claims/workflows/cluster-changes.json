@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1124a90cc192baf45a2bfedf8f278772e54e0ff55a1f9d53b5f7f1a9abc96a41",
+  "pageVersion": "sha256:be7478ecbb3c7d52dfa7a5e1ddc1f59129b1907445d5c3679878570d1c66a9e5",
   "claims": [
     {
       "id": "claim_c71be7a73ca546f68ffbe1132734fafb",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/README.md",
-          "version": "repo-file-v1:sha256:563425bb1476b74b7f93c8c2613fd229c0aa5d92533b4b5903b028d04270070e"
+          "version": "repo-file-v1:sha256:6699c14b52bb8f9818a5a7ee096c5cbbb833897f8da23c312670bfc2e8dacd5f"
         },
         {
           "resource": "repo://machine-classes/README.md",
@@ -50,11 +50,11 @@
     },
     {
       "id": "claim_3e55a27caead4c1bb28afb1951cb2d13",
-      "statement": "Production pins Kubernetes v1.36.2 and Talos v1.13.6, three control planes and three named one-machine worker sets; it disables default CNI and kube-proxy.",
+      "statement": "The production template requests Kubernetes v1.36.2 and Talos v1.14.7, three control planes and three named one-machine worker sets; it disables default CNI and kube-proxy. These are committed desired-state versions, not evidence of a completed live rollout.",
       "evidence": [
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         }
       ]
     },
@@ -118,7 +118,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         },
         {
           "resource": "repo://machine-classes/README.md",
@@ -132,7 +132,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         },
         {
           "resource": "repo://docs/OPERATIONS.md",
@@ -150,7 +150,7 @@
       "evidence": [
         {
           "resource": "repo://docs/TROUBLESHOOTING.md",
-          "version": "repo-file-v1:sha256:e15e7b45182135dc6dcd550f028f4735c2066e1963decddaff5fc3dbe8eaca0b"
+          "version": "repo-file-v1:sha256:e297f602f5d319e22afc77f66b0394131428528a73f90f53921e9c0872358a18"
         },
         {
           "resource": "repo://docs/references/providerdata-fields.md",
@@ -178,7 +178,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         }
       ]
     },
@@ -188,11 +188,11 @@
       "evidence": [
         {
           "resource": "repo://clusters/README.md",
-          "version": "repo-file-v1:sha256:563425bb1476b74b7f93c8c2613fd229c0aa5d92533b4b5903b028d04270070e"
+          "version": "repo-file-v1:sha256:6699c14b52bb8f9818a5a7ee096c5cbbb833897f8da23c312670bfc2e8dacd5f"
         },
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         }
       ]
     },
@@ -206,7 +206,7 @@
         },
         {
           "resource": "repo://clusters/talos-prod-01.yaml",
-          "version": "repo-file-v1:sha256:48896647eb39bddcdf04cc7504e25815b8edc000a07078942f29a1c46ebc8fa1"
+          "version": "repo-file-v1:sha256:5a68449597869a0686c3c51e4c05722a81d18534569fe0bc7aad442088f8b75b"
         },
         {
           "resource": "repo://clusters/test/test-cluster.yaml",
@@ -220,7 +220,7 @@
       "evidence": [
         {
           "resource": "repo://clusters/README.md",
-          "version": "repo-file-v1:sha256:563425bb1476b74b7f93c8c2613fd229c0aa5d92533b4b5903b028d04270070e"
+          "version": "repo-file-v1:sha256:6699c14b52bb8f9818a5a7ee096c5cbbb833897f8da23c312670bfc2e8dacd5f"
         },
         {
           "resource": "repo://docs/OPERATIONS.md",
@@ -361,10 +361,46 @@
           "version": "repo-lines-v1:sha256:37d36329175b3b67d25d7570ffe05941c21b7619608f379ed24ac534d5f0a3a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwZmUxNzc5MzNlZjAyOTZiNDQ4YzQ0ZTRjMTdkZmU0YjI2NDlmNGY2OGVmMGZkYTE4YWZjN2U3ODFjYzUyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJlZGQ4NTMxMzZlOWI5NmJiZjg5MjAyNWMzNzc3MmEwNDFlYTY0YWU0ZjczZWJiMTZhMTAzNTU5MjEzZTNkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdiY2ZiOTNiZGZmNzA3YjE5M2E4NjgwMTJhZjQxODczNGQzYzljYzg0NGQ1ZWMxNjFjNmU0Y2ZjNTRlNWQwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmNWFkYzJlMmUwZDM0ZWQ0ZTY1ZjQ5Njc0ZTA3NDI1NDA4NTE1M2ZjMmVkYjE0YWY2NGYzYjA0ZTNiMWY3NiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_8c024b0011194b1f8706772a22a9cd36",
+      "statement": "Machine-class providerdata contains YAML embedded as a string, so outer YAML syntax checking does not validate its inner field structure or types; the validate:omni task validates only the two cluster templates, not machine-class provider data.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L17-L18",
+          "version": "repo-lines-v1:sha256:3fc7a6e2847f592194c21d584b018b536f9c80d19f311df9054d26b677a73f30:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZjMmU4YWI0NzBiMzU1MmIwOGZiNDU4MTI0NzljYzRiOGFjN2FiZDUwMjYyMmU0NmFlZTAxOTFlODhkOGZiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmMWFjODE1M2FhNmMzMjAxNzcyOTg4ZjQ5MzFlYzQ4MmEwZTVlOWFjZDJjZGVhMGQ5NzJmYjZjMjgyN2I4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI5MWQxOTEwNjdhZDc2ZWFjNmUwNjBjMjgxYTlmODM0YWRhMzk3MjgwZDBkMDg2MDg3YjdmZjFjMWY3ZDIxOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVhMGMwYjc4NDU5ZWZjYTA0NjgzNzdhNTI0MGI0MzdiYzk4Y2YzNGJjYWExMDZjODVkZmZlNTUzZmM5OTFjYyJ9"
+        },
+        {
+          "resource": "repo://docs/references/providerdata-fields.md",
+          "version": "repo-file-v1:sha256:c994872696fd4360e30defae9ae3debf3e505ff73c5fff68a04622b53d0cd077"
+        },
+        {
+          "resource": "repo://machine-classes/matrix-control-plane.yaml#L9-L29",
+          "version": "repo-lines-v1:sha256:b60a8437f4e9561d81dc8de1fac25cf406d57e17d8c768eb6bbea80bb15af7cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ODY5Y2M1ZjFjNjcyYTAwMzg5OTRiNGMxMjZjMDJjNjZjZDgxNzE0MmRkMzU5YTdiNDEyNmJlOTdkNTQzNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MTUzY2EyNGViYWJhYThhNmZhYjU2Njc4NzZmNjFkODdlYzg4Y2ZkZGViN2RhZTAxY2RkNzBmNmM1ZTM5NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L102-L108",
+          "version": "repo-lines-v1:sha256:8bd5fc23882a46877dd1a798106899a532fc4716e65c9b89d213c3807e36aeb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGJmZjdiMWE3ZjYxZGY4YWEyMTFiNGNlMGQ4ZjZkODUwOWNhOTE1ZjhiZTA1YjBiZDNiNGZhYzdmMDY3ZmU1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE2YzdkNWI4ZjE3N2MyYTMyY2ZjZjFmMDUwMjYxNzBmZmFjYWQ4MDZmZWJkNzhlZjdmMjEyNzM4OWIzMjhjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2da08e9e74046258cc678876b3d565f",
+      "statement": "Renovate uses custom regex managers to discover nested talos.version and kubernetes.version fields in cluster YAML and source updates from GitHub releases; live Hub compatibility remains a separate operational gate.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-update-rollout/SKILL.md#L15-L28",
+          "version": "repo-lines-v1:sha256:922505b9bf6b5a4ce94a6be0be84dd7ef3e26b531fef59e649a902c90b904e05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNmI4ZjBmMDdlMDgxYWM1ZTAyMTM1MWMxYzNlZmQ5ZjRjZTBjYTg4NzU2ODEyZmJjN2Q1NzZhMTEwMDdlYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMzYyMGI5NTEzYTRjMzcxZGVmNjZjOTU5ODliY2U2MDUzODU1OGJkY2E2ODAzYmI5ZGNhNDc3NWIxMDZiOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZTE3MTk4MjMzNmNhODA4NGJkNzA2MjFlODhmNzAwMzk0OWMzNDI2MTAzYzkzOWFjYTljMDIwNjMzN2MzODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNDFlYmM3ZTkxZWRjOTFlZTZmZDdjZjMzYTM0YWJiNjk5MTg4Y2I2MzdlNzIxMzZmODhjNGIwNGQyMmZjNTYifQ"
+        },
+        {
+          "resource": "repo://renovate.json#L8-L32",
+          "version": "repo-lines-v1:sha256:269035fc81820366f29ae9b13dd9b68b4b81e3f5282f67c6874cae71da21aae7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMzhkOTE3ZmNhNWJmZGU4ZGVjMmI1NGU0ZWIzYTViZTQ2MmFiZDBiYmIzZjA4OTk2NTM0NGNhNzIwMmM4NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMjE0MzYzYjljNjIzZmQ2NWQ2MmI3YTA1MDZjMjdlYTU4MWUzOGQ2N2ExMmY4ZTNmYmI3NGJmMzI4NzA4MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzJkYjAwOGQ1NmM3ZjYwMTM5YjcxNmMwMzY4OWNlNGNiMzM1YzY3ODAxYTVlZGY1MTFkZjE0YjYxODM4YjgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T17:46:58.318Z"
+    "at": "2026-12-14T00:44:34.673Z"
   }
 }

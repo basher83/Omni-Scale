@@ -5,7 +5,7 @@ description: How the self-hosted Omni Hub, Proxmox provider, and Talos cluster d
 tags: [architecture, omni, talos, proxmox, persistence, ownership]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -37,7 +37,9 @@ sources:
     resource: repo://proxmox-provider/config.yaml.example
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+  - id: openwiki-source-cc2828785988d51226a4241e
+    resource: repo://renovate.json
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Substrate architecture and ownership
@@ -98,7 +100,7 @@ The provider shares `worker-tailscale`'s network namespace and waits for sidecar
 
 ### Talos cluster
 
-The checked-in `talos-prod-01` template requests three control planes and one worker each on Foxtrot, Golf, and Hotel. Workers are pinned through their machine classes; the control-plane class has no node pin and placement is provider-distributed. The template currently requests Talos `v1.13.6` and Kubernetes `v1.36.2`; these are desired versions, not a live inventory.
+The checked-in `talos-prod-01` template requests three control planes and one worker each on Foxtrot, Golf, and Hotel. Workers are pinned through their machine classes; the control-plane class has no node pin and placement is provider-distributed. The template currently requests Talos `v1.14.7` and Kubernetes `v1.36.2`; these are desired versions, not a live inventory.
 
 The template disables the default CNI and kube-proxy for subsequent Cilium installation. It includes `iscsi-tools`, `nfsd`, and `util-linux-tools`, and gives workers a shared bind mount from `/var/local/longhorn` into kubelet's `/var/lib/longhorn`. This repository owns those **node prerequisites**; it does not own Longhorn's Helm values, StorageClasses, or backup policy.
 
@@ -108,24 +110,24 @@ Sources: [Hub Compose](../../omni/compose.yml), [provider Compose](../../proxmox
 
 | Layer | Repository authority | Deployment or observation boundary |
 |---|---|---|
-| Hub services | `omni/compose.yml` and `omni/omni.env.example` describe intended services and configuration inputs. | The documented VM is `omni-host`, not the underlying Proxmox host Holly. `/home/ansible/docker/omni/compose.yaml` is **not in a git clone**; reviewed changes must be transferred and applied there. |
+| Hub services | `omni/compose.yml` and `omni/omni.env.example` describe intended services and configuration inputs. | The documented VM is `omni-host`, not the underlying Proxmox host Holly. `/home/ansible/docker/omni/compose.yaml` is **not in a git clone**. Reconcile and transfer only intended deltas; the documented image-upgrade mechanism changes `OMNI_IMG_TAG` in deployed `omni.env`, one minor per hop, without replacing deployed Compose. |
 | Provider | `proxmox-provider/compose.yml`, credential examples, and machine-class provider data describe intended provisioning configuration. | Inspect the running provider image ID/digest and build provenance before choosing a replacement. |
 | Cluster | Machine classes plus `clusters/talos-prod-01.yaml` describe desired VM policy and cluster topology. | `omnictl apply` installs classes; `omnictl cluster template sync` submits cluster intent. Read live machine and cluster status afterward. |
 | Platform | This repo documents substrate prerequisites and the handoff. | `mothership-gitops` owns bootstrap, ArgoCD app waves, Longhorn configuration/backups, External Secrets, Tailscale Operator manifests, ingress, monitoring, and workloads. |
 
-The checked-in Compose references constrain three images by digest:
+Omni's image is indirect: Hub Compose uses `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`, while the Renovate-managed [environment example](../../omni/omni.env.example) supplies the intended tag and digest. Compose must be invoked with `--env-file omni.env`; it does not automatically load that non-default filename. Updating the example alone does not update the deployed environment or recreate a container.
 
-| Service | Tag label | Digest constraint (`sha256`) |
+| Service | Checked-in image intent | Resolution boundary |
 |---|---|---|
-| Omni Hub | `ghcr.io/siderolabs/omni:v1.9.3` | `d6450b57b5bbcf8d4d3192cf51dc2b08d6d4c31abe23539e3446f2596608b1cf` |
-| Hub sidecar | `tailscale/tailscale:stable` | `72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` |
-| Provider sidecar | `tailscale/tailscale:latest` | `72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` |
+| Omni Hub | `${OMNI_IMG_TAG}`; example value `v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad` | The supplied environment determines the image; the example is not live inventory. |
+| Hub sidecar | `tailscale/tailscale:stable` | Intentionally floating; `renovate.json` disables digest pinning for this sidecar. |
+| Provider sidecar | `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` | Digest-constrained despite the `latest` channel label. |
 
-These are `tag@sha256:…` references: `stable` and `latest` remain channel labels, but the checked-in references are **not floating**. Both sidecars currently select the same digest despite their different labels. This improves image reproducibility; it does not establish the deployed image or imply changes to network namespaces, health dependencies, published ports, or state mounts.
+The Hub lifecycle skill and Compose agree that the Hub sidecar floats on `stable`; **the two sidecars are not both pinned**. Record resolved image IDs/digests during an actual change. These repository references do not establish deployed images or imply changes to network namespaces, health dependencies, published ports, or state mounts.
 
 The provider process itself still uses `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` **without a digest constraint**. This is an explicit **desired-state reconciliation gap**: current provider guidance says the hostname workaround was superseded upstream by NoCloud metadata delivery. [AGENTS.md](../../AGENTS.md) records a deployment observation of upstream `:latest` under Compose project `omni-provider`, rather than the checked-in `:local-fix`; that is a recorded observation, not a current runtime check. Neither unqualified `latest` nor `local-fix` proves image contents or compatibility. Compare the actual running digest with source/build metadata and review provider/Omni compatibility before replacing it. Do not overwrite the deployed stack blindly from the repository.
 
-Some descriptions lag executable configuration: the Hub lifecycle skill still calls the Hub sidecar's `stable` reference floating, and AGENTS' overview calls Tailscale authentication even though the Auth0 configuration and lifecycle guidance distinguish user authentication from network access. Older README/runbook advice that a patched provider build is mandatory is historical, not a safe redeployment instruction. Use Compose for checked-in service intent, credential/configuration inputs for their respective identities, and fresh read-only inspection for runtime facts.
+Some descriptions still lag configuration: AGENTS' overview calls Tailscale authentication even though the Auth0 configuration and lifecycle guidance distinguish user authentication from network access. Older README advice that a patched provider build is mandatory is historical, not a safe redeployment instruction. Use Compose for checked-in service intent, credential/configuration inputs for their respective identities, and fresh read-only inspection for runtime facts.
 
 The documented historical hostname workaround is useful context, not evidence of current image contents or a successful rollout. Current guidance is in the [Hub lifecycle skill](../../.agents/skills/omni-upgrade/SKILL.md) and [provider image guidance](../../.agents/skills/omni-talos/references/provider-setup.md).
 
@@ -138,6 +140,8 @@ The documented historical hostname workaround is useful context, not evidence of
 | Hub and provider sidecars | Each Compose stack binds its own `./tailscale-state` to `/var/lib/tailscale`. The Hub also sets `TS_AUTH_ONCE=true`. | Container replacement must retain device identity. Do not delete state to fix login or use destructive volume/state cleanup as routine recovery. Persisted state still does not prove a device remains registered. |
 | Talos control-plane disks | `matrix-control-plane`: 4 cores, 8192 MiB RAM, 40 GB disk, `local-lvm`. | Current provisioning selects local NVMe-oriented storage for etcd latency, **not Ceph**. |
 | Talos worker disks | Worker classes: 8 cores, 16384 MiB RAM, 100 GB disk, `vm_ssd` Ceph RBD, pinned per host. | VM disks and worker-local filesystem prerequisites are separate from GitOps-owned Longhorn replication and backup policy. |
+
+**EULA acceptance is also persisted Omni state.** Omni `>= 1.13` will not start without acceptance. The lifecycle skill records acceptance in the existing instance, but a fresh database or a restore from older state may lack it. Checked-in Compose passes `--eula-accept-name` and `--eula-accept-email` from `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL`; both must be non-empty to supply acceptance. This is a restore/startup prerequisite, not an image property. The skill records that deployed Compose lacks these flags, so setting environment variables alone there does not supply acceptance: reconcile the command as well when planning fresh/older-state recovery, rather than assuming an image-only upgrade adds it.
 
 The deployment prerequisite claiming Ceph control-plane storage, and the template comment saying all six nodes use Ceph, are stale relative to the executable class selectors. Use `local-lvm` for the current control-plane intent and `vm_ssd` for worker intent; verify actual disks in Proxmox before describing deployed placement.
 

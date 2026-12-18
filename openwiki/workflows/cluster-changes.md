@@ -5,12 +5,14 @@ description: How Omni cluster templates reference Proxmox machine classes, and h
 tags: [omni, provisioning, proxmox, talos, cluster-changes]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T17:46:58.318Z
+    at: 2026-12-14T00:44:34.673Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-9de29a925e4d5e9aef366b1b
     resource: repo://.agents/skills/omni-update-rollout/SKILL.md
+  - id: openwiki-source-4d1645cb6317345817452838
+    resource: repo://.pre-commit-config.yaml
   - id: openwiki-source-6fc75f636d0ac5ae33f22043
     resource: repo://clusters/patches/examples/gpu-worker.yaml
   - id: openwiki-source-d3cba2290d494077f7f1ce41
@@ -41,7 +43,9 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T17:46:58.318Z" }
+  - id: openwiki-source-cc2828785988d51226a4241e
+    resource: repo://renovate.json
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 ---
 
 # Machine classes, templates and safe cluster changes
@@ -87,13 +91,13 @@ Use actual manifests rather than README examples as desired state:
 | Property | Production: `clusters/talos-prod-01.yaml` | Minimal fixture: `clusters/test/test-cluster.yaml` |
 |---|---|---|
 | Cluster | `talos-prod-01`, label `environment: production` | `test-cluster` |
-| Kubernetes / Talos | `v1.36.2` / `v1.13.6` | `v1.35.0` / `v1.12.0` |
+| Kubernetes / Talos | `v1.36.2` / `v1.14.7` | `v1.35.0` / `v1.12.0` |
 | Control planes | Three from `matrix-control-plane` | One from `matrix-control-plane` |
 | Workers | Three named sets, one machine each | Default worker set from `matrix-worker-hotel`, size `0` |
 | Network patches | Default CNI set to `none`, kube-proxy disabled | No cluster patches |
 | Extensions and worker mounts | Explicitly configured | None declared |
 
-These are checked-in pins, **not a statement about the running cluster or Hub support**. The test directory contains an infrastructure fixture, not unit tests. Syncing it is a real provisioning action: it can create a control-plane VM even though its worker count is zero. It is not a miniature production-equivalence test because it omits the production CNI, extensions, topology and storage patches.
+Production now requests Talos `v1.14.7`; Kubernetes remains `v1.36.2`. These are checked-in pins, **not a statement about the running cluster or Hub support**. Updated README examples and commit messages are not live rollout evidence. The test directory contains an infrastructure fixture, not unit tests. Syncing it is a real provisioning action: it can create a control-plane VM even though its worker count is zero. It is not a miniature production-equivalence test because it omits the production CNI, extensions, topology and storage patches.
 
 Production defines these VM and placement contracts:
 
@@ -127,7 +131,9 @@ providerdata: |
   node: golf
 ```
 
-This is an abbreviated example, not a full replacement class. Use storage `name` comparisons; the repository warns against `type == "rbd"` because `type` conflicts with CEL handling. Verify actual pool names with `pvesh get /storage` on Proxmox when provisioning fails. Consult the [provider-data reference](../../docs/references/providerdata-fields.md) for additional disks, NICs, VLANs, PCI mappings and advanced compute options. Those fields extend provisioning; listing them in reference examples does not activate them in current classes.
+This is an abbreviated example, not a full replacement class. Validate both YAML layers: the outer MachineClass resource and the YAML contained in its `providerdata` string, including field types from the provider-data reference. A generic YAML syntax check can accept the outer document while leaving the string's contents unchecked; `mise run validate:omni` validates cluster templates, not machine-class provider data. Neither check proves that Proxmox has the requested bridge, storage or node.
+
+Use storage `name` comparisons; the repository warns against `type == "rbd"` because `type` conflicts with CEL handling. Verify actual pool names with `pvesh get /storage` on Proxmox when provisioning fails. Consult the [provider-data reference](../../docs/references/providerdata-fields.md) for additional disks, NICs, VLANs, PCI mappings and advanced compute options. Those fields extend provisioning; listing them in reference examples does not activate them in current classes.
 
 ### Extensions, labels and Longhorn
 
@@ -164,13 +170,31 @@ Run commands from the repository root. Obtain an Omni configuration and verify t
 | Mutating reconciliation | `omnictl cluster template sync -v -f clusters/talos-prod-01.yaml` | Creates or changes cluster resources from the template; also the documented path for count changes. |
 | Destructive deletion | `omnictl cluster template delete -f clusters/talos-prod-01.yaml` | Deletes cluster resources. Not validation, a reset step, or an ordinary upgrade command. |
 
-Apply referenced classes before provisioning a cluster. Review both class changes and template diffs; a template reference alone does not show all embedded provider parameters. Do not treat a class edit as proof that existing VMs were resized or moved—verify the observed result in Omni and Proxmox. Watch `omnictl get machines -w`, inspect `omnictl get infraproviders`, and use provider logs when machines fail to appear.
+Apply referenced classes before provisioning a cluster. Commit and push template desired state to main before syncing, including topology, patch and extension changes. Review both class changes and template diffs; a template reference alone does not show all embedded provider parameters. Do not treat a class edit as proof that existing VMs were resized or moved—verify the observed result in Omni and Proxmox. Watch `omnictl get machines -w`, inspect `omnictl get infraproviders`, and use provider logs when machines fail to appear.
 
 For broader quality checks, see [Validation](../testing/validation.md). Offline success is one gate, not permission to mutate production.
 
 ## Version rollout: Hub gate, Talos, health, Kubernetes
 
-The [recorded rollout procedure](../../.agents/skills/omni-update-rollout/SKILL.md) explicitly makes the live backend authoritative: **Omni Hub gates Talos; Talos gates Kubernetes**. A version edit or Renovate PR title is not sufficient evidence of compatibility.
+The [recorded rollout procedure](../../.agents/skills/omni-update-rollout/SKILL.md) owns the executable workflow; the outline here explains its ordering and safety gates. It explicitly makes the live backend authoritative: **Omni Hub gates Talos; Talos gates Kubernetes**. A version edit or Renovate PR title is not sufficient evidence of compatibility. [Renovate](../../renovate.json) discovers nested `talos.version` and `kubernetes.version` fields in cluster YAML through custom regex managers using GitHub releases; that discovery is not a live Hub compatibility check.
+
+```mermaid
+flowchart TD
+  Gate["Query live Hub version support"] --> Supported{"Targets supported?"}
+  Supported -->|No| Hub["Upgrade Hub using the owning skill"]
+  Hub --> Gate
+  Supported -->|Yes| Preflight["Check release notes, extensions, backups and health"]
+  Preflight --> TalosCommit["Validate Talos-only edit and push commit to main"]
+  TalosCommit --> TalosSync["Sync Talos and verify every machine version"]
+  TalosSync --> Health{"Node, Cilium and Longhorn gates pass?"}
+  Health -->|No| Stop["Stop and investigate"]
+  Health -->|Yes| KubeCommit["Validate Kubernetes-only edit and push separate commit"]
+  KubeCommit --> KubeSync["Separate sync and verify every node version"]
+  KubeSync --> FinalHealth{"Health gates pass again?"}
+  FinalHealth -->|No| Stop
+  FinalHealth -->|Yes| Close["Record applied state and update affected pins"]
+```
+*Version rollout separates Talos and Kubernetes reconciliation with live compatibility and health gates.*
 
 1. **Triage dependencies.** Keep the `omnictl` pin matched to the Hub. Record the deployed **provider application** digest, upstream revision and proposed provider/Omni API requirements using the read-only inspection in [Provider setup](../../.agents/skills/omni-talos/references/provider-setup.md). Do not substitute the Tailscale sidecar digest for provider provenance. The checked-in `local-fix` application reference is historical desired state requiring reconciliation with the verified deployed image before redeployment, not an evergreen workaround or proof of compatibility. Do not blindly redeploy it over the running stack.
 2. **Query the live compatibility gate:**
