@@ -272,7 +272,7 @@ add_10g_nic() {
 
   echo "  -> Adding 10G storage NIC (net1) on bridge $bridge..."
 
-  if qm config "$vmid" | grep -q "^net1:"; then
+  if grep -q "^net1:" < <(qm config "$vmid"); then
     echo "     net1 already exists, skipping"
     return 0
   fi

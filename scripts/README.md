@@ -97,7 +97,9 @@ Timeouts remain configured near the top of the script.
 After script completes:
 
 1. All nodes should be Ready
+
 2. All ArgoCD apps should be Synced/Healthy (except argocd-ha)
+
 3. ArgoCD HA requires manual sync if desired:
 
    ```bash
