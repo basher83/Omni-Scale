@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:49c48b7373cfd82e49a2fd1ce567d2d2bdd7ab00c58a93b9fa55b90819b9b643",
+  "pageVersion": "sha256:1a4255f51cfd7ed6820358f1aac125fc56839dbdcbadb30196300b749a95614a",
   "claims": [
     {
       "id": "claim_6978679fbed74cdfbe82280e34528baf",
@@ -302,7 +302,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/proxmox-vm-optimize.sh#L172-L298",
-          "version": "repo-lines-v1:sha256:14d957199dce920736de65161030e2db5a6e39143e81b86e17cfc7bd44ae6fe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYjEwNmM1YzE3NDVmNTdiMWJlMGJjZTE3NDEyY2YxZWQzMTg0Nzk0YzYyOGM3M2MxNmRkYTc3ZGQyYmRhMGI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1YWIzNTRhOTFjNzU1MzhlYzgxZjQ1NjE1NThkOWMyYmE0OTNmNmNlNTE5NThhNmQyZDUwZDBmZDRlYzMxMGMwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZjNiZDIxNTM0NGRlMjA5MDMyZTRjN2ZhMjQ3MmYwZGZiOTg2OWJkMWQ5YWU2NjE3YmFmOWYyYjVkMjA4ZWVmIn0"
+          "version": "repo-lines-v1:sha256:e33eb9841f523da5787db22e1befcfb2da4e1dfb66164fab55a6bc0e0aaa2e15:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYjEwNmM1YzE3NDVmNTdiMWJlMGJjZTE3NDEyY2YxZWQzMTg0Nzk0YzYyOGM3M2MxNmRkYTc3ZGQyYmRhMGI0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1YWIzNTRhOTFjNzU1MzhlYzgxZjQ1NjE1NThkOWMyYmE0OTNmNmNlNTE5NThhNmQyZDUwZDBmZDRlYzMxMGMwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZjNiZDIxNTM0NGRlMjA5MDMyZTRjN2ZhMjQ3MmYwZGZiOTg2OWJkMWQ5YWU2NjE3YmFmOWYyYjVkMjA4ZWVmIn0"
         },
         {
           "resource": "repo://scripts/proxmox-vm-optimize.sh#L330-L365",
@@ -485,10 +485,24 @@
           "version": "repo-lines-v1:sha256:925a5f7d9ee6b6ba68d0024d1e06eb78dc2c2fa8a179ae6ba865910912e77060:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYjkxNWE0OWMzZWZmMGE1M2JjZjI5MWMyY2RiMTA3ZDM3ZTUxZjQzYTEyMjFjMTk4NzRmODQxZTZkMmM0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNDFlMDNiMDkzNDA5MzFiNTg5N2Y5ODViZWIwOGY4ODI2MWRjNzQxYTM1OGNkOGZkNDZiODVlZjkxZWJmMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMzkyODI0ZDc1YzBkYTdhYWZmOWY4MzVlYzVlYjUyOThiMTM0ODM0ZmQxOGViZmUzMmM3M2IxOTY0MzRjMDYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_abd26238cb6b4ef4b4030687e2264e65",
+      "statement": "The optimizer's add_10g_nic guard uses grep -q \"^net1:\" with qm config supplied through process substitution; a match returns before qm set, leaving the existing NIC's bridge and other settings unchanged. This avoids the early-exit SIGPIPE/pipefail false-negative risk of a qm config-to-grep pipeline, but does not make the producer's configuration-read exit status the guard's result, so a creation preview is not proof that configuration was read successfully or net1 is absent.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/proxmox-vm-optimize.sh#L1-L2",
+          "version": "repo-lines-v1:sha256:7269fdd881f2a8fff804aed9d18e4487c2978912720204045ead0a0c5472b25f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmYzYzMzY2N2QwMzAwNzMxYmRkODQ0NzJkYzQyNGUxZjljNjQxNzVlYTJiYWRiNjY2NDcyZDkxYWViNGVmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQzYzZmOTNmNGIwMDdiODY5ZDg2N2EyOGRiZTk3Y2RjNTlkOGFiNWE2ZDU3MTMxOTRmM2Y2YmU5ZTQ1NWJhMCJ9"
+        },
+        {
+          "resource": "repo://scripts/proxmox-vm-optimize.sh#L263-L284",
+          "version": "repo-lines-v1:sha256:65c3ad6bef2d8953cad4e746418c6a8c3e2eee1f6b84aaa3152cc296822db201:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMTRjMzM1MTZkNWZhYTEwYWYzMjQzODkyY2QzZDhhNDgxMDBlODBjNmQwYWE4YTdmNWVlZWQxMmNhM2M0MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YzE3NTMyZTUyMGFkZGUwYTFkNzZmZjJhMTlmNjc1YjI4NDBhMTQwZGVlZmZiNzRjN2JiYThiNjRkMTJmMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMTU3ZWZjNjg2NmQ0YTNmMzJkNjdkMDJhZjg3ZTAyYTU3MTExYzg4N2IzNDU2ZjQyYTVkYTczNGVlNmMzZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZTI1YzBjNTUxYmM3MmEwYjBiMDk1Yjc1MGI2MWUzOGRkMjUzY2Y4ZDBkMDRiMzI3Y2YwYzdjZmIyZWZlM2YifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "at": "2026-12-20T15:11:11.206Z"
   }
 }

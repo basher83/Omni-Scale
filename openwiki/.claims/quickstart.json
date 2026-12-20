@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:58347079c73cea213ca6bf7113cba274d9c6b2cf0be731fb921bd6f9ee05b5f3",
+  "pageVersion": "sha256:5a488531a7b2a70c3bcf98430e391dbf4b33c8084113ef862619b25bf4707bca",
   "claims": [
     {
       "id": "claim_8be55e2c9549409c9f48a694e173966d",
@@ -28,7 +28,7 @@
     },
     {
       "id": "claim_a5b26534c2724ae2a9b5fda523a22579",
-      "statement": "mise configuration requires at least version 2026.2.17, pins omnictl 1.9.3 and linting tools, and creates a local .venv; the documented setup entrypoints are mise install and mise tasks.",
+      "statement": "mise configuration sets a hard minimum of 2026.2.17 and soft recommendation of 2026.11.3, pins omnictl to 1.15.1 with the authoritative tool inventory in [tools], and configures creation of a local .venv; the documented setup entrypoints are mise install and mise tasks.",
       "evidence": [
         {
           "resource": "repo://README.md#L128-L131",
@@ -36,7 +36,7 @@
         },
         {
           "resource": "repo://mise.toml#L1-L29",
-          "version": "repo-lines-v1:sha256:75048d2b2e88fa3a6284ca7837aa6b42e620937576b4bcebc83cd3246a46c80c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMzQxZTEwODhkZmJjZTRmMTkwNDU0MmUyZDcwODY0MDE1YWUyYmJkNTU1MjFkYzA4OTliNTczNzQzMzlmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZTNkYmQ3MDc4Y2RkMmY5NWFiNGI4OWUzNzEzODliOGU3MWU3MzIwNzhmMTBiNGIzMzZiNDNhMDRkZGMzNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZDI1YTQ0MGExOTEwNmMwNDMzY2IyYzExOWE5YWJmMmI1ZjEyOWJkZmY3N2U5ZDQ3YmVhMmI1ZTBlMGZlYTIifQ"
+          "version": "repo-lines-v1:sha256:8e4ece0f80b260fa771fe09bf370f21b838821d189aeea70e405260e2a4be1e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMzQxZTEwODhkZmJjZTRmMTkwNDU0MmUyZDcwODY0MDE1YWUyYmJkNTU1MjFkYzA4OTliNTczNzQzMzlmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZTNkYmQ3MDc4Y2RkMmY5NWFiNGI4OWUzNzEzODliOGU3MWU3MzIwNzhmMTBiNGIzMzZiNDNhMDRkZGMzNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZDI1YTQ0MGExOTEwNmMwNDMzY2IyYzExOWE5YWJmMmI1ZjEyOWJkZmY3N2U5ZDQ3YmVhMmI1ZTBlMGZlYTIifQ"
         }
       ]
     },
@@ -130,7 +130,7 @@
         },
         {
           "resource": "repo://scripts/README.md",
-          "version": "repo-file-v1:sha256:2041c4734c5184d46ba8c59782420d24cabd7fb05f285d2687f0c500cffc1821"
+          "version": "repo-file-v1:sha256:37614ee22739bf06249c93df6fbb03a8626c62298f8d4ce8440a43ced7a36fb8"
         }
       ]
     },
@@ -229,6 +229,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "at": "2026-12-20T15:11:11.206Z"
   }
 }

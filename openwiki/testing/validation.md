@@ -5,7 +5,7 @@ description: The repository's static quality gate, its coverage limits, and safe
 tags: [testing, validation, infrastructure, ci, safety]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+    at: 2026-12-20T15:11:11.206Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -41,7 +41,9 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+  - id: openwiki-source-4c56c4085c56a3ab75df5178
+    resource: repo://scripts/README.md
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
 ---
 
 # Local checks, CI and infrastructure verification
@@ -50,7 +52,7 @@ generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
 
 The inspected quality gate is **static validation, not an end-to-end infrastructure or disaster-recovery test suite**. `mise run check` runs `pre-commit run --all-files`; CI invokes the same task. It does not deploy Compose services, provision VMs, exercise cluster bootstrap, or run recovery. Offline template success cannot establish DNS resolution, credentials or permissions, provider/version compatibility, resource availability, or bootstrap readiness. Those require separate, explicitly authorized operational verification.
 
-CI runs on pull requests and pushes to `main`, with read-only repository contents permission, an Ubuntu runner, a ten-minute job timeout, and cancellation of earlier runs in the same workflow/ref group. It checks out the repository using SHA-pinned `actions/checkout` v6, installs quality-gate tools through mise, then runs the gate. This CI setup is separate from the OpenWiki automation described below. There is no deployment or recovery step in this workflow. See [CI](../../.github/workflows/ci.yml), [tasks](../../mise.toml), and [hooks](../../.pre-commit-config.yaml).
+CI runs on pull requests and pushes to `main`, with read-only repository contents permission, an Ubuntu runner, a ten-minute job timeout, and cancellation of earlier runs in the same workflow/ref group. It checks out the repository using SHA-pinned `actions/checkout` v7, installs quality-gate tools through SHA-pinned `jdx/mise-action` v5, then runs the gate. This CI setup is separate from the OpenWiki automation described below. There is no deployment or recovery step in this workflow. See [CI](../../.github/workflows/ci.yml), [tasks](../../mise.toml), and [hooks](../../.pre-commit-config.yaml).
 
 ### Clean-runner tool setup
 
@@ -68,7 +70,7 @@ install_args: >-
   omnictl
 ```
 
-The versions come from `mise.toml`: uv `0.11.29`, Python `3.14.6`, pre-commit `4.6.0`, ShellCheck `0.11.0`, shfmt `3.13.1`, `pipx:rumdl` `0.2.37`, actionlint `1.7.12`, and omnictl `1.9.3`. Keep **uv and Python explicit before `pipx:rumdl`** when reviewing clean-runner installation dependencies; this is quality-tool installation setup, not a new runtime dependency of Omni or the Proxmox substrate. The action enables caching but saves its cache only outside pull-request runs. [CI setup](../../.github/workflows/ci.yml), [version pins](../../mise.toml)
+The [quality-tool pins in `mise.toml`](../../mise.toml) are uv `0.14.0`, Python `3.14.6`, pre-commit `4.7.0`, ShellCheck `0.12.0`, shfmt `3.15.0`, `pipx:rumdl` `0.4.2`, actionlint `1.7.12`, and omnictl `1.15.1`. Keep **uv and Python explicit before `pipx:rumdl`** when reviewing clean-runner installation dependencies; this is quality-tool installation setup, not a new runtime dependency of Omni or the Proxmox substrate. The action enables caching but saves its cache only outside pull-request runs. [CI setup](../../.github/workflows/ci.yml), [version pins](../../mise.toml)
 
 ## Local entrypoints and side effects
 
@@ -172,6 +174,8 @@ A separate Docker-datasource regex manager extracts `currentValue` and `currentD
 
 For scripts, run the applicable AST, ShellCheck and shfmt checks, then separately review target selection, quoting, failure/timeout behavior and mutation boundaries. Do not execute an operational script simply to check syntax. For workflows, run actionlint and the full gate; changes to hooks or mise should be reviewed together with CI's tool-install list.
 
+The optimizer's ShellCheck-oriented fix separates `local status` from `status=$(qm status "$vmid" | awk '{print $2}') || status="unknown"`, so the declaration does not mask the command's exit status. The [scripts README](../../scripts/README.md) also uses blank lines between the numbered Post-Recovery items and an indented fenced command under the third item, within rumdl's configured README scope. These shell and Markdown fixes address **static validation**: passing ShellCheck, shfmt or rumdl does not verify Proxmox behavior or a successful recovery, and upgrading quality-tool dependencies does not add runtime or recovery tests. [Optimizer](../../scripts/proxmox-vm-optimize.sh), [hook filters](../../.pre-commit-config.yaml), [Markdown configuration](../../.rumdl.toml)
+
 `proxmox-vm-optimize.sh` requires `qm` on a Proxmox node, defaults to dry-run, and skips running VMs unless `--include-running` is selected. Review explicit VM selection and generated commands before considering `--apply`; a dry-run is not evidence that `qm set` succeeded or that guest boot works. [Optimization script](../../scripts/proxmox-vm-optimize.sh)
 
 `disaster-recovery.sh` has an interactive `yes` confirmation, but is a **destructive operation**, not a test harness. It deletes the target cluster, syncs its template, waits for the expected machines and Ready nodes, modifies local kubeconfig/context, and applies an external GitOps bootstrap. It requires authenticated Omni/Tailscale access and a manually supplied Infisical secret if absent; its application-health check excludes `argocd-ha`. Static linting cannot establish that any of those dependencies are ready or that workloads/data are recoverable. Use the [recovery workflow](../workflows/disaster-recovery.md), not this page, to plan an authorized rebuild. [Recovery script](../../scripts/disaster-recovery.sh)
@@ -180,7 +184,7 @@ For scripts, run the applicable AST, ShellCheck and shfmt checks, then separatel
 
 Edit authoritative source code/docs first, then refresh the generated evidence index through the documented maintenance process. [AGENTS.md](../../AGENTS.md) says not to hand-edit generated pages unless explicitly asked, to check configuration and completed runs before trusting automatic updates, and to preserve complete failure output. Do not manually normalize the harness-owned OpenWiki workflow's formatting to satisfy whitespace hooks; those two fixers deliberately exclude it, while YAML/workflow validation remains active.
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs manually via `workflow_dispatch` or on Sundays at 09:00 UTC (`0 9 * * 0`), not on every source push. It checks out full history so the updater can diff against its last documented commit, connects to the tailnet, sets up Node.js 26, installs OpenWiki `0.9.0` with Mermaid `11.16.0` and jsdom `29.1.1`, and runs `openwiki code --update --print`. Unlike CI's checkout v6, this workflow uses SHA-pinned `actions/checkout` v7 and `actions/setup-node` v7; its PR action is SHA-pinned `peter-evans/create-pull-request` v8.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs manually via `workflow_dispatch` or on Sundays at 09:00 UTC (`0 9 * * 0`), not on every source push. It checks out full history so the updater can diff against its last documented commit, connects to the tailnet, sets up Node.js 26, installs OpenWiki `0.9.0` with Mermaid `11.16.0` and jsdom `29.1.1`, and runs `openwiki code --update --print`. Like CI, this workflow uses SHA-pinned `actions/checkout` v7. Its other actions are also SHA-pinned: `tailscale/github-action` v4, `actions/setup-node` v7, and `peter-evans/create-pull-request` v8. Action digest updates alone do not establish a change to the update or failure-preservation behavior.
 
 ```mermaid
 flowchart TD

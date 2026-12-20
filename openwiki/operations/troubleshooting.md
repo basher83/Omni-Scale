@@ -5,7 +5,7 @@ description: Symptom-driven diagnosis of Omni Hub access, DNS, Tailscale sidecar
 tags: [operations, troubleshooting, omni, proxmox, talos, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+    at: 2026-12-20T15:11:11.206Z
 sources:
   - id: openwiki-source-d71aade7cce465c43fdef991
     resource: repo://.agents/skills/omni-talos/references/debugging.md
@@ -31,7 +31,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
 ---
 
 # Substrate troubleshooting and provider operations
@@ -199,7 +199,9 @@ qm config 100
 
 The script intends to rewrite selected SCSI options (`ssd`, discard, iothread, cache, aio), optionally alter CPU/chipset/NUMA/hugepages with `--gpu`, or add `net1` with `--add-10g-nic`. Review exact VM IDs, slots, existing config, storage/bridge support, and downtime before `--apply`. Protect control-plane quorum and workload/data availability; retain backups and a restore plan because direct disk, CPU, or NIC changes can prevent boot or access to data. Do not batch disruptive changes across quorum members. GPU mode also changes ballooning and QEMU arguments; NIC creation skips an existing `net1`. Broad name matching and `--include-running` expand the blast radius.
 
-Inspect the actual preview and resulting `qm config`; a completion banner is not proof that every requested setting changed. Some optional-setting failures only warn. These source-inspected behaviors are **not an end-to-end validation** on Proxmox. After an approved apply, verify boot, network/storage access, Omni machine health, and Kubernetes readiness; retain the pre-change configuration for rollback.
+For NIC-specific diagnosis, `add_10g_nic` checks `grep -q "^net1:" < <(qm config "$vmid")` before attempting creation. A match prints `net1 already exists, skipping` and returns without changing that NIC; it does not reconcile its bridge or other settings. The guard now feeds `grep` through **process substitution**, rather than a pipeline. This avoids the early-exit SIGPIPE/`pipefail` false-negative risk of piping `qm config` into `grep -q`. It does **not** guarantee detection of every configuration-read failure: the process-substitution producer's exit status is not the guard's result. Independently confirm that `qm config <vmid>` succeeds and inspect its `net1` entry before interpreting a creation preview as evidence that no NIC exists.
+
+Inspect the actual preview and resulting `qm config`; a completion banner is not proof that every requested setting changed. Some optional-setting failures only warn. These source-inspected behaviors are **not an end-to-end validation** on Proxmox. See [validation boundaries](../testing/validation.md#shellpython-scripts-and-workflow-edits). After an approved apply, verify boot, network/storage access, Omni machine health, and Kubernetes readiness; retain the pre-change configuration for rollback.
 
 ## Evidence freshness
 

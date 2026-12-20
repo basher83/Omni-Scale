@@ -5,12 +5,14 @@ description: How Omni cluster templates reference Proxmox machine classes, and h
 tags: [omni, provisioning, proxmox, talos, cluster-changes]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+    at: 2026-12-20T15:11:11.206Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
   - id: openwiki-source-9de29a925e4d5e9aef366b1b
     resource: repo://.agents/skills/omni-update-rollout/SKILL.md
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-4d1645cb6317345817452838
     resource: repo://.pre-commit-config.yaml
   - id: openwiki-source-6fc75f636d0ac5ae33f22043
@@ -45,7 +47,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
 ---
 
 # Machine classes, templates and safe cluster changes
@@ -160,7 +162,7 @@ The GPU examples in the cluster README and [GPU patch](../../clusters/patches/ex
 
 ## Safe command boundaries
 
-Run commands from the repository root. Obtain an Omni configuration and verify the intended context before any authenticated operation (`omnictl config contexts`; `omnictl get clusters` triggers the documented OIDC flow). See the [operations guide](../../docs/OPERATIONS.md).
+Run commands from the repository root. [mise.toml](../../mise.toml) pins `omnictl` to `1.15.1` for the repository toolchain. That client pin does not establish live Hub compatibility or authorize a rollout. Obtain an Omni configuration and verify the intended context before any authenticated operation (`omnictl config contexts`; `omnictl get clusters` triggers the documented OIDC flow). See the [operations guide](../../docs/OPERATIONS.md).
 
 | Stage | Commands | What it establishes |
 |---|---|---|
@@ -172,7 +174,9 @@ Run commands from the repository root. Obtain an Omni configuration and verify t
 
 Apply referenced classes before provisioning a cluster. Commit and push template desired state to main before syncing, including topology, patch and extension changes. Review both class changes and template diffs; a template reference alone does not show all embedded provider parameters. Do not treat a class edit as proof that existing VMs were resized or moved—verify the observed result in Omni and Proxmox. Watch `omnictl get machines -w`, inspect `omnictl get infraproviders`, and use provider logs when machines fail to appear.
 
-For broader quality checks, see [Validation](../testing/validation.md). Offline success is one gate, not permission to mutate production.
+The [pre-commit configuration](../../.pre-commit-config.yaml) runs `mise run validate:omni` when a YAML file under `clusters/` matches the hook. With `pass_filenames: false`, the hook does not validate only the changed file: the task explicitly validates both `clusters/talos-prod-01.yaml` and `clusters/test/test-cluster.yaml`. The separate `check-yaml` hook allows multi-document YAML; it is not a replacement for Omni template validation or a check of embedded provider data.
+
+`mise run check` runs `pre-commit run --all-files`. [CI](../../.github/workflows/ci.yml) installs `omnictl` through mise alongside the quality-gate tools and runs that same command on pull requests and pushes to main. For broader quality checks, see [Validation](../testing/validation.md). Offline success is one gate, not permission to mutate production.
 
 ## Version rollout: Hub gate, Talos, health, Kubernetes
 
