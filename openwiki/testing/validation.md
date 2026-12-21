@@ -1,11 +1,11 @@
 ---
 type: operational-guide
 title: Local checks, CI and infrastructure verification
-description: The repository's static quality gate, its coverage limits, and safe validation routes for infrastructure changes. Separates offline checks from authenticated inspection, provisioning smoke tests, and destructive recovery.
+description: What the local and CI static gate verifies, when infrastructure changes need live verification, and how a separate workflow delegates generated-wiki updates.
 tags: [testing, validation, infrastructure, ci, safety]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T15:11:11.206Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T07:54:45.041Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -43,7 +43,7 @@ sources:
     resource: repo://scripts/proxmox-vm-optimize.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T07:54:45.041Z" }
 ---
 
 # Local checks, CI and infrastructure verification
@@ -184,19 +184,17 @@ The optimizer's ShellCheck-oriented fix separates `local status` from `status=$(
 
 Edit authoritative source code/docs first, then refresh the generated evidence index through the documented maintenance process. [AGENTS.md](../../AGENTS.md) says not to hand-edit generated pages unless explicitly asked, to check configuration and completed runs before trusting automatic updates, and to preserve complete failure output. Do not manually normalize the harness-owned OpenWiki workflow's formatting to satisfy whitespace hooks; those two fixers deliberately exclude it, while YAML/workflow validation remains active.
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs manually via `workflow_dispatch` or on Sundays at 09:00 UTC (`0 9 * * 0`), not on every source push. It checks out full history so the updater can diff against its last documented commit, connects to the tailnet, sets up Node.js 26, installs OpenWiki `0.9.0` with Mermaid `11.16.0` and jsdom `29.1.1`, and runs `openwiki code --update --print`. Like CI, this workflow uses SHA-pinned `actions/checkout` v7. Its other actions are also SHA-pinned: `tailscale/github-action` v4, `actions/setup-node` v7, and `peter-evans/create-pull-request` v8. Action digest updates alone do not establish a change to the update or failure-preservation behavior.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) is a separate workflow from push/PR quality CI. Its only triggers are manual `workflow_dispatch` and a Sunday 09:00 UTC schedule (`0 9 * * 0`). The caller declares `contents: write`, `pull-requests: write`, and `id-token: write`. Its `update` job calls `basher83/.github/.github/workflows/openwiki-update.yml` pinned to `7fbde71613d1312752d58499695f32f61b1546ed`; the caller marks this pin as trial only.
 
 ```mermaid
 flowchart TD
-  A["Scheduled or manual update"] --> B["Run OpenWiki with continue-on-error"]
-  B --> C["If not cancelled: remove transient state and attempt update PR"]
-  C --> D{"OpenWiki outcome failed?"}
-  D -->|Yes| E["Propagate failure with exit 1"]
-  D -->|No| F["No OpenWiki failure to propagate"]
+  Manual["Manual dispatch"] --> Caller["This repository: OpenWiki Update"]
+  Schedule["Sunday 09:00 UTC"] --> Caller
+  Caller -->|update job| Shared["basher83/.github: reusable workflow at the pinned revision"]
 ```
-The updater can preserve completed pages in a PR without hiding a failed generation run.
+The [caller](../../.github/workflows/openwiki-update.yml#L4-L17) defines the two triggers and delegates generation to the pinned shared workflow.
 
-On non-cancelled runs, follow-up steps remove `openwiki/.run.json` and attempt a PR on `openwiki/update`, staging `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present. The PR records the OpenWiki outcome; on failure it intentionally preserves pages completed before the failure. Merging that partial progress carries those completed pages and their per-page baselines into the next run; it does not mark unfinished pages as refreshed. Transient `openwiki/.run.json` is removed rather than committed as a substitute for completed-page state. `continue-on-error: true` allows this preservation attempt; the final failure-propagation step still exits 1 when OpenWiki failed. A partial-progress PR is not evidence that the whole refresh succeeded.
+The caller explicitly passes `TS_OAUTH_CLIENT_ID`, `TS_AUDIENCE`, and `LANGSMITH_API_KEY`. Its comment marks LangSmith tracing as optional and says it turns on only when `LANGSMITH_API_KEY` has a value. See the [external workflow contract, `docs/workflows/openwiki.md` in `basher83/.github`](https://github.com/basher83/.github/blob/7fbde71613d1312752d58499695f32f61b1546ed/docs/workflows/openwiki.md) for inputs, secrets, dependencies, and failures. The caller does not specify checkout history, tooling or CLI commands, tailnet setup, PR staging, partial-page preservation, or failure propagation. Verify those details at the called revision and check the run outcome before treating generated pages as refreshed; historical partial updates are not evidence of current behavior.
 
 ## Before merging or operating
 

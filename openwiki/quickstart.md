@@ -4,8 +4,8 @@ title: Quickstart and engineering task map
 description: Safe local setup and task-based routes for the Omni-managed Talos substrate, separating offline validation, authenticated inspection, and infrastructure changes.
 tags: [quickstart, substrate, mise, validation, operations]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T15:11:11.206Z
+  - by: openwiki/0.11.0
+    at: 2026-12-21T07:54:45.041Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -37,7 +37,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-21T07:54:45.041Z" }
 ---
 
 # Quickstart and engineering task map
@@ -72,7 +72,7 @@ This runs `pre-commit run --all-files`: syntax, shell, selected Markdown, workfl
 
 ### Keep generated documentation source-led
 
-`openwiki/` is a generated evidence index, not the source of truth. Following [AGENTS.md](../AGENTS.md), prefer source code/docs changes and the documented OpenWiki regeneration process over hand edits unless explicitly requested. The [OpenWiki update workflow](../.github/workflows/openwiki-update.yml) runs `openwiki code --update --print`; check its configuration and completed runs before relying on automatic refreshes. See [validation and maintenance guidance](testing/validation.md) for the maintenance details.
+`openwiki/` is a generated evidence index, not the source of truth. Following [AGENTS.md](../AGENTS.md), prefer source code/docs changes and the documented OpenWiki regeneration process over hand edits unless explicitly requested. The [checked-in OpenWiki update caller](../.github/workflows/openwiki-update.yml#L14-L16) delegates to a reusable workflow in `basher83/.github` pinned to a commit. Check the maintenance configuration and completed runs before relying on automatic refreshes. See [validation and maintenance guidance](testing/validation.md) for workflow details.
 
 ## Inspect an existing environment separately
 
