@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:be7478ecbb3c7d52dfa7a5e1ddc1f59129b1907445d5c3679878570d1c66a9e5",
+  "pageVersion": "sha256:d540d3db499357603b3bfc54131107e61eba0264a1893bfd1d14a6e03d115e45",
   "claims": [
     {
       "id": "claim_c71be7a73ca546f68ffbe1132734fafb",
@@ -228,7 +228,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e1f40a18cea2f9da59205b7c38b29392e3426931055365c91ec7f93f7e9a523b"
+          "version": "repo-file-v1:sha256:55e810039d22bd870e8578d1d0f4b276c6409a307d45ba928e803b00ccfd3018"
         }
       ]
     },
@@ -397,10 +397,82 @@
           "version": "repo-lines-v1:sha256:269035fc81820366f29ae9b13dd9b68b4b81e3f5282f67c6874cae71da21aae7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMzhkOTE3ZmNhNWJmZGU4ZGVjMmI1NGU0ZWIzYTViZTQ2MmFiZDBiYmIzZjA4OTk2NTM0NGNhNzIwMmM4NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhMjE0MzYzYjljNjIzZmQ2NWQ2MmI3YTA1MDZjMjdlYTU4MWUzOGQ2N2ExMmY4ZTNmYmI3NGJmMzI4NzA4MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjNzJkYjAwOGQ1NmM3ZjYwMTM5YjcxNmMwMzY4OWNlNGNiMzM1YzY3ODAxYTVlZGY1MTFkZjE0YjYxODM4YjgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_44643f3d1f774e22bda97b0a392a1e5d",
+      "statement": "The repository toolchain pins omnictl to 1.15.1 in mise.toml; this client pin does not establish live Hub compatibility or authorize a rollout, which remains gated by live backend support and rollout health checks.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-update-rollout/SKILL.md#L15-L28",
+          "version": "repo-lines-v1:sha256:922505b9bf6b5a4ce94a6be0be84dd7ef3e26b531fef59e649a902c90b904e05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNmI4ZjBmMDdlMDgxYWM1ZTAyMTM1MWMxYzNlZmQ5ZjRjZTBjYTg4NzU2ODEyZmJjN2Q1NzZhMTEwMDdlYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMzYyMGI5NTEzYTRjMzcxZGVmNjZjOTU5ODliY2U2MDUzODU1OGJkY2E2ODAzYmI5ZGNhNDc3NWIxMDZiOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZTE3MTk4MjMzNmNhODA4NGJkNzA2MjFlODhmNzAwMzk0OWMzNDI2MTAzYzkzOWFjYTljMDIwNjMzN2MzODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNDFlYmM3ZTkxZWRjOTFlZTZmZDdjZjMzYTM0YWJiNjk5MTg4Y2I2MzdlNzIxMzZmODhjNGIwNGQyMmZjNTYifQ"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-update-rollout/SKILL.md#L50-L61",
+          "version": "repo-lines-v1:sha256:e6e1d517f84c8384bbe757f35f7c3a6db8da4530f7f1e2b709290720005cf8c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGY0ZWE1YjM0ODVjNzI3YjQ1NzBiNTlmNzQyOTZmZjJmYTNlNWZmOTc3ZjQ1MTViMTAxNGVlY2M1ZTRkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYmQ0ZWI1YmM0YzliOWIzZTk3NGI1MTgwMTExODgwN2NjMjVlMmMxN2JhZTQ2OGU3NDcwODBjYWM3ODgzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MGMzYjE1ODUzMjNkY2Q3YTdlZDAwNTVmMDhjNTE5MjdiNTdmNWQ1YTM1MzM5YTZjNTQwNWY0OTI5MjExMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ZjAwYTA3YTc4Y2NiZmJhYjQ1MTE2MWM1YzEwOWU5OGZmZDJlOTU0ODAzYjJlMmQ3MjIyZjIwZWZjYTA2NWUifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L15-L26",
+          "version": "repo-lines-v1:sha256:004dfea912a8a84a8f131d1a26534bb208b73f4bdae743db96a08b8651380072:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MjZiZWEwNWZlNTBhNzNhNjQ1ZDhmYjEyZGMyODJmMjUzNjM0NDMyNjZkOTAxNzM3MmVhZjg4NDU5NDYzNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZWM1Njk0ZDU1NjQ1YTM2YjlkN2YzNWI0MjZjNzQ3MGI3ZDIxNzQ4ZjRmOTA5ZDhiMGI1NWM3MTIzZTdmODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3Y2Y5MzkwY2EyNmQyM2FmNzhmNTkzNWI3YjU4YTEyODBkZDJmMDkzMGZlY2M1YjFkN2Y1NjUwYjk3YjVlOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNjhkZGY2NDAwZjA4ODJjNTEyOTJiZjhiMzFiZjA5ZjdhNTVlNzU3ZTFkYjM1NjA2Yzg0Njc2YjU0NmZjNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29fcbacfe02f4b378689d07e1b08f651",
+      "statement": "The pre-commit omni-template-validate hook matches YAML files under clusters/ and invokes mise run validate:omni with pass_filenames disabled, so it runs the task's explicit production and test template validations rather than validating only changed filenames.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L54-L59",
+          "version": "repo-lines-v1:sha256:09e404f85280beb3d02b3da54b9f2fbba697cdfaac8d9c5d00ce21b75ef5209c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkNGM1Y2Y3ODI5MDk4YjllZDVmYTU0MDkxOTBmYjNhNGQ0NzMzN2UxYTdhOGY2N2ZhOTc5N2IwOTcwYzM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE3ODZiZDNkNDliYTkzYjI2YzQ0NjgzNTJkNWViMDc5YjVmY2U0ZmRmZDYzNjgzODY0MjFkZWZjMjY3MDRlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5ZTNlMzkwMjJlZjA1MWNjMWU5ZTBhOGE2M2VkZDhkYWJkOWYyOTI5OWEzZDJiZjIwMjk0MzllYWExNmRkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkxY2Y1OWQ4NmRjMTVlYjc4YzFmZTlhMWFjMzE2ZTE1ZDgyMzkxMDUxYmY5YzA4YTJlY2NhZTUxMTA0MzJhZSJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L104-L110",
+          "version": "repo-lines-v1:sha256:867ec4eb6723278b08b018ea68f3c7c4210278cb49cf9ebb0fad4347b72c4f84:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTRjMjgyOWE2MDQwNjc1NjFhY2MwZWViODJmMTJhNjhkMzgzNjA5MDEyNTk1NDIyOGQ1ZWM2YmFkYTk2NTQ4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3MGQ5NjNmZDJiZDJjM2YzMTFhNTRhNmYwNWRlMWViZWU2ZDA2ZjFjZjYxNjY3MDgzNzVjNGNkYjU2N2ZkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRmMDBjMGVmZTc0MWU1NGNlNDRhNjBmNjg3OWIyODhhN2Y3ZmUzNWQ1NmE4OTdlZTZiOGUzOGZjMjdjNjcwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQyNjhjM2FhMTNhODA3NDlmNjVjMDc3ZDBiYmUyNTFlZWFlMmIzZGRkODE0MGRiYmI4Mzg4YjEwZWMwY2I0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e4915131a6744e0b86dc44992622dca",
+      "statement": "The pre-commit check-yaml hook allows multi-document YAML; generic YAML checking does not replace Omni template validation or validate the YAML embedded as a providerdata string.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L15-L16",
+          "version": "repo-lines-v1:sha256:63393b62391486fdcf19fdbd28c1a1ea2e2ca419b64055018c2ae1a8576d47e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFmNDExOWM2ZDI2Y2EyMjQ3NGRjZTBmNjJkZWZhZGQ3MGYyNDM4MzQ0ZGFkZWQxYzc1MTU4NmVjMzYwYWZmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEwOTBmYTZkM2UxZmExOGNkMDI5NTE2ZjYyMmZjMmY2YzBjZmM2YjQ4NzM0ZTMzYmM4NWM1NzBjODBiYjhhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjljNTFiZDE5YTA4ODY5MTM1NTYyMWVkODlkM2FkZmZmNGJhNTNlMzM2OTQ2MGRmNDIzNjdmYmJjOWFhMTQxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFkMjg2OTIxZDlhOGNkNDYyODVhNGVkYTJmNzYwYTVmMWMyM2RmMTJkNmYzNTNkZTY4OWIyMDNlZmQyNzgyMCJ9"
+        },
+        {
+          "resource": "repo://.pre-commit-config.yaml#L54-L59",
+          "version": "repo-lines-v1:sha256:09e404f85280beb3d02b3da54b9f2fbba697cdfaac8d9c5d00ce21b75ef5209c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkNGM1Y2Y3ODI5MDk4YjllZDVmYTU0MDkxOTBmYjNhNGQ0NzMzN2UxYTdhOGY2N2ZhOTc5N2IwOTcwYzM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE3ODZiZDNkNDliYTkzYjI2YzQ0NjgzNTJkNWViMDc5YjVmY2U0ZmRmZDYzNjgzODY0MjFkZWZjMjY3MDRlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ5ZTNlMzkwMjJlZjA1MWNjMWU5ZTBhOGE2M2VkZDhkYWJkOWYyOTI5OWEzZDJiZjIwMjk0MzllYWExNmRkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkxY2Y1OWQ4NmRjMTVlYjc4YzFmZTlhMWFjMzE2ZTE1ZDgyMzkxMDUxYmY5YzA4YTJlY2NhZTUxMTA0MzJhZSJ9"
+        },
+        {
+          "resource": "repo://machine-classes/matrix-control-plane.yaml#L15-L29",
+          "version": "repo-lines-v1:sha256:cae2acbf60463bea887befd026953870073aa4be94ddab6a8c9a1e96521f1fd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NjJhODZhODgyNmFlN2M4MzZjOWM4MjIzODNiNjFiNTY0YTRlNGE3YzE4ZGFmOWNhY2Q5OWIzMzExM2I4ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ODY5Y2M1ZjFjNjcyYTAwMzg5OTRiNGMxMjZjMDJjNjZjZDgxNzE0MmRkMzU5YTdiNDEyNmJlOTdkNTQzNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ZDUxMGY1MDcyN2IzMDIxYjNkNDQ3ZDY1NjM4ODQxYWIxNDRmYjZlMzI2MzE1MjY1NGVmNDhiYTA5ODRkMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L104-L110",
+          "version": "repo-lines-v1:sha256:867ec4eb6723278b08b018ea68f3c7c4210278cb49cf9ebb0fad4347b72c4f84:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTRjMjgyOWE2MDQwNjc1NjFhY2MwZWViODJmMTJhNjhkMzgzNjA5MDEyNTk1NDIyOGQ1ZWM2YmFkYTk2NTQ4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA3MGQ5NjNmZDJiZDJjM2YzMTFhNTRhNmYwNWRlMWViZWU2ZDA2ZjFjZjYxNjY3MDgzNzVjNGNkYjU2N2ZkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRmMDBjMGVmZTc0MWU1NGNlNDRhNjBmNjg3OWIyODhhN2Y3ZmUzNWQ1NmE4OTdlZTZiOGUzOGZjMjdjNjcwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQyNjhjM2FhMTNhODA3NDlmNjVjMDc3ZDBiYmUyNTFlZWFlMmIzZGRkODE0MGRiYmI4Mzg4YjEwZWMwY2I0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8507e1406b854470bff24d2b2d1c4333",
+      "statement": "mise run check executes pre-commit run --all-files, and CI installs omnictl with the quality-gate tools through mise before invoking mise run check for pull requests and pushes to main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L6",
+          "version": "repo-lines-v1:sha256:dc7fd52cf85b9e3784f8ad26802a64304645884226d82bf781af3bd93d7c2730:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZlMWIzMmZhMDkwNzlhZTJmMDAwMWZmZjBlY2EyN2I0OTg1OTU3ZDRlYjQ4NTc5MjliM2NmMDU4ZmFhZTU0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhODYxMTcyZTY0ZGVmN2E1NTAxN2ZlZDc5YzgyMTY4YzA2ZTc5ZGM2ZWE0YjQ4NWIwZmQ3ZjU3MDFjZDE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L25-L41",
+          "version": "repo-lines-v1:sha256:47304dd18dc05cad39aea882ee30c6ffe809fff45b88e5262dc3a46325cb7927:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5YzRmMzZmYTM0OGQ5ZWEwYTBiYWFiMThmZWMyMjc1YWJmMTZkMjI1YTI2NTYxNmE3ZDU1YjJlOGU0OTRjN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0YjUzZGRiYjAxZTljNzE0MGY4MjkyNmNhZDk0Njg1ZTkzOGNjODlmYWIwOGJiZThiYjUwZWM0N2ZlMTg1NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MzU0NzJiYWMwZmFiMjQ2YmZiMDYxN2YyM2VkZGEzNTRmZGQ3NDYzNTgxNWNhZGZhMTQyM2E2MTY0ZjYxMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L112-L114",
+          "version": "repo-lines-v1:sha256:47498ded9cd2476b1d57d61e16cfc356c4509fd8f0d1e5e8fc5d739f491a5f2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM2MjZlYzVmZDQ4ZTVkYTVhOGY4YTY2Yzk1ZTRkNGE5NWViMzVkMjlkZGE3ZWIzODg0YTBkNDI1YmMxNmQ2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTExYWYyZWExNmI3NjU4NzQyYThlYzk4OGU3YWNiZWRkNjdkZDQ2ZGRhNmIyNTYzMmJiMmQ1N2RkMGM5NDUyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE2YzdkNWI4ZjE3N2MyYTMyY2ZjZjFmMDUwMjYxNzBmZmFjYWQ4MDZmZWJkNzhlZjdmMjEyNzM4OWIzMjhjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNjZTQyOTM0MzM3YzUxMzkwODgxYWQ0Y2RhM2IxNTQyYWE1ZGZjMWUwMGM3NTBkYjdmZTFlODg1ODg0OWI2NyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "at": "2026-12-20T15:11:11.206Z"
   }
 }

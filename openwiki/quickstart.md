@@ -5,7 +5,7 @@ description: Safe local setup and task-based routes for the Omni-managed Talos s
 tags: [quickstart, substrate, mise, validation, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+    at: 2026-12-20T15:11:11.206Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -37,7 +37,7 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
 ---
 
 # Quickstart and engineering task map
@@ -58,7 +58,7 @@ mise tasks
 mise run validate:omni
 ```
 
-Review [mise.toml](../mise.toml) before trusting or executing repository configuration. It requires mise **2026.2.17** or newer, pins `omnictl` to **1.9.3** alongside the linting tools, and configures a local `.venv`. Tool installation can require network access; it is not a deployment step.
+Review [mise.toml](../mise.toml) before trusting or executing repository configuration. Its **hard minimum** is mise **2026.2.17**; **2026.11.3** is the **soft recommendation**, not the hard requirement. It pins `omnictl` to **1.15.1** and configures creation of a local `.venv`; use its `[tools]` table as the authoritative tool-version inventory. Tool installation can require network access and change local state; it is not a deployment step.
 
 `validate:omni` validates both the production and test cluster templates **offline**, without Omni authentication. It does not prove that a provider, storage selector, network path, or running cluster works.
 

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2b7b675d598c4e41b664a6b9de648a4d8310369bc5d17022f98208c4a7aed933",
+  "pageVersion": "sha256:946aa01c846ede8dc1661872fce2e5fa3333641f4080c30caf6c9d403263f07c",
   "claims": [
     {
       "id": "claim_f68d4516f6e74dc38471ee64e9711df0",
-      "statement": "CI runs the same static pre-commit gate as mise run check on pull requests and main pushes, with no infrastructure deployment or recovery steps; it uses SHA-pinned checkout v6, read-only contents permission, Ubuntu, a ten-minute timeout and workflow/ref concurrency cancellation.",
+      "statement": "CI runs the same static pre-commit gate as mise run check on pull requests and main pushes, with no infrastructure deployment or recovery steps; it uses SHA-pinned checkout v7 and mise-action v5, read-only contents permission, Ubuntu, a ten-minute timeout and workflow/ref concurrency cancellation.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
+          "version": "repo-file-v1:sha256:1e5c348222e39f2afdd490a6dcdd398b79dda4a403dd855d6ffa178b3e79b291"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e1f40a18cea2f9da59205b7c38b29392e3426931055365c91ec7f93f7e9a523b"
+          "version": "repo-file-v1:sha256:55e810039d22bd870e8578d1d0f4b276c6409a307d45ba928e803b00ccfd3018"
         }
       ]
     },
@@ -26,7 +26,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e1f40a18cea2f9da59205b7c38b29392e3426931055365c91ec7f93f7e9a523b"
+          "version": "repo-file-v1:sha256:55e810039d22bd870e8578d1d0f4b276c6409a307d45ba928e803b00ccfd3018"
         }
       ]
     },
@@ -90,7 +90,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e1f40a18cea2f9da59205b7c38b29392e3426931055365c91ec7f93f7e9a523b"
+          "version": "repo-file-v1:sha256:55e810039d22bd870e8578d1d0f4b276c6409a307d45ba928e803b00ccfd3018"
         }
       ]
     },
@@ -158,7 +158,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/proxmox-vm-optimize.sh",
-          "version": "repo-file-v1:sha256:413b1b0a4f6167bad09907ef1669619f6a8caa6dee8fe5e193951acdefbf6f03"
+          "version": "repo-file-v1:sha256:736972cd7a1f0d8bfb82510f35c34cf2d11f3520526e9746f0e117406f65cec7"
         }
       ]
     },
@@ -178,15 +178,15 @@
     },
     {
       "id": "claim_8f06071d91ed4d3a9deff952219c64de",
-      "statement": "CI explicitly installs uv, python, pre-commit, shellcheck, shfmt, pipx:rumdl, actionlint and omnictl through mise-action in that order, with uv 0.11.29, Python 3.14.6, pre-commit 4.6.0, ShellCheck 0.11.0, shfmt 3.13.1, rumdl 0.2.37, actionlint 1.7.12 and omnictl 1.9.3 pinned in mise.toml; this is quality-gate installation setup rather than a new substrate runtime requirement.",
+      "statement": "CI explicitly installs uv, python, pre-commit, shellcheck, shfmt, pipx:rumdl, actionlint and omnictl through mise-action in that order, with uv 0.14.0, Python 3.14.6, pre-commit 4.7.0, ShellCheck 0.12.0, shfmt 3.15.0, rumdl 0.4.2, actionlint 1.7.12 and omnictl 1.15.1 pinned in mise.toml; this is quality-gate installation setup rather than a new substrate runtime requirement.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
+          "version": "repo-file-v1:sha256:1e5c348222e39f2afdd490a6dcdd398b79dda4a403dd855d6ffa178b3e79b291"
         },
         {
-          "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e1f40a18cea2f9da59205b7c38b29392e3426931055365c91ec7f93f7e9a523b"
+          "resource": "repo://mise.toml#L15-L26",
+          "version": "repo-lines-v1:sha256:004dfea912a8a84a8f131d1a26534bb208b73f4bdae743db96a08b8651380072:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MjZiZWEwNWZlNTBhNzNhNjQ1ZDhmYjEyZGMyODJmMjUzNjM0NDMyNjZkOTAxNzM3MmVhZjg4NDU5NDYzNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZWM1Njk0ZDU1NjQ1YTM2YjlkN2YzNWI0MjZjNzQ3MGI3ZDIxNzQ4ZjRmOTA5ZDhiMGI1NWM3MTIzZTdmODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3Y2Y5MzkwY2EyNmQyM2FmNzhmNTkzNWI3YjU4YTEyODBkZDJmMDkzMGZlY2M1YjFkN2Y1NjUwYjk3YjVlOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNjhkZGY2NDAwZjA4ODJjNTEyOTJiZjhiMzFiZjA5ZjdhNTVlNzU3ZTFkYjM1NjA2Yzg0Njc2YjU0NmZjNTAifQ"
         }
       ]
     },
@@ -195,8 +195,8 @@
       "statement": "CI enables mise-action caching but saves the cache only when the event is not a pull request.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L25-L29",
-          "version": "repo-lines-v1:sha256:24ee7a0f043f5c8a9011329d8077ac94c0c97f83fc514de20ae490ebbecac4e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjljNGYzNmZhMzQ4ZDllYTBhMGJhYWIxOGZlYzIyNzVhYmYxNmQyMjVhMjY1NjE2YTdkNTViMmU4ZTQ5NGM3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTExMzczN2FkMTBhYTlkYjkyYWI2OGNmYTUzYjBkMzZmYWRhMTcwNDk5ZTBhMzY0NzE2YWJjOTY0NWQ3NzdhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODU5ODc3NGI4MzRjODJkOTA2M2Q4ZDliYTVhYWJmODBjM2JkMzdlODZiMDYxNGVkY2JiZWI4ZTVmMmI2OTdlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBlNGViOGM3MTMyODRlMTU5ZTgwYWMzMGY3MzBjYzk3ODgzMmY4ZTdlZDM5NmQwY2JlOTQ5MWQ0OTE3ZjI4YSJ9"
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:1e5c348222e39f2afdd490a6dcdd398b79dda4a403dd855d6ffa178b3e79b291"
         }
       ]
     },
@@ -250,7 +250,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L61-L101",
-          "version": "repo-lines-v1:sha256:82652e369c2f034d857d8db1bc223f185ba9cb008874c233877a635ae3b5734b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:d075693ea9bb7dee69ed3603791a7de944ab2c503b8a2f1b7741a797a9250c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -264,7 +264,7 @@
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L61-L101",
-          "version": "repo-lines-v1:sha256:82652e369c2f034d857d8db1bc223f185ba9cb008874c233877a635ae3b5734b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:d075693ea9bb7dee69ed3603791a7de944ab2c503b8a2f1b7741a797a9250c4d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMzI3ZTIwM2VhYTNjZTU0MGRlYzE4ZDZiYzFkMzc1OTEyOWUxZTIwMzE1NmNmMzRjOTM5YWMxMDI3OWIxYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMTQ3MWUyZDE1ZmVjMmNiMWMzNWFiYmJmMmM0ZDg1ZjM0MDE5MTU0NGRiYWRlYjQ3NGE3ZDE1N2Q2YjNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -328,7 +328,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
+          "version": "repo-file-v1:sha256:1e5c348222e39f2afdd490a6dcdd398b79dda4a403dd855d6ffa178b3e79b291"
         },
         {
           "resource": "repo://.pre-commit-config.yaml",
@@ -401,10 +401,42 @@
           "version": "repo-lines-v1:sha256:8a851cbaadcc85d70d1b774d9ca4c63dfbeb36b86cb673e63443793d9aa5ae5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYmUzZDJkOWZjZGExOTRmOGFmZDE4YzAxNDIxYzljN2UxZWJkZGU1ODdjMTQ3YmJlZTMxYWE3YzQyNmFjY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5db6faa84ebb43c28ba36d3cd339118f",
+      "statement": "The optimizer declares local status separately from the qm status pipeline assignment and falls back to unknown on pipeline failure, avoiding a local declaration masking the assignment's exit status; this ShellCheck-oriented fix does not establish that Proxmox operations work.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L29-L41",
+          "version": "repo-lines-v1:sha256:0d279106152bb7c29907db5ea7a603519d7aa8a63affc4f216679125feed00d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNjgxY2VkYzRjMmUxNWU5NDMyMjg2YTg1MzMxNWM0ZmYxODI1OWVlNTQ0YjYwMjQwMzhhNjNjMGI3ODYyZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0YTkzMGRlYjhkMDFlZjQ0NmFlMGViZTlhNDA3Nzg0MjQ0ZWIwOWM3ZTNiZGNhZGFhNTBlOTEyYmJiNWI5NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NzYwYTk5NmY5YmJjOTk0MDI4YjI1MzE2YTc1YWQyOGQyYWUwYjc5MmM5MWE0MjFmN2Y1MjZjMDlhNjQ5ZDcifQ"
+        },
+        {
+          "resource": "repo://scripts/proxmox-vm-optimize.sh#L319-L326",
+          "version": "repo-lines-v1:sha256:7a8f39b3319e8b678f6bbd3397ed93689022b38b5697fc32549d4e65913404d7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJlOTU3M2ZmYzc4YjczZTc3ZGY2ZTBlMGJlMzM5ODRjNDYzOTM0MWI3M2VlNmU2NDgyYmEwMmU2ZDE2NWY1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE2NmNkNTY4NDJlYWM3NDg0ZjdhYjY2MDQyMjY2ZWVmZDM5YjUzYTYzYzM1NjM4NGIyODM0ZjVlMDdjNTc2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4MDRlNjA5ZmE5MmQzZjY4ZGNkYmE5NGQ0ZTk1NzU1YTU0ZTE3NmY0YWRlOWQxMmY2MDdiZjM1ZGVmNTNiYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac0a85f325244ac1a8758d4948fa73be",
+      "statement": "The scripts README's Post-Recovery numbered list uses blank lines between items and an indented fenced command under the third item; this documentation is within both the rumdl hook filter and configuration include list, so its formatting is part of static validation rather than evidence of successful recovery.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L43-L48",
+          "version": "repo-lines-v1:sha256:6a2a8c1629e133ba2955c0532ea269ab0ecd4e4d3e179da387ff54eab92ea2ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYxZjk5ZGI5MmFjZmE4ZWJmNTcxZGFmNTQ5ZTc2MzE5ZDA1ZTE0ODMxMDZkODdlYmMzMGQ5MGRlNTRhNDMzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIxNDg4ZGZiOTc4N2IyYzgyZmJhZGVhMDVhM2Q3MDg1MDg1MTQ3ZGQ5MmNhYjRjOWFlMWZiMTc0Y2NmYmJjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQyYzBlMzVjYzQ5MTMyYTE3MTY1OWYyYTRiMTUyMDk4M2FlNzc3MTljMzlhMjlhOTc2ZTM5YjcwNjhhYjUxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM1MTFkYTkzODQ0YTE5MDY1M2YzZmUyOTQ2NGRkNmIxMDk4NDM4ZjFlMTUyODRiZjI3OWZlNTcyMzUyYTM1ZSJ9"
+        },
+        {
+          "resource": "repo://.rumdl.toml#L4-L13",
+          "version": "repo-lines-v1:sha256:187164ffd71bb1c6909c9eb2a20aa532328ad80b8b405e8056e76ca6bc2f821e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Nzg5OWM4NzhiZjk5OGMxMTI4NTMxZWRiMGE4OWVkNDAxYzVmOTUxZGRiOTdlYmJkZDY0NzRiYTM1YmM4MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyOTZlMjU4ZTU5YmU2OTMxMTUzZDg3MDc3MDIxZmJhMjcwNDkzYWQwMTUyY2RjNGE1ZDA0ZmQwOGQ3MGU4M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZDk1MDhjNWM1OGQwOWYyNDE4Yzc3YmU2Mzc3MDYxYWFiMjMyODg2ODcxMjkzMzI1YmE0NjEzMjI0M2Y3MTIifQ"
+        },
+        {
+          "resource": "repo://scripts/README.md#L95-L108",
+          "version": "repo-lines-v1:sha256:ce7d9939b9a7422cd5d8006b7bcbd914dca0440b47d1f2400b15dee25b676e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NmIwY2Q1MzdjNzlmNjQxYTY2NzY0MWI4NWZhNGUzYWE0OTZmYTQ1NTNkYWU4NzA5NTYxNTkwYThhNjlhOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NmE1MTczMDRkYjU0MDBjY2VlMjM4Y2VhYjc5N2I1NmY1NjUzNjBiYzMwMWQwZjg3Mzc4MWE1ODE3NWRlNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiYzc4ZWNmOWMwOGUwYjQ0ZGVjZmY3MjVmZmE0MGNmZTgxOTZmMDE1OTU0ZGNhMjM3MmY4NzNjNDlhMTM1ZDgifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "at": "2026-12-20T15:11:11.206Z"
   }
 }

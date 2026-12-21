@@ -5,7 +5,7 @@ description: Destructive Talos cluster rebuild through Omni, with exact readines
 tags: [disaster-recovery, talos, omni, proxmox, gitops, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+    at: 2026-12-20T15:11:11.206Z
 sources:
   - id: openwiki-source-ad017f103f82227c6212df2f
     resource: repo://.agents/skills/omni-talos/scripts/provider-ctl.py
@@ -25,7 +25,7 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-41c698f171093946a252389b
     resource: repo://scripts/disaster-recovery.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
 ---
 
 # Destructive cluster rebuild and recovery limits
@@ -149,7 +149,7 @@ kubectl create secret generic universal-auth-credentials \
 
 Create it in another terminal with the correct cluster context and appropriate credential-handling precautions. After Enter, the script checks once more and exits `1` if the secret is still absent. There is no timeout on this human pause, no automated Infisical login, and no secret-content validation.
 
-The [scripts README](../../scripts/README.md#interactive-points) now makes this pause explicitly **conditional**: when the secret already exists, the script skips the creation prompt. Its description of unattended operation after confirmation describes the scripted prompts, not proof that a fresh rebuild can pass every gate without intervention; the missing-Cilium ordering gap still applies.
+The [scripts README](../../scripts/README.md#interactive-points) makes this pause explicitly **conditional**: when the secret already exists, the script skips the creation prompt. Its description of unattended operation after confirmation describes the scripted prompts, not proof that a fresh rebuild can pass every gate without intervention; the missing-Cilium ordering gap still applies.
 
 The script then applies `GITOPS_BOOTSTRAP` and observes ArgoCD availability and application status. Application implementation belongs to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this infrastructure repository; see [GitOps handoff](../integrations/gitops-handoff.md).
 
@@ -174,6 +174,6 @@ mise run validate:omni
 mise run check
 ```
 
-`validate:omni` validates the checked-in production and test Omni templates offline. `check` runs `pre-commit run --all-files`, including ShellCheck, shfmt, workflow linting, and an Omni-template hook that invokes `validate:omni` for matching cluster YAML. [CI](../../.github/workflows/ci.yml) runs the same `mise run check` gate, not a live destructive recovery drill. These checks do not exercise VM cleanup, CNI ordering, secret recreation, or application/data recovery, and they are separate from the script's runtime prerequisite checks. See [Validation](../testing/validation.md) for tool installation, hook scope, and generated-file exclusions.
+`validate:omni` validates the checked-in production and test Omni templates offline. `check` runs `pre-commit run --all-files`, including ShellCheck, shfmt, workflow linting, and an Omni-template hook that invokes `validate:omni` for matching cluster YAML. The current [CI workflow](../../.github/workflows/ci.yml) checks out the repository, installs quality-gate tools, and runs only the same static `mise run check` gate. It does not invoke `mise run disaster-recovery` or `scripts/disaster-recovery.sh`: a passing CI run is not a live destructive recovery drill. These checks do not exercise VM cleanup, CNI ordering, secret recreation, or application/data recovery, and they are separate from the script's runtime prerequisite checks. See [Validation](../testing/validation.md) for tool installation, hook scope, and generated-file exclusions.
 
 After failure, preserve the emitted diagnostics, determine which state already changed, and inspect Omni machines, provider logs, nodes, or ArgoCD as appropriate. **Do not blindly rerun:** there is no phase-resume mechanism, and a new confirmed run starts at deletion again, potentially destroying the partially rebuilt cluster. Resolve prerequisites and the CNI gap before attempting another drill. See [Troubleshooting](../operations/troubleshooting.md) for operational diagnosis.

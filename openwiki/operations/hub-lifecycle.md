@@ -5,7 +5,7 @@ description: Safely recover or upgrade the Omni Hub and its Tailscale sidecar wh
 tags: [omni, operations, upgrades, persistence, recovery, tailscale]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+    at: 2026-12-20T15:11:11.206Z
 sources:
   - id: openwiki-source-27572a3097a4e31b499bcd91
     resource: repo://.agents/skills/omni-talos/SKILL.md
@@ -23,7 +23,7 @@ sources:
     resource: repo://omni/omni.env.example
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
 ---
 
 # Hub upgrades, persistent state and service recovery
@@ -52,7 +52,7 @@ The checked-in image model is now:
 - Omni: `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}` in Compose. The [environment example](../../omni/omni.env.example) currently pins `OMNI_IMG_TAG=v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad`.
 - Tailscale: `tailscale/tailscale:stable`, **intentionally floating**, with no digest. [Renovate](../../renovate.json) explicitly disables digest pinning for that sidecar and manages Omni's tag and digest in `omni/omni.env.example`.
 
-Workstation `omnictl` still pins `1.9.3` in [mise.toml](../../mise.toml): this is a **checked-in mismatch**, not synchronized client/backend state. Select a matching client for the actual backend and each target hop. The Operations guide's statement that the version is pinned directly in Compose is also outdated; Compose now reads the environment variable. Repository references are **not proof of the deployed version**: record running image IDs and resolved digests before and after every operation, especially for floating `stable`, and compare them with the approved references.
+The checked-in workstation `omnictl` pin is **`1.15.1`** in [mise.toml](../../mise.toml), while the example Hub image remains **`v1.14.2`** in `omni/omni.env.example`. These are separate repository references; the live backend version remains unknown until authenticated verification. A CLI dependency update proves neither compatibility with the deployed backend nor a completed Hub deployment. Select a matching client for the actual backend and each target hop. The Operations guide's statement that the version is pinned directly in Compose is also outdated; Compose now reads `OMNI_IMG_TAG`. Repository references are **not proof of the deployed version**: record running image IDs and resolved digests before and after every operation, especially for floating `stable`, and compare them with the approved references.
 
 Compose requires explicit interpolation input:
 

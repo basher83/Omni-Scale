@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:edbb93e5be7a3c3c2c607f2def90109c5feb7c42567e92535a8b700e133c3b6b",
+  "pageVersion": "sha256:59ac0293f4526cfe92eb341c7882ce69abdc09193e00d9b13c58520fe8224216",
   "claims": [
     {
       "id": "claim_02b43a253d2541649d236907e4c761f4",
@@ -256,7 +256,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
+          "version": "repo-file-v1:sha256:1e5c348222e39f2afdd490a6dcdd398b79dda4a403dd855d6ffa178b3e79b291"
         },
         {
           "resource": "repo://.pre-commit-config.yaml#L30-L59",
@@ -278,7 +278,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:111beea477a15bad5284358830dbb58763922b39d48594021d627c34c0e5f8cd"
+          "version": "repo-file-v1:sha256:1e5c348222e39f2afdd490a6dcdd398b79dda4a403dd855d6ffa178b3e79b291"
         },
         {
           "resource": "repo://clusters/talos-prod-01.yaml#L17-L25",
@@ -333,6 +333,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "at": "2026-12-20T15:11:11.206Z"
   }
 }
