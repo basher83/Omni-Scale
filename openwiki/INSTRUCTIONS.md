@@ -9,3 +9,5 @@ Ground pages in current configuration, scripts, validation tooling, and existing
 Separate safe local checks from infrastructure-changing and destructive commands. Document prerequisites, execution context, expected outcomes, verification steps, and recovery limitations for important workflows.
 
 Prefer practical navigation for engineers over generic summaries. Link to authoritative repository files instead of duplicating long runbooks, and exclude caches, virtual environments, and agent conversation history from primary documentation sources.
+
+- **Keep page titles.** Before planning, search `openwiki/` for `^title:` and reuse each page's current title unless it is wrong or the page's scope changed.
