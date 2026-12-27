@@ -4,8 +4,8 @@ title: Quickstart and engineering task map
 description: Safe local setup and task-based routes for the Omni-managed Talos substrate, separating offline validation, authenticated inspection, and infrastructure changes.
 tags: [quickstart, substrate, mise, validation, operations]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T15:11:11.206Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:59:41.157Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -37,14 +37,14 @@ sources:
     resource: repo://scripts/disaster-recovery.sh
   - id: openwiki-source-4c56c4085c56a3ab75df5178
     resource: repo://scripts/README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:59:41.157Z" }
 ---
 
 # Quickstart and engineering task map
 
 ## Know the boundary
 
-Omni-Scale owns the self-hosted **Omni Hub**, **Proxmox infrastructure provider**, machine classes, cluster templates, Talos node requirements, and connectivity constraints through the GitOps handoff. Post-bootstrap platform applications and their operations belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this repository.
+As outlined in the [repository README](../README.md#repo-boundary), Omni-Scale owns the self-hosted **Omni Hub**, **Proxmox infrastructure provider**, machine classes, cluster templates, Talos node requirements, and connectivity constraints through the GitOps handoff. Post-bootstrap platform applications and their operations belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this repository.
 
 Start with [substrate architecture and ownership](architecture/substrate.md) for the system model. The Hub manages clusters; the provider provisions Proxmox VMs. Administrative Tailscale access does **not** replace boot-time LAN connectivity: the provider must share the Talos VMs' L2 network, and boot-time DNS must resolve Omni to a reachable LAN address. See [network and identity dependencies](concepts/network-and-identity.md).
 
@@ -72,7 +72,7 @@ This runs `pre-commit run --all-files`: syntax, shell, selected Markdown, workfl
 
 ### Keep generated documentation source-led
 
-`openwiki/` is a generated evidence index, not the source of truth. Following [AGENTS.md](../AGENTS.md), prefer source code/docs changes and the documented OpenWiki regeneration process over hand edits unless explicitly requested. The [OpenWiki update workflow](../.github/workflows/openwiki-update.yml) runs `openwiki code --update --print`; check its configuration and completed runs before relying on automatic refreshes. See [validation and maintenance guidance](testing/validation.md) for the maintenance details.
+`openwiki/` is a generated evidence index; source code and tests are authoritative. Following [AGENTS.md](../AGENTS.md#openwiki), prefer source changes and regeneration over hand edits unless explicitly requested. The [OpenWiki update workflow](../.github/workflows/openwiki-update.yml) can be triggered manually or on its schedule and delegates to the reusable workflow in `basher83/.github@main`. Check the workflow configuration and completed runs before relying on automatic refreshes. See [validation and wiki maintenance](testing/validation.md) for how the update is run.
 
 ## Inspect an existing environment separately
 
@@ -110,6 +110,6 @@ Deployment and disaster recovery are **not quickstart defaults**. `omnictl apply
 
 Three especially important review gates:
 
-- **Hub images and configuration:** [omni/compose.yml](../omni/compose.yml) consumes `OMNI_IMG_TAG` from the explicitly supplied `--env-file omni.env`; the [environment example](../omni/omni.env.example) carries the Hub's `tag@digest` value. The Hub's Tailscale sidecar intentionally floats on `tailscale/tailscale:stable`. Do not assume every service is digest-pinned or copy upgrade pins from this page: follow [Hub lifecycle](operations/hub-lifecycle.md) for environment loading, image selection, protected state, and verification.
+- **Hub images and configuration:** For a fresh deployment, use the [environment example](../omni/omni.env.example) as the starting point for `omni.env`. [Hub Compose](../omni/compose.yml) interpolates `OMNI_IMG_TAG` from the `tag@digest` in the deployment's environment file. Explicitly pass `--env-file omni.env` because this file is not named `.env`. The example records the repository's desired image, not proof of what's running. The Hub's Tailscale sidecar intentionally floats on `tailscale/tailscale:stable`. Follow [Hub lifecycle](operations/hub-lifecycle.md) for image selection, protected state, and verification.
 - **Provider image:** the provider sidecar remains digest-qualified, but the provider application still references historical `:local-fix`. Neither this reference nor the sidecar pin resolves provider deployment drift: the provider Compose comments require reconciliation with the verified deployed digest before redeployment. Follow the [provider deployment gates](workflows/deploy-substrate.md) rather than copying the README's old hostname workaround as current deployment advice.
 - **Recovery task:** `mise run disaster-recovery` invokes the script that destroys and recreates the target cluster; it is not a health check. It defaults to `talos-prod-01` and requires confirmation. Read the [recovery workflow](workflows/disaster-recovery.md) before considering it.

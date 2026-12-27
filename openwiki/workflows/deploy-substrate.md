@@ -4,8 +4,8 @@ title: Deploy the Hub and Proxmox provider
 description: Ordered first-deployment gates for Omni Hub identity, split-horizon networking, provider credentials, and live provisioning readiness. Use this workflow before applying machine classes or creating a cluster.
 tags: [omni, deployment, proxmox, provisioning, security]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:59:41.157Z
 sources:
   - id: openwiki-source-a55f3df255788cea6650baaa
     resource: repo://.agents/skills/omni-talos/references/gitops-bootstrap-issues.md
@@ -39,14 +39,14 @@ sources:
     resource: repo://proxmox-provider/config.yaml.example
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:59:41.157Z" }
 ---
 
 # Deploy the Hub and Proxmox provider
 
 This workflow takes the substrate from external prerequisites to a provider that can actually provision Talos VMs. The Hub owns management state and APIs; the Proxmox provider authenticates to Omni and creates resources through the Proxmox API. A registered provider object is **not** proof that the provider process is connected or able to provision.
 
-Use the [deployment runbook](../../docs/DEPLOYMENT.md) for detailed installation steps, but treat the checked-in [Hub Compose](../../omni/compose.yml) and [provider Compose](../../proxmox-provider/compose.yml) as configuration authority over embedded historical YAML. This is a first-install route, not a reset or upgrade procedure. For an existing installation, start with [Hub lifecycle](../operations/hub-lifecycle.md).
+Follow the [deployment runbook](../../docs/DEPLOYMENT.md) for detailed installation steps. For configuration, use the checked-in [Hub Compose](../../omni/compose.yml), [Hub environment example](../../omni/omni.env.example), and [provider Compose](../../proxmox-provider/compose.yml) rather than the runbook's historical examples. This is a first-install route, not a reset or upgrade procedure. For an existing installation, start with [Hub lifecycle](../operations/hub-lifecycle.md).
 
 ```mermaid
 flowchart TD
@@ -94,7 +94,7 @@ flowchart TD
 | `OMNI_IMG_TAG` | Reviewed Omni `tag@digest`, interpolated into the image reference. |
 | `EULA_ACCEPT_NAME`, `EULA_ACCEPT_EMAIL` | Real acceptance identity, both nonempty for a fresh install or restore without persisted acceptance. |
 
-**Image gate:** current Hub Compose selects `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`. The checked-in environment example supplies `v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad`; Renovate manages that example pin, not the deployed environment file. Inspect the local `OMNI_IMG_TAG` before deployment: repository configuration alone does not establish the running version. The Hub sidecar intentionally floats on `tailscale/tailscale:stable`, and [Renovate configuration](../../renovate.json) disables its digest pinning. Record resolved image IDs/digests for operational evidence. For an existing Hub, use [Hub lifecycle](../operations/hub-lifecycle.md) and the [upgrade procedure](../../.agents/skills/omni-upgrade/SKILL.md#preconditions), not this first-install command sequence.
+**Image gate:** Hub Compose interpolates `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}` from the selected environment. The checked-in [environment example](../../omni/omni.env.example#L12-L15) contains `v1.15.2@sha256:5aa5a3ba60a5b558f5470f8c59de449b035cf2f1a12efaf956a119d1d0b8aa8c`. [Renovate](../../renovate.json#L32-L42) manages that example pin; it reaches Compose only if the selected environment supplies that value. Check the effective image from the local `omni.env` before deploying. The example is neither live inventory nor authorization to upgrade. The Hub sidecar intentionally floats on `tailscale/tailscale:stable`, and Renovate disables its digest pinning. Record resolved image IDs/digests for operational evidence. For changes to an existing Hub, use [Hub lifecycle](../operations/hub-lifecycle.md) and the [upgrade procedure](../../.agents/skills/omni-upgrade/SKILL.md#preconditions), not this first-install command sequence.
 
 **Always supply `--env-file omni.env` for Hub Compose interpolation**, including validation, `up`, `ps`, and `logs`. Compose auto-loads `.env`, not `omni.env`; mounts, ports, image selection and command flags need `${...}` values at parse time. Current Hub Compose has **no service-level `env_file`**. Its former `env_file: omni.env` was removed; that mechanism supplied container environment, not Compose interpolation, and is not a substitute for the explicit option.
 
@@ -109,7 +109,7 @@ Validate configuration without starting or replacing services:
 docker compose --env-file omni.env config --quiet
 ```
 
-Only after the prerequisites, image choice, and quiet validation pass, deploy and observe:
+Only after the prerequisites, image choice, and quiet validation pass, apply with `up -d`, then observe with `ps` and `logs`. Unlike `config --quiet`, `up -d` can create or recreate containers:
 
 ```bash
 docker compose --env-file omni.env up -d
@@ -204,10 +204,8 @@ Machine classes pass `autoprovision.providerid` and provider-specific VM setting
 
 **Expected result and checks:** watch `omnictl get machines -w`; verify Proxmox VM creation, stable boot, green SideroLink, node registration/join, and healthy cluster control-plane components. The provider handles VM creation; manual ISO/template provisioning is not required for this route. For template validation and the distinction between offline checks and live provisioning tests, see [Validation](../testing/validation.md).
 
-**Explicit CNI gate — authenticated workstation with the new cluster's kubeconfig:** the [production template](../../clusters/talos-prod-01.yaml) disables the default CNI and kube-proxy. Once API access exists, follow the [Cilium installation](../../docs/guides/CILIUM.md#installation) and [required MTU configuration](../../docs/guides/CILIUM.md#mtu-configuration-required) before expecting all nodes Ready or installing ArgoCD. Use the guide's Talos-specific settings, including `MTU=1450`; do not wait for GitOps to install networking. Cilium is currently installed imperatively and has no managing ArgoCD Application. Without CNI, node `NotReady` and unschedulable ArgoCD pods can block the handoff.
+**Explicit CNI gate:** the [production template](../../clusters/talos-prod-01.yaml) disables the default CNI and kube-proxy. Once API access exists, use the new cluster's kubeconfig and follow [GitOps handoff: Cilium is currently imperative](../integrations/gitops-handoff.md#cilium-is-currently-imperative). Do not wait for ArgoCD to install networking: no ArgoCD Application manages Cilium. Without CNI, nodes can remain `NotReady` and ArgoCD pods can remain unschedulable. Before platform bootstrap, verify Cilium health and connectivity, nodes Ready, and effective `cilium-config` MTU `1450` as described in the handoff.
 
-**CNI expected result and checks:** `cilium status --wait` succeeds, `kubectl get nodes` reports Ready, and the effective `cilium-config` MTU is `1450`; use `cilium connectivity test` for network validation as described in the guide. Resolve networking failures before platform bootstrap.
-
-The substrate boundary ends at a reachable cluster and explicit CNI/bootstrap handoff. Continue with [GitOps handoff](../integrations/gitops-handoff.md): platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads belong to [mothership-gitops](https://github.com/basher83/mothership-gitops), not this deployment workflow.
+The substrate boundary ends at the reachable cluster and CNI/bootstrap handoff. Follow [GitOps handoff](../integrations/gitops-handoff.md#continue-in-the-owning-repository) for the transition to [mothership-gitops](https://github.com/basher83/mothership-gitops), which owns platform reconciliation, ArgoCD applications, storage/backup values, secrets integration, ingress and workloads.
 
 **Do not use historical “nuclear options” as first-install troubleshooting.** Wiping Hub storage can leave physical VMs orphaned relative to management state. Preserve data and keys, diagnose the failed gate, and use lifecycle/recovery procedures before any destructive reset.

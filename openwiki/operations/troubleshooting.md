@@ -4,8 +4,8 @@ title: Substrate troubleshooting and provider operations
 description: Symptom-driven diagnosis of Omni Hub access, DNS, Tailscale sidecars, Proxmox provider health, and Talos provisioning. Separates read-only checks from disruptive recovery and historical workarounds.
 tags: [operations, troubleshooting, omni, proxmox, talos, tailscale]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T15:11:11.206Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:59:41.157Z
 sources:
   - id: openwiki-source-d71aade7cce465c43fdef991
     resource: repo://.agents/skills/omni-talos/references/debugging.md
@@ -31,7 +31,7 @@ sources:
     resource: repo://proxmox-provider/compose.yml
   - id: openwiki-source-d8ed296e7d79fda12b730d4e
     resource: repo://scripts/proxmox-vm-optimize.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:59:41.157Z" }
 ---
 
 # Substrate troubleshooting and provider operations
@@ -145,7 +145,7 @@ Inspect UDP listeners separately for the WireGuard endpoint; `ss -tlnp` covers T
 
 Compare the [checked-in Hub Compose](../../omni/compose.yml), deployed command, and sanitized startup logs with the error. Use the current [Hub upgrade/recovery skill](../../.agents/skills/omni-upgrade/SKILL.md) for image selection, EULA startup/restore failures, and namespace recovery:
 
-- Wrong image/version or a version-gated operation: checked-in Compose selects `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`; the tag@digest lives in `omni.env` (with a Renovate-managed example in the repository). Do not assume Compose embeds a fixed Omni version. The current upgrade mechanism changes only deployed `OMNI_IMG_TAG`, keeps a per-hop environment backup, and leaves deployed `compose.yaml` alone. Upgrade one minor at a time with release-note and health gates; an unknown-flag startup error requires reviewing the command against that release, not repeated restarts.
+- Wrong image/version or a version-gated operation: [Hub Compose](../../omni/compose.yml#L32-L34) selects `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}` from the deployed `omni.env`; the Renovate-managed tag@digest in the [example environment file](../../omni/omni.env.example#L13-L15) is not evidence of what's running. Use the [authenticated backend version check](../../.agents/skills/omni-upgrade/SKILL.md#verify) and record the running image ID/digest before deciding whether a version-specific fix applies. The current upgrade mechanism changes only deployed `OMNI_IMG_TAG`, keeps a per-hop environment backup, and leaves deployed `compose.yaml` alone. Upgrade one minor at a time with release-note and health gates; an unknown-flag startup error requires reviewing the command against that release, not repeated restarts.
 - EULA startup failure, especially after restoring older state: Omni >= 1.13 requires accepted EULA state. This deployment's recovery path needs both non-empty `EULA_ACCEPT_NAME` / `EULA_ACCEPT_EMAIL` and a command that actually passes `--eula-accept-name` / `--eula-accept-email`. Checked-in Compose passes them; the skill records that deployed Compose did not at its December 7, 2026 check. Setting only environment values there is insufficient. Existing acceptance persists in Omni state; reconcile the restore's actual state and command rather than treating this dated deployment observation as permanent inventory.
 - Missing SQLite path: Compose passes `--sqlite-storage-path=${OMNI_SQLITE_PATH}`; the documented default is `/_out/etcd/omni.db`. Check configuration and storage mounts, not a new empty database.
 - Missing TUN: check `/dev/net/tun` device access and capabilities. Compose uses `devices`, not a bind mount under `volumes`.

@@ -4,8 +4,8 @@ title: Substrate architecture and ownership
 description: How the self-hosted Omni Hub, Proxmox provider, and Talos cluster divide management, provisioning, and persistent state, and where substrate ownership hands off to GitOps.
 tags: [architecture, omni, talos, proxmox, persistence, ownership]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-14T00:44:34.673Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:59:41.157Z
 sources:
   - id: openwiki-source-89ef342717cb8e187e3d6697
     resource: repo://.agents/skills/omni-talos/references/provider-setup.md
@@ -39,7 +39,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T00:44:34.673Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:59:41.157Z" }
 ---
 
 # Substrate architecture and ownership
@@ -104,7 +104,7 @@ The checked-in `talos-prod-01` template requests three control planes and one wo
 
 The template disables the default CNI and kube-proxy for subsequent Cilium installation. It includes `iscsi-tools`, `nfsd`, and `util-linux-tools`, and gives workers a shared bind mount from `/var/local/longhorn` into kubelet's `/var/lib/longhorn`. This repository owns those **node prerequisites**; it does not own Longhorn's Helm values, StorageClasses, or backup policy.
 
-Sources: [Hub Compose](../../omni/compose.yml), [provider Compose](../../proxmox-provider/compose.yml), [deployment runbook](../../docs/DEPLOYMENT.md), [cluster template](../../clusters/talos-prod-01.yaml), and [provider setup](../../.agents/skills/omni-talos/references/provider-setup.md).
+Sources: [repository ownership boundary](../../README.md#repo-boundary), [Hub Compose](../../omni/compose.yml), [provider Compose](../../proxmox-provider/compose.yml), [deployment runbook](../../docs/DEPLOYMENT.md), [cluster template](../../clusters/talos-prod-01.yaml), and [provider setup](../../.agents/skills/omni-talos/references/provider-setup.md).
 
 ## Desired state is not deployed state
 
@@ -115,17 +115,17 @@ Sources: [Hub Compose](../../omni/compose.yml), [provider Compose](../../proxmox
 | Cluster | Machine classes plus `clusters/talos-prod-01.yaml` describe desired VM policy and cluster topology. | `omnictl apply` installs classes; `omnictl cluster template sync` submits cluster intent. Read live machine and cluster status afterward. |
 | Platform | This repo documents substrate prerequisites and the handoff. | `mothership-gitops` owns bootstrap, ArgoCD app waves, Longhorn configuration/backups, External Secrets, Tailscale Operator manifests, ingress, monitoring, and workloads. |
 
-Omni's image is indirect: Hub Compose uses `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`, while the Renovate-managed [environment example](../../omni/omni.env.example) supplies the intended tag and digest. Compose must be invoked with `--env-file omni.env`; it does not automatically load that non-default filename. Updating the example alone does not update the deployed environment or recreate a container.
+[Hub Compose](../../omni/compose.yml) uses `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`. The Renovate-managed [environment example](../../omni/omni.env.example) selects Omni `v1.15.2` by tag and digest. To use the deployed `omni.env`, invoke Compose with `--env-file omni.env`; Compose does not automatically load that non-default filename. Updating the example changes neither the deployed environment file nor the running image. Check the deployed file for the configured value and inspect the running container separately for the actual image.
 
 | Service | Checked-in image intent | Resolution boundary |
 |---|---|---|
-| Omni Hub | `${OMNI_IMG_TAG}`; example value `v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad` | The supplied environment determines the image; the example is not live inventory. |
+| Omni Hub | `${OMNI_IMG_TAG}`; example value `v1.15.2@sha256:5aa5a3ba60a5b558f5470f8c59de449b035cf2f1a12efaf956a119d1d0b8aa8c` | The deployed environment selects the image for Compose; the running container establishes what is live. |
 | Hub sidecar | `tailscale/tailscale:stable` | Intentionally floating; `renovate.json` disables digest pinning for this sidecar. |
 | Provider sidecar | `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` | Digest-constrained despite the `latest` channel label. |
 
 The Hub lifecycle skill and Compose agree that the Hub sidecar floats on `stable`; **the two sidecars are not both pinned**. Record resolved image IDs/digests during an actual change. These repository references do not establish deployed images or imply changes to network namespaces, health dependencies, published ports, or state mounts.
 
-The provider process itself still uses `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` **without a digest constraint**. This is an explicit **desired-state reconciliation gap**: current provider guidance says the hostname workaround was superseded upstream by NoCloud metadata delivery. [AGENTS.md](../../AGENTS.md) records a deployment observation of upstream `:latest` under Compose project `omni-provider`, rather than the checked-in `:local-fix`; that is a recorded observation, not a current runtime check. Neither unqualified `latest` nor `local-fix` proves image contents or compatibility. Compare the actual running digest with source/build metadata and review provider/Omni compatibility before replacing it. Do not overwrite the deployed stack blindly from the repository.
+Checked-in provider Compose still references `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` for the provider application **without a digest constraint**. This is an explicit **desired-state reconciliation gap**: current provider guidance says the hostname workaround was superseded upstream by NoCloud metadata delivery. [AGENTS.md](../../AGENTS.md) records a deployment observation of upstream `:latest` under Compose project `omni-provider`, rather than the checked-in `:local-fix`; that is a recorded observation, not a current runtime check. Neither unqualified `latest` nor `local-fix` proves image contents or compatibility. Compare the actual running digest with source/build metadata and review provider/Omni compatibility before replacing it. Do not overwrite the deployed stack blindly from the repository.
 
 Some descriptions still lag configuration: AGENTS' overview calls Tailscale authentication even though the Auth0 configuration and lifecycle guidance distinguish user authentication from network access. Older README advice that a patched provider build is mandatory is historical, not a safe redeployment instruction. Use Compose for checked-in service intent, credential/configuration inputs for their respective identities, and fresh read-only inspection for runtime facts.
 

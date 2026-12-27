@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:415253d44df37fcdbbe5a5e1875f6f1dfaf3a3feebdca9f0294e9c1c43a41178",
+  "pageVersion": "sha256:8d63b12d081a1ad68edac558c7678e6c3d09a341a8281ad6f347044a27d66ebc",
   "claims": [
     {
       "id": "claim_f2b1e539b080415dbeb437bafd708493",
@@ -74,7 +74,7 @@
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+          "version": "repo-file-v1:sha256:4100fd180a18692ae78bba5f232247af26c1f5d27e5ed5b7121d425fe31022f7"
         }
       ]
     },
@@ -228,23 +228,27 @@
     },
     {
       "id": "claim_3ec0536f59aa489d9d681fca20a64724",
-      "statement": "Hub Compose selects ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}; omni/omni.env.example supplies v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad as a Renovate-managed example pin, while the deployed local omni.env determines the selected image and repository configuration does not establish a running upgrade.",
+      "statement": "Hub Compose selects ghcr.io/siderolabs/omni:${OMNI_IMG_TAG} using the selected environment. The Renovate-managed omni/omni.env.example pins v1.15.2@sha256:5aa5a3ba60a5b558f5470f8c59de449b035cf2f1a12efaf956a119d1d0b8aa8c, but that pin only reaches Compose when the selected environment supplies it. The example is neither live inventory nor authorization to upgrade an existing Hub.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md",
-          "version": "repo-file-v1:sha256:2b8163faa2abae755cd0410c4bc87cc6f9521d392da6b2a143855d251e8e9090"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L11-L28",
+          "version": "repo-lines-v1:sha256:356b8f5e41aa8f43ddc06ab4fc30f82f7fd1d1714026974b15c54aa03fb42d1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZjE0YWMyYjA1N2I0YzdjOTdmNzg5OWI5ODg2MDc3OWM4MTY5ZDdhMmJkMDI3OWJjMzJjYTQzMDZlY2ZhMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNmRiY2UzNGQyMjU0NDAwOGY3ZjM2YzNiMWM3NTAxNGI3MjY4OGQ4MjVjM2Y5ZDMwN2VmM2YyZDFjNTQ4MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNGM5NzdmNDViZjQxMzUxZjg4YjNlOGQyMWM4YmQwYmYzNjEzN2U4MjM4ZWI4YzcyN2RjYjhiNzI3MjU4ODcifQ"
         },
         {
-          "resource": "repo://omni/compose.yml",
-          "version": "repo-file-v1:sha256:a5239556c6656f9c96f1b779ef2648dc8fc5e08673c83edab48a069f8f4e46ea"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L87-L95",
+          "version": "repo-lines-v1:sha256:e5b8b5fed129904e490702dc88d2af64791639fbcbc16531c48f36b1d720d8bf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGE5ZGYzMzI1OGM5NGRiZjE3MWExZmRjMDVjNjhjNTI2NDRiZTVlM2IwM2U5ZDNkZjY5OTZiY2Q4NjY0ZmVmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkwNzUwMDM3MjE0OGRjYWYxYTY1NDk3Zjk2MzM1MTlhYTlmNDFjZDllNWM2YmQ4ZGY4ZDczMjFhYzg4YjQzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjVhZWZiNjhiMTA4NzA4MDgwNmE2YzY5ZGM0YTI0MTRiMGI0MDBkZjljZGEwZTZjOWQ5YmZkM2FkZjM1MDZiMCJ9"
         },
         {
-          "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+          "resource": "repo://omni/compose.yml#L31-L36",
+          "version": "repo-lines-v1:sha256:310153d042274e1065ea61db22e74c6d6b167346140c833069a4aa02a93e920c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZkZDU1ZWYyYWUzY2E2NzRhNGMzYTU2ZGFiMzRmODkwOGQ3NDA0MzIzZGI1NGVhZGRjNGU0Y2YxODllOGZjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFhNDhkYTk3YzBiOGM5ZWNlZmFkMzcxMmMzNDUzMjA3Y2NjYzZhMzZlOTBhYmNiYmQyNTc3YTg1ZjVhNzc1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM4OTdlYjk0YjlkYjExMTU2YzAyMTI0MTdkZmI2MzRkNWVjMGY4NzFmOGM1N2EzNzJkYTQzZDczNmRkMDQ4NiJ9"
         },
         {
-          "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:754e32cf4c1151b9aa32a0f4e844007ede47dce1e8c5cb69cfd045c146cf7aa0"
+          "resource": "repo://omni/omni.env.example#L11-L16",
+          "version": "repo-lines-v1:sha256:3ae88d8e0323f4bd480c2a356722290fc4f8249a2f7714ff9a8f8efb6e8ee20f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY5M2JmNzcwYzQwMWE1YzNiZTczNGUxZTE5ODgyODgyYjMyNGE2OWE0ZDEzN2YxOWNhOWMyOWI1NmI4NGQ3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE5N2Y4Mzk1ZWY5NWE2YmNmYWYzZjg2NGE2YWYzZGMwNWVlN2NjMGQwZjQyZTRiZjNlNTA2MjY5ZTJjY2VlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM3NDhkYzE2ZmVhZjRhZDI1MGZjNTYxMzZjN2YyMjk5NzQwNzcxM2NhZDdhZWQ0YjE5MWIwZGQwYzBlZWNkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYyMWMwMmIzMTI1ZWNkYmEyZWZlM2JmOGI0ZTA4OTNmMWIzZjY0NmIwOGQwOTFmMTQ5NmFjY2VkMDFmZjljNSJ9"
+        },
+        {
+          "resource": "repo://renovate.json#L32-L43",
+          "version": "repo-lines-v1:sha256:1e1fa303dbc2e4bdce3f8f84f41c9598c3c54cad37bb300e9c22b84f3529c1d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YzAzZDUxMDk4ODkzYTY5M2QzNDRlOTQzNmE0YTFjYTAzODc5ZTQxNDk2M2QyMTg3NTRhODY4ZDQ0MDhlMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwODZjYjFlYzQ2ZDA3Y2FlMGZiYzdlMDNkMzJkN2RmYTFmZTEwZDhiYzQ1NGNiZDJjOTk1NDMzYzQxZWY0ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YzdkNTczNjhmZjc5YWQ0ZDM5ZmZmYWUzMTE4MTZiNzUyMjJjNmE5YTMwNzhlYzE0M2U3OGU3MGM5YTgyNDYifQ"
         }
       ]
     },
@@ -280,7 +284,7 @@
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+          "version": "repo-file-v1:sha256:4100fd180a18692ae78bba5f232247af26c1f5d27e5ed5b7121d425fe31022f7"
         }
       ]
     },
@@ -298,7 +302,7 @@
         },
         {
           "resource": "repo://omni/omni.env.example",
-          "version": "repo-file-v1:sha256:7297b7ad439f8e369b45097449c4aca834147d84a65f72d4c17772ced4a20ae0"
+          "version": "repo-file-v1:sha256:4100fd180a18692ae78bba5f232247af26c1f5d27e5ed5b7121d425fe31022f7"
         }
       ]
     },
@@ -346,7 +350,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:59:41.157Z"
   }
 }
