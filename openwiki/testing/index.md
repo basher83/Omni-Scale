@@ -1,3 +1,3 @@
 # Files
 
-- [Local checks, CI and infrastructure verification](validation.md) - The repository's static quality gate, its coverage limits, and safe validation routes for infrastructure changes. Separates offline checks from authenticated inspection, provisioning smoke tests, and destructive recovery.
+- [Local checks, CI and infrastructure verification](validation.md) - Explains the static local and CI gate, offline cluster-template and Compose checks, and what needs authenticated infrastructure verification. Documents the separate generated-wiki workflow caller.

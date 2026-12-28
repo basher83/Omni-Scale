@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1a4255f51cfd7ed6820358f1aac125fc56839dbdcbadb30196300b749a95614a",
+  "pageVersion": "sha256:d2c2469df12c179f12c53fcdf43cc9983fa3feca4a4d0f283bda3e1b78a6f82b",
   "claims": [
     {
       "id": "claim_6978679fbed74cdfbe82280e34528baf",
@@ -424,19 +424,19 @@
     },
     {
       "id": "claim_a99aa6bc2dce4bde9525be72442bb8c8",
-      "statement": "Hub Compose selects ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}, with the Renovate-managed tag@digest example in omni/omni.env.example rather than a fixed version embedded in Compose.",
+      "statement": "Hub Compose selects ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}, taking the deployed tag@digest from omni.env rather than embedding a fixed version; omni/omni.env.example declares a Renovate-managed example pin, not the running image identity.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L18-L22",
-          "version": "repo-lines-v1:sha256:fa492e424f2523935da3d9b16d39ace14fa099bea88ae26fd3bef682d631d8b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk0NTc1YWYyZDczZDlmODgyZDBmZTk1NGUwZGIzYTU5YWUyOTg0OGU3MzkyYmRlZmM5NTFjODhlYjkxNDFmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlMGE0MGI5M2ZhMTM3YTI2MjQ5ZGY5ODQ5MGIyNGJlZjY5ZjAxMmMyOWUzNzI0ZDExMTkxZDQ4YzE4NjUyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjJlYWYzMGFhMmY1YWMxYzA3YTc0OTU1ZjRjYTA4MzdlMDE5YWM2ZmJmM2JmZGM2Yzc1NjcyYmU0MmM1MmViMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMyMzA1Y2JmOWQyYmYxNjRlYWQzZjk1ZWJkZDk4ODIyZjMxMTE4NzZiNDBkMDVmM2FjZTIzYWExMDI4M2YzMCJ9"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L18-L29",
+          "version": "repo-lines-v1:sha256:ea8425df54af25fb0324443afa55d0c28e8727b6ec16106c9ed38b901676352b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NDU3NWFmMmQ3M2Q5Zjg4MmQwZmU5NTRlMGRiM2E1OWFlMjk4NDhlNzM5MmJkZWZjOTUxYzg4ZWI5MTQxZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNWIxMzQzY2VlYjkyMGViZDVjZGVlYWJiYmU3MDk5Mjc0ZDY0ZGQ5MzAxNjcxMTRkODc3YjUzMzFkNjM0MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZWFmMzBhYTJmNWFjMWMwN2E3NDk1NWY0Y2EwODM3ZTAxOWFjNmZiZjNiZmRjNmM3NTY3MmJlNDJjNTJlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYzgzMGQ5N2FmNTFjODgzMWY1ZjMxNzk5MGYyOGI4MzU3M2Y1YTNiMDc1NGI5YTUzNWJkZmJiNTNjMGVlNzUifQ"
         },
         {
           "resource": "repo://omni/compose.yml#L32-L34",
           "version": "repo-lines-v1:sha256:d7a80ed4319a91b7c087da21b3fcfd4ff249fb9f73c46f8596a0c4fbc359fdff:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZlOTMxMmFiZmZlZGYzMTVjZDcyODcyMzZlZGNmZGQyOWM4MGMxNjgwMTBlOWYwOGQ2Y2ZiOWEwNGFhNDE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmOGM5MTIzYmE2NzRhNjhlNzY2YjVlN2EwMzg5ZmMzOTIxZDRkNzI0YzAwYTQ0ZmEwNThhNzA4MTNjNjcyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY5YWY5ZDY2MzY0NjUzZDNlMjI5NjUyZWIzN2I0NjQxYzI5Njk4MDQyZTRkNmFjYmFkYzBjZjczYzE4MDI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZmNmQ1YWQ2ZTk1Y2UwMzg2MTQzYTI0YWI1ZDRkMjUxNTQ4YTgwNzliNDJkOTZjY2UxMDliN2IzYjM5YmZmOCJ9"
         },
         {
-          "resource": "repo://omni/omni.env.example#L14-L17",
-          "version": "repo-lines-v1:sha256:50659f7698519dd7f93197cb7285bac201178a89525cabaa30d714b110052146:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTdiODBkODFlN2RjMjZjMDMyYWZlY2Y1NWQyMDZiMTkxOWMyY2JiNzFmZjdjMDQ1M2ViMTkxYjJiMzE5ZGI1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE1NDMyNDczYWE2NDdjMTFiOTU0OTdlMTlkMWNiNDhjZmU4MGI3NmZhNGZjNDg4OGNkNTMxZWY4YWE0OGYxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY5OTYxYzBkOTkzODFmOTlkOWM2ZTNjN2I4ZDA1MzQwNDBkZTE2M2I0YzU5OTAyOGFhODAwM2E2Yzk4YmY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzViNDg0NGQwMjBkMThmOWIwNTY0ZjEyN2I1OTRkMWFmNDI4NGY3NzUxNzAyN2NjZTFlNzY4YmZjOWQyNTI3NyJ9"
+          "resource": "repo://omni/omni.env.example#L13-L15",
+          "version": "repo-lines-v1:sha256:ac34719ed6898599caf7b3fcc9b408a2feda84be4c7e77ce881e32b1c3a5f59e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY5M2JmNzcwYzQwMWE1YzNiZTczNGUxZTE5ODgyODgyYjMyNGE2OWE0ZDEzN2YxOWNhOWMyOWI1NmI4NGQ3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA1MzdjMzNmYTkyYTQ3ZDVmZWY0MDRmODBjMGZjM2MyNzZiMDhjMWVhZGQ0Y2QxYzY2NDJjOWIwNDhkMzg3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI1MDJlN2JmNmVkN2IzMjI4NmJiMmI2Mzc5OGY5YjFiYTE0YjhhZWJmNTU1OTk4OTExNGQ0MjZkMjA3ZTFkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ0NWVkOTcwYTdkZWNmOTNmNGYzNjgyNGNjMDhlZTM0MDExNDA1MTcxMjhkZDg4NjAyNzVjYTIzYmZjMzRkMCJ9"
         }
       ]
     },
@@ -499,10 +499,28 @@
           "version": "repo-lines-v1:sha256:65c3ad6bef2d8953cad4e746418c6a8c3e2eee1f6b84aaa3152cc296822db201:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMTRjMzM1MTZkNWZhYTEwYWYzMjQzODkyY2QzZDhhNDgxMDBlODBjNmQwYWE4YTdmNWVlZWQxMmNhM2M0MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YzE3NTMyZTUyMGFkZGUwYTFkNzZmZjJhMTlmNjc1YjI4NDBhMTQwZGVlZmZiNzRjN2JiYThiNjRkMTJmMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMTU3ZWZjNjg2NmQ0YTNmMzJkNjdkMDJhZjg3ZTAyYTU3MTExYzg4N2IzNDU2ZjQyYTVkYTczNGVlNmMzZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0ZTI1YzBjNTUxYmM3MmEwYjBiMDk1Yjc1MGI2MWUzOGRkMjUzY2Y4ZDBkMDRiMzI3Y2YwYzdjZmIyZWZlM2YifQ"
         }
       ]
+    },
+    {
+      "id": "claim_49900a9876e74dd4a895db11c355236e",
+      "statement": "For version-gated Hub triage, the upgrade procedure reads the actual backend version through the authenticated Omni sysversion resource and records resolved image IDs or digests separately from the desired image reference.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L11-L15",
+          "version": "repo-lines-v1:sha256:8fc5c21d8c0c6e509baf395e552bdcf85a4eadc179ba9ac938888073fcb2a744:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ2NGVlOTk4YTM0OWUxZDU1M2ZlNTRkOTY3ODNmZDcxYWI0NzVjMjAzOTQyOWUxYTgyY2EwZTljOGRlYjE0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2ZGJjZTM0ZDIyNTQ0MDA4ZjdmMzZjM2IxYzc1MDE0YjcyNjg4ZDgyNWMzZjlkMzA3ZWYzZjJkMWM1NDgxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA5MmQxMTY0YmU1NGI2ZThiMTk3MDE5N2UxYjEzY2UyYWM5Y2JlYWJlMjg3ZmQ2ZWJjZTg5ZWZiZWEwY2FmNSJ9"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L124-L132",
+          "version": "repo-lines-v1:sha256:bad554847d0a605ed22d10834659669d697f80ec4753c63017f12b68668ec0d7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2QzOGI2NmY4NGJjODNkNTg5ZDcwNjZjMWUwYjhkYzg4M2Q5MzdkZjQzOTg0OGRjZmMzOTllYjA2YzUxN2UxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJmODJkOGRmNDIxMDI0ZjJkNGQ2YTJhOTAyYWNjMzU1YTM4MDQ2Njc4NjZkYWRiZjVkMDRlMTBiNzYyM2FhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFhMmQ0MWE3ODhjZmMzZmY3MDIzMzY0NmJlNjYxMjNhYjQ0ZTE5YmNjNjc1ZmU1ZGYyYTRlZTgyOTU5MzAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNhYTliNWIwYjFlODEyNzU3Y2VmNTliMDgwZTVmZWVmNWRkNjhlZDMxMTI3NWQ3MTlhOGFjNWJlM2U4YzE0NSJ9"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L19-L22",
+          "version": "repo-lines-v1:sha256:28e5711e30b7eaa0150651571b1142f5552597834678d5248ca1c51ae8351c81:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlMGE0MGI5M2ZhMTM3YTI2MjQ5ZGY5ODQ5MGIyNGJlZjY5ZjAxMmMyOWUzNzI0ZDExMTkxZDQ4YzE4NjUyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA5MmQxMTY0YmU1NGI2ZThiMTk3MDE5N2UxYjEzY2UyYWM5Y2JlYWJlMjg3ZmQ2ZWJjZTg5ZWZiZWEwY2FmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGMyMzA1Y2JmOWQyYmYxNjRlYWQzZjk1ZWJkZDk4ODIyZjMxMTE4NzZiNDBkMDVmM2FjZTIzYWExMDI4M2YzMCJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-20T15:11:11.206Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:59:41.157Z"
   }
 }

@@ -4,8 +4,8 @@ title: Hub upgrades, persistent state and service recovery
 description: Safely recover or upgrade the Omni Hub and its Tailscale sidecar while preserving storage, encryption material and tailnet identity. Covers compatibility gates, deployment reconciliation, consistent backups and authenticated recovery verification.
 tags: [omni, operations, upgrades, persistence, recovery, tailscale]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T15:11:11.206Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:59:41.157Z
 sources:
   - id: openwiki-source-27572a3097a4e31b499bcd91
     resource: repo://.agents/skills/omni-talos/SKILL.md
@@ -23,12 +23,12 @@ sources:
     resource: repo://omni/omni.env.example
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T15:11:11.206Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:59:41.157Z" }
 ---
 
 # Hub upgrades, persistent state and service recovery
 
-The executable authority for this procedure is the current [omni-upgrade skill](../../.agents/skills/omni-upgrade/SKILL.md). Re-read it before execution: this page explains the safety model and verification boundaries, not a replacement automation entrypoint. [Operations](../../docs/OPERATIONS.md) delegates Hub upgrades to that skill and cluster rollouts to `omni-update-rollout`.
+The executable authority for this procedure is the current [omni-upgrade skill](../../.agents/skills/omni-upgrade/SKILL.md). Re-read it before execution: this page explains the safety model and verification boundaries, not a replacement automation entrypoint. [Operations](../../docs/OPERATIONS.md#L230-L241) delegates Hub upgrades to that skill and cluster rollouts to `omni-update-rollout`.
 
 A Hub upgrade is **not** authorization to upgrade Talos or Kubernetes, replace a tailnet device, or destroy and rebuild a cluster. Hub versions gate the Talos and Kubernetes versions Omni accepts; establish backend support before changing cluster templates. See [cluster changes](../workflows/cluster-changes.md) for that separate workflow.
 
@@ -45,14 +45,14 @@ The skill records `ansible` access as verified on 2026-12-07; that is a reposito
 
 The deployment directory is **not a Git clone** according to the upgrade skill. Editing [repository Compose](../../omni/compose.yml) does not deploy it, and a blind copy can destroy intentional deployment differences. First compare rendered deployed and repository configuration in memory, emitting only relevant non-secret differences. Refresh container IDs, resolved image IDs/digests, mounts, network attachments, health and restart counts; check for concurrent work.
 
-**Ordinary upgrade hops change only `OMNI_IMG_TAG=<tag>@<digest>` in deployed `omni.env`.** The recorded operator decision is to keep a per-hop copy of `omni.env` and leave deployed `compose.yaml` alone. The skill records that rendering main's Compose against deployed environment values matched deployment except for empty `--eula-accept-*` flags. Do not turn routine reconciliation into permission to overwrite Compose. Exceptional command changes, including removed flags or restore-time EULA flags, require an explicitly reviewed delta reconciled against deployment before transfer under the deployed filename. Commit, push or merge only within the approved publication scope.
+**Ordinary upgrade hops change only `OMNI_IMG_TAG=<tag>@<digest>` in deployed `omni.env`.** The recorded operator decision is to keep a per-hop copy of `omni.env` and leave deployed `compose.yaml` alone. The skill's 2026-12-07 comparison found that rendering main's Compose against deployed environment values matched deployment except for empty `--eula-accept-*` flags. That comparison is historical evidence, not current inventory. Do not turn routine reconciliation into permission to overwrite Compose. Exceptional command changes, including removed flags or restore-time EULA flags, require an explicitly reviewed delta reconciled against deployment before transfer under the deployed filename. Commit, push or merge only within the approved publication scope.
 
 The checked-in image model is now:
 
-- Omni: `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}` in Compose. The [environment example](../../omni/omni.env.example) currently pins `OMNI_IMG_TAG=v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad`.
+- Omni: `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}` in Compose. The [environment example](../../omni/omni.env.example#L14-L16) pins `OMNI_IMG_TAG=v1.15.2@sha256:5aa5a3ba60a5b558f5470f8c59de449b035cf2f1a12efaf956a119d1d0b8aa8c`.
 - Tailscale: `tailscale/tailscale:stable`, **intentionally floating**, with no digest. [Renovate](../../renovate.json) explicitly disables digest pinning for that sidecar and manages Omni's tag and digest in `omni/omni.env.example`.
 
-The checked-in workstation `omnictl` pin is **`1.15.1`** in [mise.toml](../../mise.toml), while the example Hub image remains **`v1.14.2`** in `omni/omni.env.example`. These are separate repository references; the live backend version remains unknown until authenticated verification. A CLI dependency update proves neither compatibility with the deployed backend nor a completed Hub deployment. Select a matching client for the actual backend and each target hop. The Operations guide's statement that the version is pinned directly in Compose is also outdated; Compose now reads `OMNI_IMG_TAG`. Repository references are **not proof of the deployed version**: record running image IDs and resolved digests before and after every operation, especially for floating `stable`, and compare them with the approved references.
+The workstation `omnictl` pin remains **`1.15.1`** in [mise.toml](../../mise.toml#L26-L26). Neither this pin nor the Hub example proves rollout or client compatibility. Verify the live backend version with the authenticated `sysversion` read below, and independently record the running containers' image IDs and resolved digests before and after each change. Use each container's image ID to look up its repository digest, not the tag alone; the local `stable` tag can move without changing the running container. Compare the running image evidence with the approved references, and select a client that matches the actual backend API and each target hop. The Operations guide's statement that the version is pinned directly in Compose is outdated; Compose reads `OMNI_IMG_TAG`.
 
 Compose requires explicit interpolation input:
 
@@ -95,7 +95,7 @@ Compare removed CLI flags with both deployed and checked-in `command:` blocks. F
 
 The skill records EULA acceptance in Omni state on 2026-07-20. Omni >= 1.13 requires accepted EULA state to start; ordinary hops with that state do not need a Compose rewrite. A restore from older state can lose the acceptance and therefore has a different gate.
 
-The checked-in Compose passes `--eula-accept-name` and `--eula-accept-email` from `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL`. **Deployed `compose.yaml` is recorded as not passing those flags.** Setting the environment variables alone does nothing in that deployment. For an older-state restore, explicitly reconcile and approve a Compose command change that passes both flags and provide non-empty acceptance values in `omni.env`. Omni 1.13+ also supports an `eulaAccept` config-file field, but that is not the configured mechanism here. Do not silently copy repository Compose as part of a routine image hop to address this exceptional case.
+The checked-in Compose passes `--eula-accept-name` and `--eula-accept-email` from `EULA_ACCEPT_NAME` and `EULA_ACCEPT_EMAIL`. **The skill records deployed `compose.yaml` as not passing those flags.** Check the current deployed command before restoring; setting the environment variables alone does nothing if the flags are absent. For an older-state restore, explicitly reconcile and approve a Compose command change that passes both flags and provide non-empty acceptance values in `omni.env`. Omni 1.13+ also supports an `eulaAccept` config-file field, but that is not the configured mechanism here. Do not silently copy repository Compose as part of a routine image hop to address this exceptional case.
 
 ## Protect state before changing containers
 

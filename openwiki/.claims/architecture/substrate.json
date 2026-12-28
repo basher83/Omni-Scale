@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:afe46b8b857cf7bcc1120bc946b80c9b0347893ed44fded42a3292a582f3a5ac",
+  "pageVersion": "sha256:658c26ccedfc2a6a79981aa9b88de7ae27ccf6bbcfdc8e00632f5c637442826e",
   "claims": [
     {
       "id": "claim_344a0960ce6c4699b4c313a0f59c6dcd",
@@ -140,27 +140,31 @@
     },
     {
       "id": "claim_d1f27060dccb473f8a9f8d9b7f578490",
-      "statement": "Repository image intent is not live inventory: Hub Compose resolves Omni through OMNI_IMG_TAG, whose Renovate-managed example is v1.14.2@sha256:aac37fed053b1a99646b90c355bea3b8c623ea314477d3e44033ccbd2ca7bdad; its Tailscale sidecar intentionally floats on stable with digest pinning disabled, while the provider sidecar remains latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4. The undigested provider local-fix reference remains a reconciliation gap, and its historical hostname workaround was superseded upstream by NoCloud metadata delivery.",
+      "statement": "Hub Compose resolves `ghcr.io/siderolabs/omni:${OMNI_IMG_TAG}`; Renovate manages the example value `v1.15.2@sha256:5aa5a3ba60a5b558f5470f8c59de449b035cf2f1a12efaf956a119d1d0b8aa8c`. That checked-in selection does not change the deployed `omni.env` or establish the running image; the deployed environment and the running container must be checked separately.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L49-L76",
-          "version": "repo-lines-v1:sha256:99a0ebb49e3887e8aed98f05882f553b3f1d4def89378212a736d6cfbe5de3d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZTE5Nzk3ZGNhMmJiNzcyODczNjVmMjBhZGZhZDdhYzM2ZGZmMmU5ZWJiZGY3ZGZkZDVmODg4YmZkNmUwNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNWM4NWJjMDcwMDQxZTY3ZGQxOWU4NDBjYzVlYjgwYWRkMTE1ZWE3ZWQ1NTA2ZmQ1YzA4ZTQ0ZDEzYmM2ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMTgwN2NmOTZkNzJhYzcyYzJjNWM1MGRjOGJiMTk1OGQwMmVlZjFlMDYxYjQzODIyZTVlMTIyMTViODY3OGIifQ"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L18-L29",
+          "version": "repo-lines-v1:sha256:ea8425df54af25fb0324443afa55d0c28e8727b6ec16106c9ed38b901676352b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NDU3NWFmMmQ3M2Q5Zjg4MmQwZmU5NTRlMGRiM2E1OWFlMjk4NDhlNzM5MmJkZWZjOTUxYzg4ZWI5MTQxZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNWIxMzQzY2VlYjkyMGViZDVjZGVlYWJiYmU3MDk5Mjc0ZDY0ZGQ5MzAxNjcxMTRkODc3YjUzMzFkNjM0MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZWFmMzBhYTJmNWFjMWMwN2E3NDk1NWY0Y2EwODM3ZTAxOWFjNmZiZjNiZmRjNmM3NTY3MmJlNDJjNTJlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmYzgzMGQ5N2FmNTFjODgzMWY1ZjMxNzk5MGYyOGI4MzU3M2Y1YTNiMDc1NGI5YTUzNWJkZmJiNTNjMGVlNzUifQ"
         },
         {
-          "resource": "repo://omni/compose.yml#L1-L33",
-          "version": "repo-lines-v1:sha256:b53b3e336151af37dfa8abcb1334e07e481baed8d5acd095a7f3442632c79396:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNDU2YzVlZTQ1NmEzMjNjNDE1NzVjZDA4OTE2ZWY3M2JlZTEwYWUwNDgyMGI2OTg2ZWU5MTc2OGRlNDI2MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllZDFjODcxZGVmYzY0YWQxYTdhNjZhYTM0M2E5Y2MxN2IzYmIwZjM5M2Y1MjgwYjhkZDk3ZTQ0MDliMWEzY2IifQ"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L57-L60",
+          "version": "repo-lines-v1:sha256:5debbe5f5e6835146670fab5f9cf27215b5617285917d6f366dc937c96577b6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY0NmFhMjdlOWFmN2ZmMmNhMDg0ZDY4NWM0YjRhZDE5MGI1NzUwY2MyMThiNjhlYWEwMjU2OWU1NWU2NjZhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzA4NmJhYjc2NTY5ZTM0NWFhMDIxOTI2ZDNlYTA5MzZkNjY2NjQyNDA5ODljNjQ4MzU3ZjYzMWY5MTc4MTMyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2E1Mjk4NTM1Mjk4NzI0ZjA4M2VkNjMzNWIwZGU5MDc1OWI0OTlkMzgwOTFlNjk5Yjg5ZjM4MDZmYzUxYjNhMCJ9"
         },
         {
-          "resource": "repo://omni/omni.env.example#L11-L16",
-          "version": "repo-lines-v1:sha256:bef7045e0e6774ab2e5af515f90153d1ead99c2ad97d9ddcebc2fbf78648ddab:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY5M2JmNzcwYzQwMWE1YzNiZTczNGUxZTE5ODgyODgyYjMyNGE2OWE0ZDEzN2YxOWNhOWMyOWI1NmI4NGQ3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI1YzM4ZjRjODY4MGE4YzNmMTU3ZWE3ZmU0NTEyMDdjNmJiMzBjNGIyZTMxNTg0N2U3ZjUxNGRkYWUzMjk0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM3NDhkYzE2ZmVhZjRhZDI1MGZjNTYxMzZjN2YyMjk5NzQwNzcxM2NhZDdhZWQ0YjE5MWIwZGQwYzBlZWNkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzYyMWMwMmIzMTI1ZWNkYmEyZWZlM2JmOGI0ZTA4OTNmMWIzZjY0NmIwOGQwOTFmMTQ5NmFjY2VkMDFmZjljNSJ9"
+          "resource": "repo://.agents/skills/omni-upgrade/SKILL.md#L84-L92",
+          "version": "repo-lines-v1:sha256:6e77727bc2295cb948f8c5eeece11475f87e949b2c707d30a56ae5e60e18d4cc:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFkY2IxYzM4OGYyMmExMDg0YzVlMGY3MTc3ZGExYTVjNzMwYmU5OTZjZGYzNjZjNjc1OGU3YzM0NzA1YzczYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzViMTRkNjQzOGIzNTAyZjQ2YTlkOTczZDkxM2EyNDUxMWFmMmVmZDdmMzQ3OGIxNzU0NTMxMWRmZjEwNzQyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWYyNTE1OWI5MDgyYTI3NDA4ZmFmMTdkMmRlNTQzZGM4OGE3ZmFlMmVjZDYyODViMzkyOTVlODU3ZmUxNWE4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTgxMzUyMGFlZmNiZGMzOWRlNTYwYTFjMWY4ZDUxMGU1NzBiMjlmYmY0MzJjYWY4MTE1OTJkZThhMDdhNDFlOSJ9"
         },
         {
-          "resource": "repo://proxmox-provider/compose.yml#L1-L31",
-          "version": "repo-lines-v1:sha256:2136cf854eec2da9acbe83c566a2c7acc5b16c469d763dc40f9f2ef8f97c9db4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzNmY2NkYzk5ZWE4MzU5NjdjN2RlZTdlZmJlZDFmM2NhODcyNjBkOTI5MzE4NTBmZGQ2NmRhOGNiMTJmMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYzJjNTUzNmViMDNkNWJlYjI1NzZlZDU0NDMxZjE3MzYwZTY4ZTMxZDY2MjQ5ZGZkZDljOTU5NzM5Zjg0N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODlmNjM1OTQ1MjJhZjRlMWM1MjU1NWEyNTU0NjQ1NGE0OGU3OGRkOWJmNDIwMmNhYzRiMWJiYjAyMWNmYjkifQ"
+          "resource": "repo://omni/compose.yml#L31-L36",
+          "version": "repo-lines-v1:sha256:310153d042274e1065ea61db22e74c6d6b167346140c833069a4aa02a93e920c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZkZDU1ZWYyYWUzY2E2NzRhNGMzYTU2ZGFiMzRmODkwOGQ3NDA0MzIzZGI1NGVhZGRjNGU0Y2YxODllOGZjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFhNDhkYTk3YzBiOGM5ZWNlZmFkMzcxMmMzNDUzMjA3Y2NjYzZhMzZlOTBhYmNiYmQyNTc3YTg1ZjVhNzc1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM4OTdlYjk0YjlkYjExMTU2YzAyMTI0MTdkZmI2MzRkNWVjMGY4NzFmOGM1N2EzNzJkYTQzZDczNmRkMDQ4NiJ9"
         },
         {
-          "resource": "repo://renovate.json#L33-L56",
-          "version": "repo-lines-v1:sha256:50e8d1ac0c4488604902bfaddd210a2f6cf2afdac02008c500e479b5bcba5e6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYmUzZDJkOWZjZGExOTRmOGFmZDE4YzAxNDIxYzljN2UxZWJkZGU1ODdjMTQ3YmJlZTMxYWE3YzQyNmFjY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MTVkZjE3N2VhMWVhMDkwYmExZjUzYjQxZTdiY2NmZjM1MmI1ZjQxNjFiMmQ0Y2NkZGIzZDg4MmQzNWM0MGQifQ"
+          "resource": "repo://omni/omni.env.example#L11-L15",
+          "version": "repo-lines-v1:sha256:f279bcebe2b5d4ef9c43c67722247ad421a8b5c22278c55eead425867cf1f1a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjY5M2JmNzcwYzQwMWE1YzNiZTczNGUxZTE5ODgyODgyYjMyNGE2OWE0ZDEzN2YxOWNhOWMyOWI1NmI4NGQ3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA1MzdjMzNmYTkyYTQ3ZDVmZWY0MDRmODBjMGZjM2MyNzZiMDhjMWVhZGQ0Y2QxYzY2NDJjOWIwNDhkMzg3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM3NDhkYzE2ZmVhZjRhZDI1MGZjNTYxMzZjN2YyMjk5NzQwNzcxM2NhZDdhZWQ0YjE5MWIwZGQwYzBlZWNkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ0NWVkOTcwYTdkZWNmOTNmNGYzNjgyNGNjMDhlZTM0MDExNDA1MTcxMjhkZDg4NjAyNzVjYTIzYmZjMzRkMCJ9"
+        },
+        {
+          "resource": "repo://renovate.json#L33-L44",
+          "version": "repo-lines-v1:sha256:c141cf81795a01d0f44730e2ed21d4c732172266bed1cbba56b64a329003ca81:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5M2ZjOTc4OTQxNDA2MjMwOTZjYTlkYjcxNTQ0MjJkNDA0NGNkZGJmYzk1YWQ0MGRhYTc4NWY5YjkzNDJjZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzYmUzZDJkOWZjZGExOTRmOGFmZDE4YzAxNDIxYzljN2UxZWJkZGU1ODdjMTQ3YmJlZTMxYWE3YzQyNmFjY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MjM2NjUxZjE5NGFiYzdlYTI2MzI5MDUxYjBiODU0MDIzYmM5YTRiZGZmNGE3NzljNTk5ZmEyNGEzZTc4NWMifQ"
         }
       ]
     },
@@ -417,10 +421,46 @@
           "version": "repo-lines-v1:sha256:3835a5902a765b826565322bb8bfa0d5c6ca7f46032ca236258577334291bfb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNmNhMGZiNTZlOTA1MjE2MzZhNmU1MzMwM2FhMDU3OTZkYjJiMDgyYTZhOGVlOTVlZTU1MjExNzA1ZmU3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJlYjU1YmMxZDQ3MWFlMTEwZDcwMTY1YzQyMTcxNzZkYjRhOWM1NTZiZjY5NDBlMWI3MzZiMTc4ZWRjODUyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWQ2YTllNDBkMDIzNWNhMmY3YThmMTdkOWZhOGYzYTUyNDM0MThiZTA0YTRmZWFhNjc0MGEwODJmYzA5ZDU1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_ea9474893db948d4864dabb71e68a7cc",
+      "statement": "The Hub Tailscale sidecar intentionally floats on `tailscale/tailscale:stable`, with Renovate digest pinning disabled for that Compose file, whereas the provider Tailscale sidecar is digest-constrained at `tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4` despite the `latest` tag.",
+      "evidence": [
+        {
+          "resource": "repo://omni/compose.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:cab9048ed288193edcaff9c0a0c30c904a238897d9504f3e36b4e8e8d1f4821d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE3NmYwYzY0MThjMDA4NWU4MDZiYTA2ZmU1MTJkYTUzODRmZTQwODczMjk0YmU3NzZiZDJhNDQyMGRlNWQzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTlkNzJhZWY1Yzg4YmM5Y2YzM2E5YmU1NzVhYTc3ZGMwYjlkYTA0MTYyMGJjZGNiNjNlOGZmY2UyYjBlNDVhMCJ9"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L1-L5",
+          "version": "repo-lines-v1:sha256:c65016fd7511bded4f2afad70275e8cf8b4c60aed23eb4d9b4304c1365c2295b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3M2ZjY2RjOTllYTgzNTk2N2M3ZGVlN2VmYmVkMWYzY2E4NzI2MGQ5MjkzMTg1MGZkZDY2ZGE4Y2IxMmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTMxOTFhNWZhMmJhODEyMTE0ZWI5ODM4YjZmYzc1NmFmYWQ0NTBhNDVlMzhlMDM3MzhiNzQ2ZTJiMTMzYzUwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzRlNzMyZWMyOTU5ZjNjM2ZkYWQ4NWRiODIzMzIwYmIzM2IwZTk2MjhkNTM4N2Y2OWNiMjZlYzAyMjYzNzU1YyJ9"
+        },
+        {
+          "resource": "repo://renovate.json#L46-L56",
+          "version": "repo-lines-v1:sha256:c821eae9f1449f30b44872581ee7794d2369eb3529776f5de82106e2403d6afc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYjBkYmFmMzIwYWI2OTJjY2E3YzBiNGFjMmIyZjliNjE3NTBkOTkyNGFhM2RhZTg1ZmQ3N2RiYjkzNmJmODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MTNmOWE4NjQxZTAzZTZhZGQ3NzIyZDA5MTE0NWIwMzI1YjNjNDQ1ZGQ4MWVkNWNkODM3N2FhYzgzMjhhYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MTVkZjE3N2VhMWVhMDkwYmExZjUzYjQxZTdiY2NmZjM1MmI1ZjQxNjFiMmQ0Y2NkZGIzZDg4MmQzNWM0MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7484aa60cfca4605a062421616624156",
+      "statement": "Checked-in provider Compose still references the undigested `ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix` application image. This is a desired-state reconciliation gap rather than a deployment requirement because upstream replaced the historical hostname workaround with NoCloud metadata delivery; verify deployed image provenance and compatibility before replacing it.",
+      "evidence": [
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L48-L55",
+          "version": "repo-lines-v1:sha256:1602cfebbf2a94eee8c91468aa4e732a4eb908a3b4b691eb6f6ff36c402039c9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI2MzQ2NmQwYWRkNGQxNDc0ZGQwMzk0ZjAxOWNhYTMzMjMwZGRlYTcwYzczODg4YWEwMGU4ZDQxN2Y5N2VlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA4NjhhZDY1MjZlODY5YzQzMzBkNzQwNzUxNDU3YzA5NDU2YzQzNTBkMTRmOWMyMDNmNmVmYmZlMTJmZmZmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxMTk0MjI2NjZjMDBhNzY2NWRiYTdhZTRhZTNlNDA2MjExMmFjNmU0NWUwZGE1NTU5ZDc5MDExYzIwNTdjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIzOTJkZWRjZjk3YTY1OGE3NjE5ZTMzMWJjZDE4N2EyZTljZjdhYzdjZThlNTdkOGU0NTIwOTVkNzY3MDhmYSJ9"
+        },
+        {
+          "resource": "repo://.agents/skills/omni-talos/references/provider-setup.md#L69-L76",
+          "version": "repo-lines-v1:sha256:c3f1b9f85a1139bebc5538ed207763f4a19dadddfa4bc2f40f55a1c8a112b7a8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdlMTk3OTdkY2EyYmI3NzI4NzM2NWYyMGFkZmFkN2FjMzZkZmYyZTllYmJkZjdkZmRkNWY4ODhiZmQ2ZTA2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcyZDM0MmM2NzI2ZDg4MDdmOTlmODRlM2MxYmQ3MTQ4YzNkOTFmNzk3YTg2NzYxYTY0MWRlMjQ1ZTZlNWRkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjAxODA3Y2Y5NmQ3MmFjNzJjMmM1YzUwZGM4YmIxOTU4ZDAyZWVmMWUwNjFiNDM4MjJlNWUxMjIxNWI4Njc4YiJ9"
+        },
+        {
+          "resource": "repo://proxmox-provider/compose.yml#L25-L31",
+          "version": "repo-lines-v1:sha256:48cda51a06f756a93da82cb02b4c6be8bfab299ae7f0b6cd7986164954b34797:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjMmM1NTM2ZWIwM2Q1YmViMjU3NmVkNTQ0MzFmMTczNjBlNjhlMzFkNjYyNDlkZmRkOWM5NTk3MzlmODQ3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ3YmI3ZmMyNTkyODM4NGYwOTNkZDQ4NDQ1YjAzOGU2ZjMyNzU3NTQ0ZmZhZGViNGFkOGE4NTQxOGNiZmM5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU4OWY2MzU5NDUyMmFmNGUxYzUyNTU1YTI1NTQ2NDU0YTQ4ZTc4ZGQ5YmY0MjAyY2FjNGIxYmJiMDIxY2ZiOSJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-14T00:44:34.673Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:59:41.157Z"
   }
 }
