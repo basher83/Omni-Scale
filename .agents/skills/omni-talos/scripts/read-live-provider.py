@@ -7,11 +7,11 @@ Read-only. Nothing is written on Foxtrot or in the container:
 
 The live files hold credentials. Commands, environment variables and settings show
 only whether a value is a variable, empty or a literal, apart from the few names in
-OPEN. A healthcheck shows its program, a mount its paths and type, and any other lxc.* line
-except a device its name. A line that holds a known secret is withheld, a URL loses its
-query, and one with an @ is hidden whole. A known secret is a value of 8 characters or more under a name that
-SECRET matches. Any other one would show in a path, a file name or an image label, so
-read the output before you share it.
+OPEN. A healthcheck shows its program, a mount its paths and type, and any other lxc.*
+line except a device its name. A URL loses its query, and one with an @ is hidden whole.
+A line that holds a known secret is withheld. That is a value of 8 characters or more
+under a name that SECRET matches. Any other secret would show in a path, a file name or
+an image label, so read the output before you share it.
 Tailscale shows this node only, and an address outside the private ranges only by kind.
 """
 
@@ -53,11 +53,24 @@ def js(cmd):
     return json.loads(out) if out else None
 
 
+def clean(v):
+    """Cut a URL's query, and hide one that can hold a login, before the value is joined to others."""
+    if isinstance(v, dict):
+        return {k: clean(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [clean(x) for x in v]
+    head, sep, url = v.partition("://") if isinstance(v, str) else (v, "", "")
+    return head + sep + ("hidden" if "@" in url else re.split("[?#]", url)[0]) if sep else v
+
+
+def line(k, v):
+    return f"{k}: {v if isinstance(v, str) else json.dumps(v)}"
+
+
 def say(k, v):
-    line = f"{k}: {v if isinstance(v, str) else json.dumps(v)}"
-    if "tskey-" in line or any(h in line or json.dumps(h)[1:-1] in line for h in hidden):
-        return print(f"{k}: WITHHELD, held a secret")
-    print(re.sub(r"://[^\s\"]+", lambda u: "://hidden" if "@" in u[0] else re.split("[?#]", u[0])[0], line))
+    raw = line(k, v)
+    known = "tskey-" in raw or any(h in raw or json.dumps(h)[1:-1] in raw for h in hidden)
+    print(f"{k}: WITHHELD, held a secret" if known else line(k, clean(v)))
 
 
 def note(name, value):
