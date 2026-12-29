@@ -54,9 +54,10 @@ def js(cmd):
 
 def say(k, v):
     line = f"{k}: {v if isinstance(v, str) else json.dumps(v)}"
+    if "tskey-" in line or any(h in line for h in hidden):
+        return print(f"{k}: WITHHELD, held a secret")
     line = re.sub(r"://[^/\s\"]*@", "://hidden@", line)
-    line = re.sub(r"(\w*(?:key(?!ctl)|token|secret|pass|auth)\w*=)[^&,;\s\"]+", r"\1hidden", line, flags=re.IGNORECASE)
-    print(f"{k}: WITHHELD, held a secret" if "tskey-" in line or any(h in line for h in hidden) else line)
+    print(re.sub(r"(\w*(?:key(?!ctl)|token|secret|pass|auth)\w*=)[^&,;\s\"]+", r"\1hidden", line, flags=re.IGNORECASE))
 
 
 def note(name, value):

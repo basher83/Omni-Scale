@@ -76,6 +76,7 @@ permanent inventory here. Review provider/Omni API compatibility before any imag
 The live files hold credentials in plain text, and `docker inspect` and
 `docker compose config` print them. `scripts/read-live-provider.py` prints the
 running images and settings with the credentials hidden, and changes nothing.
+Its docstring names what it can miss, so read the output before you share it.
 Run it from this skill's directory, and compare its output with the checked-in
 Compose before you deploy that over the running stack:
 
