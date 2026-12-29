@@ -71,9 +71,10 @@ Use registry platform manifests and upstream build logs to map the deployed
 digest to source. If revision labels/build metadata are missing, compare the
 running executable with the registry artifact before making a provenance claim.
 Record dated digests and evidence in the incident/change record, not as a
-permanent inventory here. The checked-in Compose `local-fix` reference is a
-remaining desired-state reconciliation item; do not blindly deploy it over the
-running stack. Review provider/Omni API compatibility before any image change.
+permanent inventory here. `scripts/read-live-provider.py` prints the running
+images and settings without printing a credential. Compare them with the
+checked-in Compose before you deploy it over the running stack, and review
+provider/Omni API compatibility before any image change.
 
 ## Verification
 

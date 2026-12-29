@@ -531,7 +531,7 @@ static hostname is already set in v1alpha1 config
 omnictl machine-logs <machine-id> --tail 100 | grep -i hostname
 
 # Check provider logs for configureHostname step
-docker logs proxmox-provider --tail 100 | grep -i hostname
+docker logs omni-provider-proxmox-provider-1 --tail 100 | grep -i hostname
 ```
 
 **Historical incident, not current deployment guidance:** The workaround below
@@ -596,9 +596,8 @@ services:
 **Disposition (September 17, 2026):** Upstream fix ancestry and deployed artifact
 provenance were verified in the
 [Lab Operations postmortem](https://github.com/basher83/lab-operations/blob/main/incidents/2026-09-16-omni-connectivity.md#provider-provenance-follow-up).
-The checked-in Compose still retains the historical `:local-fix` reference;
-reconciliation is separate from this historical workaround and from deploying
-a newer release. Refresh evidence using the procedure above for future changes.
+The checked-in Compose names the deployed upstream build by digest since December 2026.
+Refresh evidence using the procedure above for future changes.
 
 **Related:** PR #38 (node pinning) submitted by project author: https://github.com/siderolabs/omni-infra-provider-proxmox/pull/38
 

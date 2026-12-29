@@ -1,7 +1,7 @@
 services:
   # Tailscale sidecar - provides network connectivity to Omni
   worker-tailscale:
-    image: tailscale/tailscale:latest@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
+    image: tailscale/tailscale:stable@sha256:f15d5d3f4a68773a853180b72496f70ba614b64de0878c43fe3da39fe0afba47
     container_name: worker-tailscale
     hostname: proxmox-worker-matrix
     environment:
@@ -24,12 +24,10 @@ services:
     restart: always
 
   # Proxmox Infrastructure Provider
-  # Historical local-fix reference; upstream hostname workaround was superseded.
-  # Reconcile desired state with the verified deployed digest before redeploying.
-  # See .agents/skills/omni-talos/references/provider-setup.md.
+  # The upstream build that ran in CT 200 on 2026-12-29, when its floating tag was :latest.
+  # See .agents/skills/omni-talos/references/provider-setup.md before changing it.
   proxmox-provider:
-    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix
-    container_name: proxmox-provider
+    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:v0.1.0-16-gfd21629@sha256:d4c9add1ee61a5e7f08d4610fac946346b919a42773e1f75eb94c816ffcc036f
     restart: always
     # Share network namespace with Tailscale sidecar
     network_mode: "service:worker-tailscale"

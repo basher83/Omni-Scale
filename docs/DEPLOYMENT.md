@@ -470,8 +470,7 @@ services:
       retries: 3
 
   proxmox-provider:
-    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:local-fix
-    container_name: proxmox-provider
+    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:v0.1.0-16-gfd21629@sha256:d4c9add1ee61a5e7f08d4610fac946346b919a42773e1f75eb94c816ffcc036f
     restart: always
     network_mode: "service:worker-tailscale"
     depends_on:

@@ -2,6 +2,19 @@
 
 Automation scripts for Omni-Scale infrastructure management.
 
+## read-live-provider.py
+
+Prints what the live provider stack in CT 200 runs, to compare with
+`proxmox-provider/`. It changes nothing and writes nothing on Foxtrot:
+
+```bash
+tailscale ssh root@foxtrot python3 - < scripts/read-live-provider.py
+```
+
+The live files hold credentials in plain text. The script prints only whether a
+value is a variable, empty or a literal, so use it instead of `docker inspect` or
+`docker compose config`, which print them.
+
 ## disaster-recovery.sh
 
 Automated cluster destruction and recreation from declarative specs. After the

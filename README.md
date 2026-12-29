@@ -108,11 +108,9 @@ prompt at container startup.
 
 ### Proxmox Provider Hostname Bug
 
-The upstream `omni-infra-provider-proxmox` injects a hostname config that conflicts with Omni's
-hostname management. You need a patched build with the `configureHostname` step removed.
-
-See [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for build instructions. Use the `:local-fix`
-tag instead of `:latest`.
+Early builds of the upstream `omni-infra-provider-proxmox` injected a hostname config that conflicts with
+Omni's hostname management. The build pinned in `proxmox-provider/compose.yml` includes the upstream fix, so no
+patched image is needed. [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) has the history.
 
 ### Don't Migrate Talos VMs
 
