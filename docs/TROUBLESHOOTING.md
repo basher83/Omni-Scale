@@ -438,8 +438,10 @@ omni:
 
 **Resolution:**
 
-1. Create service account in Omni UI
-2. Add to `proxmox-provider/.env`: `OMNI_SERVICE_ACCOUNT_KEY=<key>`
+1. Make an infra provider key: `omnictl infraprovider create <provider id>` for a new
+   provider, or `omnictl infraprovider renewkey <provider id>` for one that exists. An
+   ordinary service account key doesn't work
+2. Add it to `proxmox-provider/.env`: `OMNI_SERVICE_ACCOUNT_KEY=<key>`
 3. Restart provider
 
 **Type:** Fix
@@ -531,7 +533,7 @@ static hostname is already set in v1alpha1 config
 omnictl machine-logs <machine-id> --tail 100 | grep -i hostname
 
 # Check provider logs for configureHostname step
-docker logs omni-provider-proxmox-provider-1 --tail 100 | grep -i hostname
+docker logs --tail 100 "$(docker ps -q --filter label=com.docker.compose.service=proxmox-provider)" 2>&1 | grep -i hostname
 ```
 
 **Historical incident, not current deployment guidance:** The workaround below

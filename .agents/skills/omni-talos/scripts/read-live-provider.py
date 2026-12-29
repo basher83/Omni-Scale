@@ -3,11 +3,14 @@
 
 Read-only. Nothing is written on Foxtrot or in the container:
 
-    tailscale ssh root@foxtrot python3 - < scripts/read-live-provider.py
+    tailscale ssh root@foxtrot python3 - < .agents/skills/omni-talos/scripts/read-live-provider.py
 
-The live files hold credentials, so nothing is printed raw. Commands, environment
-variables and settings show only whether a value is a variable, empty or a literal,
-apart from the few names in OPEN. A line that holds a known secret is withheld.
+The live files hold credentials. Commands, environment variables and settings show
+only whether a value is a variable, empty or a literal, apart from the few names in
+OPEN. A healthcheck shows its program, and an lxc.* line other than a device or mount
+its name. A line that holds a known secret is withheld, and a login inside a URL or a
+password option is cut out. A secret under a name that SECRET doesn't match, in a file
+name or an image label, would still show, so read the output before you share it.
 Tailscale shows this node only, and an address outside the private ranges only by kind.
 """
 
@@ -51,6 +54,8 @@ def js(cmd):
 
 def say(k, v):
     line = f"{k}: {v if isinstance(v, str) else json.dumps(v)}"
+    line = re.sub(r"://[^/\s\"]*@", "://hidden@", line)
+    line = re.sub(r"(\w*(?:key(?!ctl)|token|secret|pass|auth)\w*=)[^&,;\s\"]+", r"\1hidden", line, flags=re.IGNORECASE)
     print(f"{k}: WITHHELD, held a secret" if "tskey-" in line or any(h in line for h in hidden) else line)
 
 
@@ -77,6 +82,13 @@ def args(cmd):
             v = v if eq else cmd[i + 1] if i + 1 < len(cmd) and not cmd[i + 1].startswith("--") else ""
             out.append(f"{f} = {mask(f, v)}")
     return out or f"{len(cmd)} words, no flags"
+
+
+def program(test):
+    words = [w for t in ([test] if isinstance(test, str) else test or []) for w in t.split()]
+    words = words[1:] if words[:1] in (["CMD"], ["CMD-SHELL"], ["NONE"]) else words
+    first = words[0] if words and re.fullmatch(r"[\w./-]+", words[0]) else "hidden"
+    return f"{first}, {len(words)} words"
 
 
 def addr(a):
@@ -126,14 +138,18 @@ for s in plan.get("services", {}).values():
         s["environment"] = dict(e.partition("=")[::2] for e in s["environment"])
     s["environment"] = {k: mask(k, v) for k, v in s["environment"].items()}
     s["command"] = args(s.get("command"))
+    if s.get("healthcheck"):
+        s["healthcheck"]["test"] = program(s["healthcheck"].get("test"))
 for l in open(f"/etc/pve/lxc/{CT}.conf"):
     if l[0] == "[":  # a snapshot's settings start here
         break
     if re.match(
-        r"(arch|cores|dev\d|features|hostname|lxc\.\S+|memory|mp\d|nameserver|net\d|onboot|ostype|rootfs|swap|unprivileged):",
+        r"(arch|cores|dev\d|features|hostname|lxc\.(cgroup2\.\S+|mount\.entry)|memory|mp\d|nameserver|net\d|onboot|ostype|rootfs|swap|unprivileged):",
         l,
     ):
         say("ct", re.sub(r"hwaddr=[^,]+", "hwaddr=hidden", l.strip()))
+    elif l.startswith("lxc."):
+        say("ct", l.partition(":")[0].partition(" ")[0] + ": set")
 say(
     "os",
     ct(

@@ -19,7 +19,7 @@ cp proxmox-provider/.env.example proxmox-provider/.env
 
 # Edit with actual credentials
 vim proxmox-provider/config.yaml  # Proxmox API token
-vim proxmox-provider/.env         # Tailscale key, Omni service account
+vim proxmox-provider/.env         # Tailscale key, infra provider key
 
 # Deploy
 cd proxmox-provider
@@ -41,8 +41,8 @@ For Proxmox API token setup, see `proxmox-permissions.md`.
 ## Environment Variables (.env)
 
 ```bash
-TS_AUTHKEY=tskey-auth-xxx          # Tailscale auth key (reusable, ephemeral)
-OMNI_SERVICE_ACCOUNT_KEY=xxx       # Omni service account key
+TS_AUTHKEY=tskey-auth-xxx          # Tailscale auth key (one-off, pre-approved, tagged)
+OMNI_SERVICE_ACCOUNT_KEY=xxx       # Infra provider key, from omnictl infraprovider create or renewkey
 ```
 
 ## Provider Image
@@ -71,10 +71,17 @@ Use registry platform manifests and upstream build logs to map the deployed
 digest to source. If revision labels/build metadata are missing, compare the
 running executable with the registry artifact before making a provenance claim.
 Record dated digests and evidence in the incident/change record, not as a
-permanent inventory here. `scripts/read-live-provider.py` prints the running
-images and settings without printing a credential. Compare them with the
-checked-in Compose before you deploy it over the running stack, and review
-provider/Omni API compatibility before any image change.
+permanent inventory here. Review provider/Omni API compatibility before any image change.
+
+The live files hold credentials in plain text, and `docker inspect` and
+`docker compose config` print them. `scripts/read-live-provider.py` prints the
+running images and settings with the credentials hidden, and changes nothing.
+Run it from this skill's directory, and compare its output with the checked-in
+Compose before you deploy that over the running stack:
+
+```bash
+tailscale ssh root@foxtrot python3 - < scripts/read-live-provider.py
+```
 
 ## Verification
 

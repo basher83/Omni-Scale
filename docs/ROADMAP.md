@@ -49,7 +49,6 @@ configuration.
 ## Constraints
 
 - ControlPlane node pinning not possible (Omni template limitation)
-- Provider requires local patched build (hostname bug)
 - Recovery procedures must be executable by one person, end to end
 
 ---
