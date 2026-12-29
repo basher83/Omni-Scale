@@ -438,8 +438,10 @@ omni:
 
 **Resolution:**
 
-1. Create service account in Omni UI
-2. Add to `proxmox-provider/.env`: `OMNI_SERVICE_ACCOUNT_KEY=<key>`
+1. Make an infra provider key: `omnictl infraprovider create <provider id>` for a new
+   provider, or `omnictl infraprovider renewkey <provider id>` for one that exists. An
+   ordinary service account key doesn't work
+2. Add it to `proxmox-provider/.env`: `OMNI_SERVICE_ACCOUNT_KEY=<key>`
 3. Restart provider
 
 **Type:** Fix
@@ -531,7 +533,7 @@ static hostname is already set in v1alpha1 config
 omnictl machine-logs <machine-id> --tail 100 | grep -i hostname
 
 # Check provider logs for configureHostname step
-docker logs proxmox-provider --tail 100 | grep -i hostname
+docker logs --tail 100 "$(docker ps -q --filter label=com.docker.compose.service=proxmox-provider)" 2>&1 | grep -i hostname
 ```
 
 **Historical incident, not current deployment guidance:** The workaround below
@@ -596,9 +598,8 @@ services:
 **Disposition (September 17, 2026):** Upstream fix ancestry and deployed artifact
 provenance were verified in the
 [Lab Operations postmortem](https://github.com/basher83/lab-operations/blob/main/incidents/2026-09-16-omni-connectivity.md#provider-provenance-follow-up).
-The checked-in Compose still retains the historical `:local-fix` reference;
-reconciliation is separate from this historical workaround and from deploying
-a newer release. Refresh evidence using the procedure above for future changes.
+The checked-in Compose names the deployed upstream build by digest since December 2026.
+Refresh evidence using the procedure above for future changes.
 
 **Related:** PR #38 (node pinning) submitted by project author: https://github.com/siderolabs/omni-infra-provider-proxmox/pull/38
 

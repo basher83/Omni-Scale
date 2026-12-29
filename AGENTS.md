@@ -47,7 +47,8 @@ Post-bootstrap platform state belongs in `../mothership-gitops`, not this repo.
 
 - Omni Hub runs on the `omni-host` VM. Reach it with `ssh ansible@omni-host` over Tailscale; its stack lives in `~/docker/omni`.
 - The Proxmox provider runs in the `omni-provider` LXC (CT 200) on Foxtrot, not on omni-host. Reach it with `tailscale ssh root@foxtrot`, then `pct exec 200 -- …`. The omni-talos skill's `provider-ctl.py` wraps this route.
-- The deployed provider stack does not match `proxmox-provider/compose.yml`. The checked-in file names `:local-fix` and container `proxmox-provider`; the live stack runs upstream `:latest` under Compose project `omni-provider` (verified 2026-11-06). Reconcile the checked-in file to a pinned upstream release before redeploying from it. Unused historical images (`local-fix`, `84a37c0-dirty`, `fix-node`) remain in CT 200.
+- `proxmox-provider/compose.yml` is matched to the stack that ran in CT 200 on 2026-12-29: same images, by digest, and same settings. The live file still holds the Omni and Tailscale keys in plain text where the checked-in one reads them from `.env` (#19), and its images are floating tags. `.agents/skills/omni-talos/scripts/read-live-provider.py` prints the live setup with the keys hidden, so compare with it before you change either. Unused historical images (`local-fix`, `84a37c0-dirty`, `fix-node`) remain in CT 200.
+- [Virgo-Core's `deploy-omni-provider.yml`](https://github.com/basher83/Virgo-Core/blob/main/ansible/playbooks/deploy-omni-provider.yml) rebuilds CT 200 and deploys `proxmox-provider/compose.yml` from a pinned commit of this repo. A change here reaches a rebuild only once that pin moves.
 
 ## Templates
 
