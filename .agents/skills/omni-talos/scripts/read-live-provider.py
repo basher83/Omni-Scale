@@ -7,10 +7,11 @@ Read-only. Nothing is written on Foxtrot or in the container:
 
 The live files hold credentials. Commands, environment variables and settings show
 only whether a value is a variable, empty or a literal, apart from the few names in
-OPEN. A healthcheck shows its program, and an lxc.* line other than a device or mount
-its name. A line that holds a known secret is withheld, and a login inside a URL or a
-password option is cut out. A secret under a name that SECRET doesn't match, in a file
-name or an image label, would still show, so read the output before you share it.
+OPEN. A healthcheck shows its program, a mount its paths and type, and any other lxc.* line
+except a device its name. A line that holds a known secret is withheld, and a URL loses
+its login and query. A known secret is a value of 8 characters or more under a name that
+SECRET matches. Any other one would show in a path, a file name or an image label, so
+read the output before you share it.
 Tailscale shows this node only, and an address outside the private ranges only by kind.
 """
 
@@ -54,10 +55,10 @@ def js(cmd):
 
 def say(k, v):
     line = f"{k}: {v if isinstance(v, str) else json.dumps(v)}"
-    if "tskey-" in line or any(h in line for h in hidden):
+    if "tskey-" in line or any(h in line or json.dumps(h)[1:-1] in line for h in hidden):
         return print(f"{k}: WITHHELD, held a secret")
-    line = re.sub(r"://[^/\s\"]*@", "://hidden@", line)
-    print(re.sub(r"(\w*(?:key(?!ctl)|token|secret|pass|auth)\w*=)[^&,;\s\"]+", r"\1hidden", line, flags=re.IGNORECASE))
+    line = re.sub(r"://[^\s\"]*@", "://hidden@", line)
+    print(re.sub(r"(://[^\s\"?#]*[?#])[^\s\"]+", r"\1hidden", line))
 
 
 def note(name, value):
@@ -148,7 +149,8 @@ for l in open(f"/etc/pve/lxc/{CT}.conf"):
         r"(arch|cores|dev\d|features|hostname|lxc\.(cgroup2\.\S+|mount\.entry)|memory|mp\d|nameserver|net\d|onboot|ostype|rootfs|swap|unprivileged):",
         l,
     ):
-        say("ct", re.sub(r"hwaddr=[^,]+", "hwaddr=hidden", l.strip()))
+        l = re.sub(r"hwaddr=[^,]+", "hwaddr=hidden", l.strip())
+        say("ct", " ".join(l.split()[:4]) if l.startswith("lxc.mount") else l)  # mount options can hold a password
     elif l.startswith("lxc."):
         say("ct", l.partition(":")[0].partition(" ")[0] + ": set")
 say(
