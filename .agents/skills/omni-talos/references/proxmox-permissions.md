@@ -68,13 +68,16 @@ Save the token value immediately. It cannot be retrieved again.
 
 ## Provider Login
 
-The Matrix deployment logs in with a username and password from Infisical (see `provider-setup.md`). The provider reads
-its login from these variables, set in `proxmox-provider/compose.yml`:
+The provider reads its login from environment variables. `proxmox-provider/compose.yml` passes it a username and
+password from Infisical (see `provider-setup.md`):
 
-| Login | Variables |
-|-------|-----------|
-| Username and password | `PROXMOX_USERNAME`, `PROXMOX_PASSWORD`, `PROXMOX_REALM` |
-| API token | `PROXMOX_TOKEN_ID` (such as `omni@pve!omni-provider`), `PROXMOX_TOKEN_SECRET` |
+| Login | Variables | In `compose.yml` |
+|-------|-----------|------------------|
+| Username and password | `PROXMOX_USERNAME`, `PROXMOX_PASSWORD`, `PROXMOX_REALM` | Yes |
+| API token | `PROXMOX_TOKEN_ID` (such as `omni@pve!omni-provider`), `PROXMOX_TOKEN_SECRET` | No |
+
+To use a token, save it in Infisical and replace the username, password and realm in `compose.yml` with the two token
+variables. Saving it in Infisical alone changes nothing.
 
 ## Realm Options
 
