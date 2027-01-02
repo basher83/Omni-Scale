@@ -1,0 +1,9 @@
+renewed the key, check the new expiry and connection
+
+---
+
+yeah i updated the docker images while i was there
+
+---
+
+well no do not pin tailscale docker thats literally the opposite of what should happen. and ghcr.io/siderolabs/omni-infra-provider-proxmox:latest is also set on purpose. yes infiscal has the new key.
