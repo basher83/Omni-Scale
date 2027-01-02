@@ -53,6 +53,17 @@
                 "tailscale/tailscale"
             ],
             "pinDigests": false
+        },
+        {
+            "description": "Provider stack floats on tailscale/tailscale:stable and omni-infra-provider-proxmox:latest; do not pin digests (operator decision 2027-01-02)",
+            "matchFileNames": [
+                "proxmox-provider/compose.yml"
+            ],
+            "matchPackageNames": [
+                "tailscale/tailscale",
+                "ghcr.io/siderolabs/omni-infra-provider-proxmox"
+            ],
+            "pinDigests": false
         }
     ]
 }
