@@ -66,41 +66,18 @@ pveum user token add omni@pve omni-provider
 
 Save the token value immediately. It cannot be retrieved again.
 
-## Config.yaml Format
+## Provider Login
 
-### Current Deployment (Matrix cluster)
+The provider reads its login from environment variables. `proxmox-provider/compose.yml` passes it a username and
+password from Infisical (see `provider-setup.md`):
 
-```yaml
-proxmox:
-  url: "https://192.168.3.5:8006/api2/json"
-  insecureSkipVerify: true  # Self-signed Proxmox certs
+| Login | Variables | In `compose.yml` |
+|-------|-----------|------------------|
+| Username and password | `PROXMOX_USERNAME`, `PROXMOX_PASSWORD`, `PROXMOX_REALM` | Yes |
+| API token | `PROXMOX_TOKEN_ID` (such as `omni@pve!omni-provider`), `PROXMOX_TOKEN_SECRET` | No |
 
-  tokenID: "terraform@pam!automation"
-  tokenSecret: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-```
-
-### Generic API Token Authentication
-
-```yaml
-proxmox:
-  url: "https://<proxmox-node>:8006/api2/json"
-  insecureSkipVerify: true
-
-  tokenID: "omni@pve!omni-provider"
-  tokenSecret: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-```
-
-### Username/Password Authentication (testing only)
-
-```yaml
-proxmox:
-  url: "https://<proxmox-node>:8006/api2/json"
-  insecureSkipVerify: true
-
-  username: "omni"
-  password: "your-password"
-  realm: "pve"
-```
+To use a token, save it in Infisical and replace the username, password and realm in `compose.yml` with the two token
+variables. Saving it in Infisical alone changes nothing.
 
 ## Realm Options
 
@@ -118,7 +95,7 @@ Use `pve` realm for dedicated Proxmox users. Use `pam` only for system accounts 
 
 - Use API tokens instead of passwords
 - Create dedicated user (not root)
-- Store token in `.env` file (gitignored)
+- Store the token in Infisical
 - Rotate tokens periodically
 - Revoke tokens when no longer needed
 

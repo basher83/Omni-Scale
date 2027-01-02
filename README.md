@@ -109,7 +109,7 @@ prompt at container startup.
 ### Proxmox Provider Hostname Bug
 
 Early builds of the upstream `omni-infra-provider-proxmox` injected a hostname config that conflicts with
-Omni's hostname management. The build pinned in `proxmox-provider/compose.yml` includes the upstream fix, so no
+Omni's hostname management. The image in `proxmox-provider/compose.yml` includes the upstream fix, so no
 patched image is needed. [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) has the history.
 
 ### Don't Migrate Talos VMs

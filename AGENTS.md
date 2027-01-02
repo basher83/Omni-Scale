@@ -36,7 +36,7 @@ Desired substrate state is represented by checked-in Omni artifacts:
 - `clusters/` contains Omni cluster templates, including `clusters/talos-prod-01.yaml`
 - `machine-classes/` contains Proxmox VM sizing and placement definitions
 - `omni/compose.yml` defines the self-hosted Omni Hub stack
-- `proxmox-provider/compose.yml` and `proxmox-provider/config.yaml.example` define the provider stack
+- `proxmox-provider/compose.yml` defines the provider stack. Its secrets come from Infisical
 
 When changing desired state, compare the requested architecture against those
 files first, then update the relevant docs so commands and paths stay aligned.
@@ -47,7 +47,7 @@ Post-bootstrap platform state belongs in `../mothership-gitops`, not this repo.
 
 - Omni Hub runs on the `omni-host` VM. Reach it with `ssh ansible@omni-host` over Tailscale; its stack lives in `~/docker/omni`.
 - The Proxmox provider runs in the `omni-provider` LXC (CT 200) on Foxtrot, not on omni-host. Reach it with `tailscale ssh root@foxtrot`, then `pct exec 200 -- …`. The omni-talos skill's `provider-ctl.py` wraps this route.
-- `proxmox-provider/compose.yml` has the same image tags and settings as the live stack in CT 200. Both images float on purpose (`tailscale/tailscale:stable` and the provider's `:latest`), so do not pin them. `renovate.json` turns digest pinning off for that file. The live file still holds the Omni and Tailscale keys in plain text where the checked-in one reads them from `.env` (#19). `.agents/skills/omni-talos/scripts/read-live-provider.py` prints the live setup with the keys hidden, so compare with it before you change either. Unused historical images (`local-fix`, `84a37c0-dirty`, `fix-node`) remain in CT 200.
+- `proxmox-provider/compose.yml` has the same image tags as the live stack in CT 200. Both images float on purpose (`tailscale/tailscale:stable` and the provider's `:latest`), so do not pin them. `renovate.json` turns digest pinning off for that file. The live stack still holds its keys and Proxmox login in plain text files, where the checked-in one takes them from Infisical through `infisical run` (#19). `.agents/skills/omni-talos/scripts/read-live-provider.py` prints the live setup with the keys hidden, so compare with it before you change either. Unused historical images (`local-fix`, `84a37c0-dirty`, `fix-node`) remain in CT 200.
 - [Virgo-Core's `deploy-omni-provider.yml`](https://github.com/basher83/Virgo-Core/blob/main/ansible/playbooks/deploy-omni-provider.yml) rebuilds CT 200 and deploys `proxmox-provider/compose.yml` from a pinned commit of this repo. A change here reaches a rebuild only once that pin moves.
 
 ## Templates

@@ -30,12 +30,12 @@ You need two separate keys: one for the Omni Hub (requires ACL tag) and one for 
 
 **For the Worker (Matrix/LXC):**
 
-1. Click **Generate auth key** again
-2. Configure:
-   - Description: `proxmox-worker`
-   - Reusable: ✅
-   - Tags: None required
-3. Copy to Worker's `.env` or `docker-compose.yml`
+Save one of these as `TS_AUTHKEY` under `/provider` in Infisical's `omni-scale` project (prod):
+
+- **OAuth client secret:** it doesn't expire, so a rebuild can use it at any time. Give the client the scope
+  `auth_keys` and the tag `tag:controller`, and add `?ephemeral=false&preauthorized=true` to the end of the secret.
+  Without that ending, the device waits for approval and leaves the tailnet when it goes offline.
+- **Auth key:** one-off, pre-approved, with the tag `tag:controller`. It lasts 90 days at most.
 
 #### Cloudflare API Token
 
@@ -440,54 +440,18 @@ lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
 
 3. **DNS Fix:** Create `/etc/.pve-ignore.resolv.conf` inside the LXC and manually set `/etc/resolv.conf` to `8.8.8.8`
 
-#### Deployment (docker-compose.yml)
+#### Deployment
 
-> Note: Uses Sidecar pattern to bypass LXC networking limitations.
+The stack is [`proxmox-provider/compose.yml`](../proxmox-provider/compose.yml). The provider shares the network of a
+Tailscale sidecar, which gets around the LXC's networking limits.
 
-```yaml
-services:
-  worker-tailscale:
-    image: tailscale/tailscale:stable
-    container_name: worker-tailscale
-    hostname: proxmox-worker-matrix
-    environment:
-      - TS_AUTHKEY=[ts-key-...]
-      - TS_STATE_DIR=/var/lib/tailscale
-      # Force kernel mode to ensure interface creation
-      - TS_USERSPACE=false
-    volumes:
-      - ./tailscale-state:/var/lib/tailscale
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    cap_add:
-      - NET_ADMIN
-      - SYS_MODULE
-    restart: always
-    healthcheck:
-      test: ["CMD", "tailscale", "status"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
+[Virgo-Core's `deploy-omni-provider.yml`](https://github.com/basher83/Virgo-Core/blob/main/ansible/playbooks/deploy-omni-provider.yml)
+creates the LXC, installs Docker and starts the stack. The keys and the Proxmox login stay in Infisical, under
+`/provider` in the `omni-scale` project (prod). After changing one there, load it in CT 200 with:
 
-  proxmox-provider:
-    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:latest
-    restart: always
-    network_mode: "service:worker-tailscale"
-    depends_on:
-      worker-tailscale:
-        condition: service_healthy
-    volumes:
-      - ./config.yaml:/config.yaml:ro
-    command:
-      - --config-file=/config.yaml
-      - --omni-api-endpoint=${OMNI_API_ENDPOINT:-https://omni.spaceships.work/}
-      - --omni-service-account-key=${OMNI_SERVICE_ACCOUNT_KEY}
-      - --id=${PROVIDER_ID:-matrix-cluster}
+```bash
+omni-provider-compose up -d
 ```
-
-Proxmox API URL and token credentials live in
-`proxmox-provider/config.yaml`, copied from
-`proxmox-provider/config.yaml.example`.
 
 ---
 

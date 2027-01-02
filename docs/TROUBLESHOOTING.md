@@ -434,15 +434,16 @@ omni:
 
 #### Missing Service Account Key
 
-**Symptom:** `OMNI_SERVICE_ACCOUNT_KEY variable is not set`
+**Symptom:** Compose stops with `required variable OMNI_SERVICE_ACCOUNT_KEY is missing a value: comes from Infisical`
 
 **Resolution:**
 
 1. Make an infra provider key: `omnictl infraprovider create <provider id>` for a new
    provider, or `omnictl infraprovider renewkey <provider id>` for one that exists. An
    ordinary service account key doesn't work
-2. Add it to `proxmox-provider/.env`: `OMNI_SERVICE_ACCOUNT_KEY=<key>`
-3. Restart provider
+2. Save it as `OMNI_SERVICE_ACCOUNT_KEY` under `/provider` in Infisical's `omni-scale` project (prod)
+3. In CT 200, run `omni-provider-compose up -d`. If the value is in Infisical already, `docker compose` was run
+   without that wrapper
 
 **Type:** Fix
 
