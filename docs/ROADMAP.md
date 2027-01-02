@@ -18,7 +18,7 @@ configuration.
 
 | Priority | Item | Notes |
 |----------|------|-------|
-| 1 | Provider docs | Refresh deployment and operations docs against `proxmox-provider/compose.yml` and `config.yaml.example` |
+| 1 | Provider docs | Refresh deployment and operations docs against `proxmox-provider/compose.yml` |
 | 2 | Omni docs | Refresh Omni Hub compose/env examples against `omni/compose.yml` and `omni/omni.env.example` |
 | 3 | Cluster template docs | Replace stale generic examples with `clusters/talos-prod-01.yaml` and `clusters/test/test-cluster.yaml` |
 | 4 | GitOps handoff | Keep only bootstrap pointers to `../mothership-gitops`; do not duplicate app/platform state |

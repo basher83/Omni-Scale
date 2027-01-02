@@ -36,6 +36,10 @@ OPEN = {
     "TS_HOSTNAME",
     "TS_AUTH_ONCE",
     "TS_ROUTES",
+    "TS_EXTRA_ARGS",
+    "PROXMOX_URL",
+    "PROXMOX_REALM",
+    "PROXMOX_INSECURE_SKIP_VERIFY",
 }
 hidden = set()
 
@@ -84,7 +88,7 @@ def mask(name, value):
     value = note(name, value)
     var = re.fullmatch(r"\$\{?(\w+)\}?|\$\{(\w+)\W.*\}", value)
     if var:
-        return "from $" + (var[1] or var[2] + " (has a default)")
+        return "from $" + (var[1] or var[2] + (" (required)" if ":?" in value else " (has a default)"))
     return "EMPTY" if not value else value if name.lstrip("-") in OPEN else "literal, hidden"
 
 
@@ -141,8 +145,8 @@ lab = next(
 )
 home = lab.get("com.docker.compose.project.working_dir", "/opt/omni-provider")
 files = lab.get("com.docker.compose.project.config_files", home + "/compose.yml")
-env = [l.partition("=")[::2] for l in ct(f"cat {home}/.env").splitlines() if "=" in l and l.strip()[0] != "#"]
-conf = re.findall(r"^( *)([\w.-]+): *(.*)$", ct(f"cat {home}/config.yaml"), re.MULTILINE)
+env = [l.partition("=")[::2] for l in ct(f"cat {home}/.env 2>/dev/null || true").splitlines() if "=" in l and l.strip()[0] != "#"]
+conf = re.findall(r"^( *)([\w.-]+): *(.*)$", ct(f"cat {home}/config.yaml 2>/dev/null || true"), re.MULTILINE)
 for k, v in env + [c[1:] for c in conf]:
     note(k, v)
 plan = js("docker compose -f " + files.replace(",", " -f ") + " config --no-interpolate --format json") or {}

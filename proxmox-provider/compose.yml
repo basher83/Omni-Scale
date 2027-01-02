@@ -1,3 +1,6 @@
+# The secrets come from /provider in Infisical's omni-scale project (prod), and nothing here reads an env file.
+# Start it under `infisical run`, which puts them in Compose's environment. A missing one stops Compose.
+# Virgo-Core's omni_provider role sets that up in CT 200, as the command omni-provider-compose.
 services:
   # Tailscale sidecar - provides network connectivity to Omni
   worker-tailscale:
@@ -5,7 +8,11 @@ services:
     container_name: worker-tailscale
     hostname: proxmox-worker-matrix
     environment:
-      - TS_AUTHKEY=${TS_AUTHKEY}
+      # A tagged auth key, or an OAuth client secret ending in ?ephemeral=false&preauthorized=true.
+      # Used only when tailscale-state/ holds no login
+      - TS_AUTHKEY=${TS_AUTHKEY:?comes from Infisical}
+      - TS_AUTH_ONCE=true
+      - TS_EXTRA_ARGS=--advertise-tags=tag:controller
       - TS_STATE_DIR=/var/lib/tailscale
       - TS_USERSPACE=false
     volumes:
@@ -33,10 +40,13 @@ services:
     depends_on:
       worker-tailscale:
         condition: service_healthy
-    volumes:
-      - ./config.yaml:/config.yaml:ro
+    environment:
+      - OMNI_SERVICE_ACCOUNT_KEY=${OMNI_SERVICE_ACCOUNT_KEY:?comes from Infisical}
+      - PROXMOX_URL=https://192.168.3.5:8006/api2/json
+      - PROXMOX_USERNAME=${FOXTROT_PROXMOX_USERNAME:?comes from Infisical}
+      - PROXMOX_PASSWORD=${FOXTROT_PROXMOX_PASSWORD:?comes from Infisical}
+      - PROXMOX_REALM=pam
+      - PROXMOX_INSECURE_SKIP_VERIFY=true  # Proxmox's certificate is self-signed
     command:
-      - --config-file=/config.yaml
       - --omni-api-endpoint=${OMNI_API_ENDPOINT:-https://omni.spaceships.work/}
-      - --omni-service-account-key=${OMNI_SERVICE_ACCOUNT_KEY}
       - --id=${PROVIDER_ID:-matrix-cluster}

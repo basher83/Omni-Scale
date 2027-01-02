@@ -2,48 +2,25 @@
 
 The Proxmox provider runs as Docker containers inside the `omni-provider` LXC (CT 200) on Foxtrot.
 
-## File Locations
+## Configuration
 
-| File | Purpose |
-|------|---------|
-| `proxmox-provider/compose.yml` | Docker Compose for provider + Tailscale sidecar |
-| `proxmox-provider/config.yaml` | Proxmox API credentials (gitignored) |
-| `proxmox-provider/.env` | Environment variables (gitignored) |
+`proxmox-provider/compose.yml` holds every setting that isn't secret. The secrets are in Infisical, in the `omni-scale`
+project, environment `prod`, path `/provider`:
 
-## Initial Setup
+| Secret | Purpose |
+|--------|---------|
+| `OMNI_SERVICE_ACCOUNT_KEY` | Infra provider key, from `omnictl infraprovider create` or `renewkey` |
+| `TS_AUTHKEY` | Tailscale OAuth client secret or auth key. Used only when `tailscale-state/` holds no login |
+| `FOXTROT_PROXMOX_USERNAME`, `FOXTROT_PROXMOX_PASSWORD` | Proxmox login, in the `pam` realm |
 
-```bash
-# Copy example files
-cp proxmox-provider/config.yaml.example proxmox-provider/config.yaml
-cp proxmox-provider/.env.example proxmox-provider/.env
-
-# Edit with actual credentials
-vim proxmox-provider/config.yaml  # Proxmox API token
-vim proxmox-provider/.env         # Tailscale key, infra provider key
-
-# Deploy
-cd proxmox-provider
-docker compose up -d
-```
-
-## Provider Config (config.yaml)
-
-```yaml
-proxmox:
-  url: "https://192.168.3.5:8006/api2/json"
-  tokenID: "terraform@pam!automation"
-  tokenSecret: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-  insecureSkipVerify: true  # Self-signed Proxmox certs
-```
-
-For Proxmox API token setup, see `proxmox-permissions.md`.
-
-## Environment Variables (.env)
+Virgo-Core's `deploy-omni-provider.yml` sets up CT 200. Its `omni_provider` role installs `omni-provider-compose`, which
+runs `docker compose` with those secrets in its environment. After a secret changes, run this in CT 200:
 
 ```bash
-TS_AUTHKEY=tskey-auth-xxx          # Tailscale auth key (one-off, pre-approved, tagged)
-OMNI_SERVICE_ACCOUNT_KEY=xxx       # Infra provider key, from omnictl infraprovider create or renewkey
+omni-provider-compose up -d
 ```
+
+Docker keeps the values in the containers' settings, so a restart doesn't need Infisical.
 
 ## Provider Image
 
@@ -73,8 +50,7 @@ running executable with the registry artifact before making a provenance claim.
 Record dated digests and evidence in the incident/change record, not as a
 permanent inventory here. Review provider/Omni API compatibility before any image change.
 
-The live files hold credentials in plain text, and `docker inspect` and
-`docker compose config` print them. `scripts/read-live-provider.py` prints the
+`docker inspect` and `omni-provider-compose config` print the credentials. `scripts/read-live-provider.py` prints the
 running images and settings with the credentials hidden, and changes nothing.
 Its docstring names what it can miss, so read the output before you share it.
 Run it from this skill's directory, and compare its output with the checked-in

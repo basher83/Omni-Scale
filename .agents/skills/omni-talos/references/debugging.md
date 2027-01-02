@@ -49,8 +49,8 @@ ${CLAUDE_PLUGIN_ROOT}/skills/omni-talos/scripts/provider-ctl.py --logs
 **Common causes:**
 
 1. **Proxmox API unreachable:** Test connectivity from host
-2. **Invalid credentials:** Verify config.yaml settings
-3. **SSL certificate issues:** Check `insecureSkipVerify` setting
+2. **Invalid credentials:** Verify the Proxmox login in Infisical (see `provider-setup.md`)
+3. **SSL certificate issues:** Check `PROXMOX_INSECURE_SKIP_VERIFY` in `proxmox-provider/compose.yml`
 
 ## Storage Selector Issues
 
