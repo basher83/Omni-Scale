@@ -598,7 +598,7 @@ services:
 **Disposition (September 17, 2026):** Upstream fix ancestry and deployed artifact
 provenance were verified in the
 [Lab Operations postmortem](https://github.com/basher83/lab-operations/blob/main/incidents/2026-09-16-omni-connectivity.md#provider-provenance-follow-up).
-The checked-in Compose names the deployed upstream build by digest since December 2026.
+The checked-in Compose runs the upstream `:latest` image, which floats on purpose.
 Refresh evidence using the procedure above for future changes.
 
 **Related:** PR #38 (node pinning) submitted by project author: https://github.com/siderolabs/omni-infra-provider-proxmox/pull/38

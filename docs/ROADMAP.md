@@ -31,7 +31,7 @@ configuration.
 |------|-------|
 | Cilium MTU durability | Keep the Omni/Talos `siderolink` MTU requirement explicit here and in `../mothership-gitops/README.md` bootstrap commands |
 | Pod-MTU regression signal | Define the substrate invariant: pod `eth0` MTU should be 1450. Implementation may live in `../mothership-gitops` if it becomes a monitored workload. |
-| Provider lifecycle | Move the provider from the pinned upstream build between v0.1.0 and v0.2.0 to an upstream release, so Renovate can track it (#22) |
+| Provider lifecycle | The provider runs upstream `:latest`, which floats on purpose. Finish retiring the old `:local-fix` build path (#22) |
 | Recovery drill | Keep disaster recovery executable by one person, end to end, through cluster recreation and GitOps bootstrap handoff |
 
 ---

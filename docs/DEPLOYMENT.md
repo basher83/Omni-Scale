@@ -447,7 +447,7 @@ lxc.mount.entry: /dev/net/tun dev/net/tun none bind,create=file
 ```yaml
 services:
   worker-tailscale:
-    image: tailscale/tailscale:latest
+    image: tailscale/tailscale:stable
     container_name: worker-tailscale
     hostname: proxmox-worker-matrix
     environment:
@@ -470,7 +470,7 @@ services:
       retries: 3
 
   proxmox-provider:
-    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:v0.1.0-16-gfd21629@sha256:d4c9add1ee61a5e7f08d4610fac946346b919a42773e1f75eb94c816ffcc036f
+    image: ghcr.io/siderolabs/omni-infra-provider-proxmox:latest
     restart: always
     network_mode: "service:worker-tailscale"
     depends_on:
